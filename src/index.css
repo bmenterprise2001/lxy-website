@@ -96,7 +96,7 @@ body {
 .bp-stage {
   --pos: 50%;
   user-select: none;
-  touch-action: pan-y;
+  touch-action: none;
 }
 .bp-blueprint {
   clip-path: inset(0 calc(100% - var(--pos)) 0 0);

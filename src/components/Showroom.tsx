@@ -12,6 +12,140 @@ interface ActiveHotspot {
   hotspot: Hotspot
 }
 
+
+interface SpotPos {
+  left: number
+  top: number
+}
+
+/**
+ * Positions hotspots relative to the painted photograph rather than the scene box.
+ * With object-fit: cover a portrait phone crops the left/right of a landscape photo,
+ * so plain percentage placement drifts away from the product. We also pick an
+ * object-position that keeps every hotspot of the scene inside the visible crop.
+ */
+function SceneMedia({
+  scene,
+  eager,
+  onHotspot,
+}: {
+  scene: (typeof SHOWROOM_SCENES)[number]
+  eager: boolean
+  onHotspot: (h: Hotspot) => void
+}) {
+  const wrapRef = useRef<HTMLDivElement>(null)
+  const imgRef = useRef<HTMLImageElement>(null)
+  const [posX, setPosX] = useState(50)
+  const [spots, setSpots] = useState<SpotPos[] | null>(null)
+
+  useEffect(() => {
+    const wrap = wrapRef.current
+    const img = imgRef.current
+    if (!wrap || !img) return
+
+    const measure = () => {
+      const cw = wrap.clientWidth
+      const ch = wrap.clientHeight
+      const iw = img.naturalWidth
+      const ih = img.naturalHeight
+      if (!cw || !ch || !iw || !ih) return
+      const cover = Math.max(cw / iw, ch / ih)
+      const dw = iw * cover
+      const dh = ih * cover
+      // CSS transform scale on the <img> (scale-110), applied around its centre
+      const k = img.offsetWidth ? img.getBoundingClientRect().width / img.offsetWidth : 1
+      const mtx = new DOMMatrixReadOnly(getComputedStyle(img).transform)
+      const tx = Number.isFinite(mtx.m41) ? mtx.m41 : 0
+      const ty = Number.isFinite(mtx.m42) ? mtx.m42 : 0
+      const place = (px: number, hx: number, hy: number) => {
+        const ox = (cw - dw) * (px / 100)
+        const oy = (ch - dh) * 0.5
+        let x = ox + (hx / 100) * dw
+        let y = oy + (hy / 100) * dh
+        x = cw / 2 + (x - cw / 2) * k + tx
+        y = ch / 2 + (y - ch / 2) * k + ty
+        return { left: x, top: y }
+      }
+      const pad = 26
+      const fits = (px: number) =>
+        scene.hotspots.every((h) => {
+          const { left } = place(px, h.x, h.y)
+          return left >= pad && left <= cw - pad
+        })
+      let chosen = 50
+      if (!fits(50)) {
+        const overflow = (px: number) =>
+          scene.hotspots.reduce((sum, h) => {
+            const { left } = place(px, h.x, h.y)
+            return sum + Math.max(0, pad - left) + Math.max(0, left - (cw - pad))
+          }, 0)
+        let bestScore = Infinity
+        for (let cand = 0; cand <= 100; cand += 1) {
+          const score = overflow(cand) * 1000 + Math.abs(cand - 50)
+          if (score < bestScore) {
+            bestScore = score
+            chosen = cand
+          }
+        }
+      }
+      setPosX(chosen)
+      setSpots(scene.hotspots.map((h) => place(chosen, h.x, h.y)))
+    }
+
+    measure()
+    if (!img.complete) img.addEventListener('load', measure)
+    const ro = new ResizeObserver(measure)
+    ro.observe(wrap)
+    window.addEventListener('resize', measure)
+    window.addEventListener('orientationchange', measure)
+    return () => {
+      img.removeEventListener('load', measure)
+      ro.disconnect()
+      window.removeEventListener('resize', measure)
+      window.removeEventListener('orientationchange', measure)
+    }
+  }, [scene])
+
+  return (
+    <>
+      <div ref={wrapRef} className="absolute inset-0 overflow-hidden">
+        <img
+          ref={imgRef}
+          src={scene.image}
+          alt={scene.title + ' — ' + scene.subtitle}
+          loading={eager ? 'eager' : 'lazy'}
+          style={{ objectPosition: posX + '% 50%' }}
+          className="showroom-img h-full w-full object-cover will-change-transform md:scale-110"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-obsidian/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-obsidian/60 via-transparent to-obsidian/30" />
+      </div>
+
+      {/* Hotspots */}
+      {scene.hotspots.map((hotspot, i) => {
+        const sp = spots?.[i]
+        return (
+          <button
+            key={hotspot.id}
+            type="button"
+            onClick={() => onHotspot(hotspot)}
+            style={
+              sp
+                ? { left: sp.left + 'px', top: sp.top + 'px' }
+                : { left: hotspot.x + '%', top: hotspot.y + '%' }
+            }
+            className="hotspot-pulse absolute z-20 flex h-9 w-9 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-[0_0_24px_rgba(255,255,255,0.5)] transition-transform hover:scale-125 focus:outline-none focus:ring-2 focus:ring-copper"
+            aria-label={'View details for ' + hotspot.name}
+            title={hotspot.name}
+          >
+            <span className="h-2 w-2 rounded-full bg-copper" />
+          </button>
+        )
+      })}
+    </>
+  )
+}
+
 export default function Showroom() {
   const sectionRef = useRef<HTMLElement>(null)
   const viewportRef = useRef<HTMLDivElement>(null)
@@ -20,24 +154,21 @@ export default function Showroom() {
   const [activeIndex, setActiveIndex] = useState(0)
   const [activeFloor, setActiveFloor] = useState<1 | 2>(1)
   const [activeHotspot, setActiveHotspot] = useState<ActiveHotspot | null>(null)
-  const [isDesktop, setIsDesktop] = useState(false)
-
-  useEffect(() => {
-    const mq = window.matchMedia('(min-width: 768px)')
-    const update = () => setIsDesktop(mq.matches)
-    update()
-    mq.addEventListener('change', update)
-    return () => mq.removeEventListener('change', update)
-  }, [])
+  // True when the pinned, scroll-driven walkthrough is active
+  // (all screen sizes; disabled solely for prefers-reduced-motion).
+  const [pinned, setPinned] = useState(false)
 
   useEffect(() => {
     const section = sectionRef.current
     const track = trackRef.current
-    if (!section || !track || !isDesktop) {
+    if (!section || !track) {
       stRef.current = null
       return
     }
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setPinned(false)
+      return
+    }
 
     const ctx = gsap.context(() => {
       const distance = () => Math.max(0, track.scrollWidth - window.innerWidth)
@@ -58,9 +189,10 @@ export default function Showroom() {
         },
       })
       stRef.current = tween.scrollTrigger ?? null
+      setPinned(true)
 
       // Subtle horizontal parallax on each scene photograph
-      gsap.utils.toArray<HTMLElement>('.showroom-img').forEach((img) => {
+      if (window.innerWidth >= 768) gsap.utils.toArray<HTMLElement>('.showroom-img').forEach((img) => {
         gsap.fromTo(
           img,
           { xPercent: -4 },
@@ -82,8 +214,14 @@ export default function Showroom() {
     return () => {
       ctx.revert()
       stRef.current = null
+      setPinned(false)
     }
-  }, [isDesktop])
+  }, [])
+
+  // Avoid ScrollTrigger jumps when the mobile browser chrome shows / hides
+  useEffect(() => {
+    ScrollTrigger.config({ ignoreMobileResize: true })
+  }, [])
 
   const jumpToScene = useCallback(
     (index: number) => {
@@ -92,7 +230,7 @@ export default function Showroom() {
       setActiveFloor(clamped === 4 ? 2 : 1)
       setActiveHotspot(null)
 
-      if (isDesktop && stRef.current) {
+      if (stRef.current) {
         const st = stRef.current
         const target = st.start + (st.end - st.start) * (clamped / (SHOWROOM_SCENES.length - 1))
         scrollToY(target)
@@ -103,7 +241,7 @@ export default function Showroom() {
         }
       }
     },
-    [isDesktop]
+    []
   )
 
   const selectFloor = (floor: 1 | 2) => {
@@ -120,7 +258,7 @@ export default function Showroom() {
   }
 
   const onMobileScroll = () => {
-    if (isDesktop || !viewportRef.current) return
+    if (pinned || !viewportRef.current) return
     const scenes = viewportRef.current.querySelectorAll<HTMLElement>('.showroom-scene')
     const left = viewportRef.current.scrollLeft
     let closest = 0
@@ -148,7 +286,7 @@ export default function Showroom() {
     <section
       id="showroom"
       ref={sectionRef}
-      className="relative h-[100svh] w-full overflow-hidden bg-obsidian md:h-screen"
+      className="relative h-[100svh] w-full overflow-hidden bg-obsidian"
       aria-label="Interactive Showroom Walkthrough"
     >
       {/* Section title / HUD */}
@@ -159,7 +297,7 @@ export default function Showroom() {
             Five spaces, one standard.
           </p>
         </div>
-        <div className="hidden text-right sm:block">
+        <div className="text-right">
           <p className="eyebrow text-muted">INTERACTIVE GALLERY</p>
           <p className="eyebrow mt-1 text-alabaster">
             {SHOWROOM_SCENES[activeIndex].number} / 0{SHOWROOM_SCENES.length}
@@ -171,7 +309,9 @@ export default function Showroom() {
       <div
         ref={viewportRef}
         onScroll={onMobileScroll}
-        className="no-scrollbar flex h-full w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden md:overflow-hidden"
+        className={'no-scrollbar flex h-full w-full overflow-y-hidden ' + (
+          pinned ? 'overflow-x-hidden' : 'snap-x snap-mandatory overflow-x-auto'
+        )}
       >
         <div ref={trackRef} className="flex h-full w-max will-change-transform">
           {SHOWROOM_SCENES.map((scene, index) => {
@@ -181,23 +321,18 @@ export default function Showroom() {
             return (
               <article
                 key={scene.number}
-                className={`showroom-scene relative h-full w-[88vw] shrink-0 snap-center border-r border-darkline md:w-screen ${
-                  sameFloor ? '' : 'md:opacity-55'
+                className={`showroom-scene relative h-full w-screen shrink-0 snap-center border-r border-darkline ${
+                  sameFloor ? '' : 'opacity-55'
                 } transition-opacity duration-500`}
               >
-                <div className="absolute inset-0 overflow-hidden">
-                  <img
-                    src={scene.image}
-                    alt={`${scene.title} — ${scene.subtitle}`}
-                    loading="lazy"
-                    className="showroom-img h-full w-full scale-110 object-cover object-center will-change-transform"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-obsidian/55" />
-                  <div className="absolute inset-0 bg-gradient-to-r from-obsidian/60 via-transparent to-obsidian/30" />
-                </div>
+                <SceneMedia
+                  scene={scene}
+                  eager={index < 2}
+                  onHotspot={(hotspot) => setActiveHotspot({ sceneIndex: index, hotspot })}
+                />
 
                 {/* Scene architectural header */}
-                <div className="pointer-events-none absolute left-5 top-[145px] z-10 sm:left-10 sm:top-[160px]">
+                <div className="pointer-events-none absolute left-5 top-[196px] z-10 sm:left-10 sm:top-[160px]">
                   <div className="inline-flex items-center gap-3 border border-white/20 bg-obsidian/45 px-3 py-1.5 backdrop-blur-md">
                     <span className="eyebrow text-copper">{scene.number} / 05</span>
                     <span className="h-3 w-px bg-white/25" />
@@ -205,36 +340,21 @@ export default function Showroom() {
                   </div>
                 </div>
 
-                {/* Hotspots */}
-                {scene.hotspots.map((hotspot) => (
-                  <button
-                    key={hotspot.id}
-                    type="button"
-                    onClick={() => setActiveHotspot({ sceneIndex: index, hotspot })}
-                    style={{ left: `${hotspot.x}%`, top: `${hotspot.y}%` }}
-                    className="hotspot-pulse absolute z-20 flex h-8 w-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 shadow-[0_0_24px_rgba(255,255,255,0.5)] transition-transform hover:scale-125 focus:outline-none focus:ring-2 focus:ring-copper"
-                    aria-label={`View details for ${hotspot.name}`}
-                    title={hotspot.name}
-                  >
-                    <span className="h-2 w-2 rounded-full bg-copper" />
-                  </button>
-                ))}
-
                 {/* Scene caption & copy */}
-                <div className="absolute inset-x-5 bottom-24 z-10 sm:inset-x-10 sm:bottom-28">
+                <div className="absolute inset-x-5 bottom-[6.5rem] z-10 sm:inset-x-10 sm:bottom-28">
                   <div className="max-w-xl border-l border-copper pl-4 sm:pl-6">
                     <p className="eyebrow text-alabaster/70">{scene.divisionShort}</p>
-                    <h2 className="mt-2 font-serif text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.95] text-alabaster">
+                    <h2 className="mt-2 font-serif text-[clamp(2.1rem,5vw,4.6rem)] leading-[0.95] text-alabaster">
                       {scene.title}
                     </h2>
                     <p className="mt-3 text-xs font-light tracking-wide text-alabaster/75 sm:text-sm">
                       {scene.subtitle}
                     </p>
-                    <p className="mt-3 hidden max-w-md text-xs leading-relaxed text-alabaster/55 sm:block">
+                    <p className="mt-3 max-w-md text-xs leading-relaxed text-alabaster/60">
                       {scene.description}
                     </p>
                   </div>
-                  <p className="eyebrow mt-5 text-copper/90">
+                  <p className="eyebrow mt-4 max-w-[15rem] leading-relaxed text-copper/90 sm:mt-5 sm:max-w-none">
                     TAP THE PULSING DOTS TO INSPECT MATERIALS &amp; PIECES
                   </p>
                 </div>
@@ -244,14 +364,14 @@ export default function Showroom() {
         </div>
       </div>
 
-      {/* Floating bottom-left Floor Switcher */}
-      <div className="absolute bottom-5 left-5 z-30 sm:bottom-7 sm:left-10">
+      {/* Floating bottom-left Floor Switcher (kept clear of the WhatsApp button on phones) */}
+      <div className="absolute bottom-5 left-3 z-30 max-w-[calc(100%-5.25rem)] sm:bottom-7 sm:left-10 sm:max-w-none">
         <div className="border border-white/15 bg-obsidian/80 p-2 backdrop-blur-xl">
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => selectFloor(1)}
-              className={`flex items-center gap-2 px-3 py-2 text-left transition-colors ${
+              className={`flex items-center gap-2 px-2 py-2 text-left transition-colors sm:px-3 ${
                 activeFloor === 1 ? 'bg-copper text-white' : 'text-alabaster/70 hover:text-alabaster'
               }`}
             >
@@ -260,12 +380,12 @@ export default function Showroom() {
                 <span className="eyebrow text-[9px]">FLOOR 1</span>
                 <span className="text-[10px] font-medium">LXY Studio (Interiors &amp; Furniture)</span>
               </span>
-              <span className="text-[10px] font-medium sm:hidden">F1 · STUDIO</span>
+              <span className="whitespace-nowrap text-[10px] font-medium sm:hidden">F1 · STUDIO</span>
             </button>
             <button
               type="button"
               onClick={() => selectFloor(2)}
-              className={`flex items-center gap-2 px-3 py-2 text-left transition-colors ${
+              className={`flex items-center gap-2 px-2 py-2 text-left transition-colors sm:px-3 ${
                 activeFloor === 2 ? 'bg-copper text-white' : 'text-alabaster/70 hover:text-alabaster'
               }`}
             >
@@ -274,13 +394,13 @@ export default function Showroom() {
                 <span className="eyebrow text-[9px]">FLOOR 2</span>
                 <span className="text-[10px] font-medium">LXY Construction (Civil &amp; Turnkey)</span>
               </span>
-              <span className="text-[10px] font-medium sm:hidden">F2 · CONSTRUCTION</span>
+              <span className="whitespace-nowrap text-[10px] font-medium sm:hidden">F2 · CONSTRUCTION</span>
             </button>
             <div className="flex border-l border-white/15 pl-1">
               <button
                 type="button"
                 onClick={() => stepScene(-1)}
-                className="flex h-9 w-9 items-center justify-center text-alabaster/75 transition-colors hover:bg-white/10 hover:text-alabaster"
+                className="flex h-9 w-8 items-center justify-center sm:w-9 text-alabaster/75 transition-colors hover:bg-white/10 hover:text-alabaster"
                 aria-label="Previous scene"
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -288,7 +408,7 @@ export default function Showroom() {
               <button
                 type="button"
                 onClick={() => stepScene(1)}
-                className="flex h-9 w-9 items-center justify-center text-alabaster/75 transition-colors hover:bg-white/10 hover:text-alabaster"
+                className="flex h-9 w-8 items-center justify-center sm:w-9 text-alabaster/75 transition-colors hover:bg-white/10 hover:text-alabaster"
                 aria-label="Next scene"
               >
                 <ArrowRight className="h-4 w-4" />
@@ -298,8 +418,8 @@ export default function Showroom() {
         </div>
       </div>
 
-      {/* Progress indicator (desktop) */}
-      <div className="pointer-events-none absolute bottom-8 right-10 z-20 hidden items-center gap-2 md:flex">
+      {/* Progress indicator */}
+      <div className="pointer-events-none absolute right-5 top-[124px] z-20 flex md:bottom-8 md:top-auto md:right-10 items-center gap-2 md:bottom-8 md:right-10">
         {SHOWROOM_SCENES.map((s, i) => (
           <span
             key={s.number}
@@ -315,7 +435,7 @@ export default function Showroom() {
         <div
           role="dialog"
           aria-label={activeHotspot.hotspot.name}
-          className="fixed inset-x-4 bottom-4 z-[60] border border-white/20 bg-obsidian/88 p-5 text-alabaster shadow-[0_24px_80px_rgba(0,0,0,0.7)] backdrop-blur-2xl sm:inset-x-auto sm:bottom-24 sm:right-8 sm:w-[390px] sm:p-6"
+          className="fixed inset-x-4 bottom-4 z-[60] border border-white/20 bg-obsidian/[0.88] p-5 text-alabaster shadow-[0_24px_80px_rgba(0,0,0,0.7)] backdrop-blur-2xl sm:inset-x-auto sm:bottom-24 sm:right-8 sm:w-[390px] sm:p-6"
         >
           <div className="flex items-start justify-between gap-4">
             <div>

@@ -40,7 +40,7 @@ export default function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled
-            ? 'bg-obsidian/92 backdrop-blur-xl border-b border-darkline'
+            ? 'bg-obsidian/[0.92] backdrop-blur-xl border-b border-darkline'
             : 'bg-gradient-to-b from-obsidian/80 to-transparent border-b border-white/10'
         }`}
       >
@@ -61,7 +61,7 @@ export default function Header() {
                 className="h-full w-full object-contain"
               />
             </span>
-            <span className="hidden sm:flex flex-col leading-none">
+            <span className="flex flex-col leading-none">
               <span className="text-[11px] font-semibold tracking-[0.2em] text-alabaster">
                 LXY STUDIO
               </span>
@@ -110,7 +110,7 @@ export default function Header() {
 
       {/* Mobile / tablet drawer */}
       <div
-        className={`fixed inset-0 z-40 bg-obsidian/98 backdrop-blur-2xl transition-all duration-500 xl:hidden ${
+        className={`fixed inset-0 z-40 bg-obsidian/[0.98] backdrop-blur-2xl transition-all duration-500 xl:hidden ${
           open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
