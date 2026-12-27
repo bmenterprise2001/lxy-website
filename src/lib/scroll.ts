@@ -17,6 +17,13 @@ export function scrollToSection(id: string) {
   }
 }
 
+export function scrollToTop(smooth = false) {
+  if (lenisInstance) {
+    lenisInstance.scrollTo(0, smooth ? { duration: 1.1 } : { immediate: true })
+  }
+  window.scrollTo({ top: 0, behavior: smooth ? 'smooth' : 'auto' })
+}
+
 export function scrollToY(y: number) {
   if (lenisInstance) {
     lenisInstance.scrollTo(y, { duration: 1.2 })

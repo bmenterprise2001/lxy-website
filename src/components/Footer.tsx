@@ -1,5 +1,7 @@
+import { Link } from 'react-router-dom'
 import { ArrowUpRight, Mail, MessageCircle, Phone } from 'lucide-react'
 import { BRAND, whatsappLink } from '../data/site'
+import { NAV } from './Header'
 
 export default function Footer() {
   return (
@@ -7,8 +9,8 @@ export default function Footer() {
       <div className="mx-auto max-w-[1760px] px-5 py-16 sm:px-10 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Brand block */}
-          <div className="lg:col-span-5">
-            <div className="flex items-center gap-4">
+          <div className="lg:col-span-4">
+            <Link to="/" className="flex items-center gap-4" aria-label="LXY Studio & Construction — home">
               <span className="logo-pill h-[124px] w-[134px] shrink-0 sm:h-[140px] sm:w-[150px]">
                 <img
                   src={BRAND.logo}
@@ -22,7 +24,7 @@ export default function Footer() {
                 </p>
                 <p className="eyebrow mt-2 text-brass">{BRAND.tagline}</p>
               </div>
-            </div>
+            </Link>
             <p className="mt-7 max-w-md font-serif text-2xl italic leading-snug text-alabaster/85">
               BRICKS, WIRES, PIPES &amp; PERFECTION. ALL UNDER ONE ROOF.
             </p>
@@ -30,8 +32,25 @@ export default function Footer() {
             <p className="mt-1 text-xs font-light text-muted">and across Gujarat</p>
           </div>
 
+          {/* Explore */}
+          <div className="lg:col-span-2">
+            <p className="eyebrow text-copper">EXPLORE</p>
+            <ul className="mt-4 space-y-2.5">
+              {NAV.map((item) => (
+                <li key={item.to}>
+                  <Link
+                    to={item.to}
+                    className="text-sm font-light text-alabaster/75 transition-colors hover:text-copper"
+                  >
+                    {item.label.charAt(0) + item.label.slice(1).toLowerCase()}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
           {/* Registered office */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <p className="eyebrow text-copper">REGISTERED OFFICE</p>
             <p className="mt-4 max-w-sm text-sm font-light leading-[1.9] text-alabaster/75">
               {BRAND.address}
@@ -47,7 +66,7 @@ export default function Footer() {
 
           {/* Contact numbers */}
           <div className="lg:col-span-3">
-            <p className="eyebrow text-copper">PHONE / WHATSAPP</p>
+            <p className="eyebrow text-copper">SPEAK DIRECTLY WITH OUR PARTNERS</p>
             <ul className="mt-4 space-y-3">
               {BRAND.phones.map((phone) => (
                 <li key={phone.digits} className="flex items-center justify-between gap-2">
@@ -73,7 +92,9 @@ export default function Footer() {
                 </li>
               ))}
             </ul>
-            <p className="mt-4 font-serif text-lg italic text-muted">We Answer on Call or Message</p>
+            <p className="mt-4 text-xs font-light leading-relaxed text-muted">
+              Call or message any of our partners for a private consultation.
+            </p>
           </div>
         </div>
 
@@ -81,14 +102,12 @@ export default function Footer() {
           <p className="eyebrow text-muted">
             © {new Date().getFullYear()} {BRAND.name} · {BRAND.legal}
           </p>
-          <a
-            href={whatsappLink(`Hello ${BRAND.name}, I have a project inquiry.`)}
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            to="/contact"
             className="eyebrow inline-flex items-center gap-2 text-brass transition-colors hover:text-copper"
           >
-            INQUIRE NOW <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
+            PRIVATE STUDIO CONSULTATION <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
       </div>
     </footer>

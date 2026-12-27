@@ -8,7 +8,7 @@ export default function FloatingWhatsApp() {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Inquire on WhatsApp"
-      title="We Answer on Call or Message"
+      title="Private Studio Consultation on WhatsApp"
       className="fixed bottom-5 right-5 z-[65] flex h-14 w-14 items-center justify-center rounded-full bg-copper text-white shadow-[0_10px_36px_rgba(192,107,76,0.45)] transition-transform hover:scale-105 hover:bg-[#d17b5b] sm:bottom-7 sm:right-7"
     >
       <MessageCircle className="h-6 w-6" />

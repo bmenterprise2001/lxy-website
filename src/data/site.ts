@@ -101,6 +101,9 @@ export interface Hotspot {
   id: string
   x: number
   y: number
+  /** Optional image-percentage position used on narrow screens (<768px) where the photo is cropped. */
+  mobileX?: number
+  mobileY?: number
   name: string
   category: string
   material: string
@@ -112,10 +115,12 @@ export interface ShowroomScene {
   number: string
   title: string
   subtitle: string
-  division: 'Floor 1 — LXY Studio' | 'Floor 2 — LXY Construction'
+  division: 'Living Spaces' | 'Private Suites'
   divisionShort: string
   image: string
   elevation: string
+  /** Optional object-position (x %) used on narrow screens (<768px). */
+  mobileFocus?: number
   description: string
   hotspots: Hotspot[]
 }
@@ -123,162 +128,176 @@ export interface ShowroomScene {
 export const SHOWROOM_SCENES: ShowroomScene[] = [
   {
     number: '01',
-    title: 'Executive Bar & Kitchen',
-    subtitle: 'Dark walnut, honed stone & moody warm lighting',
-    division: 'Floor 1 — LXY Studio',
-    divisionShort: 'LXY STUDIO',
-    image: '/images/showroom-01.jpg',
-    elevation: 'F.L. +0.150 M',
-    description: 'A social heart built around honest joinery, stone and a considered lighting layer.',
+    title: 'Foyer & Pooja Niche',
+    subtitle: 'Krishna relief panel, teak & cane shoe console, marble flooring',
+    division: 'Living Spaces',
+    divisionShort: 'SIGNATURE RESIDENCE · FOYER',
+    image: '/images/ongoing/render-000.jpg',
+    elevation: 'ENTRY · POOJA NICHE',
+    description:
+      'A composed arrival: a recessed pooja niche lit from a coffered ceiling, anchored by a floating teak console and a cane-fronted shoe cabinet.',
     hotspots: [
       {
         id: 's1a',
-        x: 46,
-        y: 66,
-        name: 'Solid Teak Island',
-        category: 'Bespoke Millwork',
-        material: 'Hand-oiled Burma Teak / honed stone counter',
-        specs: '3.2 m run · integrated storage · concealed Task Lighting',
-        indicativePrice: '₹4.5 L – ₹7.5 L',
+        x: 37,
+        y: 33,
+        mobileX: 40,
+        name: 'Krishna Relief Pooja Panel',
+        category: 'Sacred Art & Niche',
+        material: 'Carved relief panel in antique bronze finish',
+        specs: 'Recessed niche · coffered ceiling light · floating teak console below',
+        indicativePrice: 'Signature Residence · In Execution',
       },
       {
         id: 's1b',
-        x: 72,
-        y: 32,
-        name: 'Brushed Brass Pendant Cluster',
-        category: 'Lighting Detail',
-        material: 'Hand-cast brushed brass / warm 2700K',
-        specs: '3-drop cluster · dimmable · custom canopy',
-        indicativePrice: '₹85,000 – ₹1.6 L',
+        x: 64,
+        y: 60,
+        mobileX: 61,
+        name: 'Teak & Cane Shoe Console',
+        category: 'Bespoke Joinery',
+        material: 'Natural teak frame / woven cane fronts',
+        specs: 'Stepped two-tier cabinet · brass knobs · concealed shoe storage',
+        indicativePrice: 'Signature Residence · In Execution',
       },
     ],
   },
   {
     number: '02',
-    title: 'Terracotta Lounge',
-    subtitle: 'Warm rust walls, curved silhouettes & patinated metal',
-    division: 'Floor 1 — LXY Studio',
-    divisionShort: 'LXY STUDIO',
-    image: '/images/showroom-02.jpg',
-    elevation: 'F.L. +0.000 M',
-    description: 'Tactile lime plaster and soft curves create a quiet, sun-warmed retreat.',
+    title: 'Living Room & Arched Partition',
+    subtitle: 'Black-framed fluted glass arches, floating cane TV console',
+    division: 'Living Spaces',
+    divisionShort: 'SIGNATURE RESIDENCE · LIVING',
+    image: '/images/ongoing/render-002.jpg',
+    elevation: 'LIVING · PARTITION',
+    description:
+      'Arched fluted-glass screens divide the living room from the kitchen while keeping light and sightlines open across the home.',
     hotspots: [
       {
         id: 's2a',
-        x: 34,
-        y: 68,
-        name: 'Curved Bouclé Lounge Chair',
-        category: 'Bespoke Furniture',
-        material: 'Solid walnut frame / ivory bouclé upholstery',
-        specs: '820 mm W · hand-finished frame · 6-week fabrication',
-        indicativePrice: '₹1.2 L – ₹2.1 L',
+        x: 47,
+        y: 50,
+        name: 'Arched Fluted-Glass Partition',
+        category: 'Architectural Screen',
+        material: 'Black metal frames / reeded fluted glass',
+        specs: 'Sliding arched panels · light-diffusing glass · kitchen beyond',
+        indicativePrice: 'Signature Residence · In Execution',
       },
       {
         id: 's2b',
-        x: 76,
-        y: 44,
-        name: 'Lime Plaster & Terracotta Wall',
-        category: 'Surface Craft',
-        material: 'Kutch clay & hand-trowelled lime finish',
-        specs: 'Breathable matte coat · 3-layer mineral application',
-        indicativePrice: '₹280 – ₹450 / sq.ft.',
+        x: 74,
+        y: 70,
+        mobileX: 68,
+        mobileY: 70,
+        name: 'Floating Cane TV Console',
+        category: 'Bespoke Joinery',
+        material: 'Ivory lacquer / natural cane inserts',
+        specs: 'Wall-hung unit · cane-fronted shutters · rounded ends',
+        indicativePrice: 'Signature Residence · In Execution',
       },
     ],
   },
   {
     number: '03',
-    title: 'Signature Living Room',
-    subtitle: 'Alabaster walls, stone fireplace & indoor greens',
-    division: 'Floor 1 — LXY Studio',
-    divisionShort: 'LXY STUDIO',
-    image: '/images/showroom-03.jpg',
-    elevation: 'F.L. +0.000 M',
-    description: 'Calm volumes, generous daylight and a sculptural focal wall for everyday living.',
+    title: 'Living Room Lounge',
+    subtitle: 'Curved bouclé sofa, arched display niches & carved mandir screen',
+    division: 'Living Spaces',
+    divisionShort: 'SIGNATURE RESIDENCE · LIVING',
+    image: '/images/ongoing/render-003.jpg',
+    elevation: 'LIVING · LOUNGE',
+    description:
+      'Soft curves, lime-toned walls and arched niches lined with walnut shelves create a calm lounge beside the carved mandir screen.',
     hotspots: [
       {
         id: 's3a',
-        x: 48,
-        y: 62,
-        name: 'Modular Low-Profile Sofa',
+        x: 52,
+        y: 64,
+        name: 'Curved Bouclé Sofa',
         category: 'Bespoke Furniture',
-        material: 'Kiln-dried teak base / performance linen',
-        specs: '3.6 m L-shape · modular chaise · custom cushion density',
-        indicativePrice: '₹2.8 L – ₹4.8 L',
+        material: 'Ivory bouclé upholstery / walnut plinth base',
+        specs: 'Rounded modular seating · deep cushions · matching ottoman',
+        indicativePrice: 'Signature Residence · In Execution',
       },
       {
         id: 's3b',
-        x: 20,
-        y: 40,
-        name: 'Italian Marble Console',
-        category: 'Stone & Joinery',
-        material: 'Silver travertine / fluted walnut panel',
-        specs: '1600 × 400 × 820 mm · book-matched top',
-        indicativePrice: '₹1.4 L – ₹2.6 L',
+        x: 33,
+        y: 36,
+        mobileX: 31,
+        name: 'Carved Mandir Screen',
+        category: 'Sacred Joinery',
+        material: 'Carved timber screen / brass bells',
+        specs: 'Arched carved panels · hanging brass bells · walnut accents',
+        indicativePrice: 'Signature Residence · In Execution',
       },
     ],
   },
   {
     number: '04',
-    title: 'Master Suite',
-    subtitle: 'Amber glow, fluted wood panelling & soft textiles',
-    division: 'Floor 1 — LXY Studio',
-    divisionShort: 'LXY STUDIO',
-    image: '/images/showroom-04.jpg',
-    elevation: 'F.L. +3.200 M',
-    description: 'A layered private sanctuary with warm timber, quiet lighting and tailored storage.',
+    title: 'Kitchen & Island',
+    subtitle: 'Fluted-glass uppers, dark stone backsplash & walnut-fluted island',
+    division: 'Living Spaces',
+    divisionShort: 'SIGNATURE RESIDENCE · KITCHEN',
+    image: '/images/ongoing/render-004.jpg',
+    elevation: 'KITCHEN · ISLAND',
+    mobileFocus: 30,
+    description:
+      'A precise working kitchen: warm ivory cabinetry, fluted-glass display uppers, a dark stone backsplash and a marble-topped island wrapped in fluted walnut.',
     hotspots: [
       {
         id: 's4a',
-        x: 52,
-        y: 70,
-        name: 'Platform Bed in Fluted Walnut',
-        category: 'Bespoke Furniture',
-        material: 'American Walnut / hand-oiled joinery',
-        specs: 'King 2000 × 2100 mm · integrated cove lighting',
-        indicativePrice: '₹1.8 L – ₹3.2 L',
+        x: 31,
+        y: 72,
+        mobileX: 31,
+        mobileY: 72,
+        name: 'Walnut-Fluted Kitchen Island',
+        category: 'Bespoke Millwork',
+        material: 'Fluted walnut / marble countertop',
+        specs: 'Rounded corners · breakfast ledge · prep surface',
+        indicativePrice: 'Signature Residence · In Execution',
       },
       {
         id: 's4b',
-        x: 80,
-        y: 42,
-        name: 'Fluted Walnut Wall Panel',
-        category: 'Architectural Joinery',
-        material: 'Vertical fluted walnut / brass inlay trim',
-        specs: 'Full-height panelling · acoustic backing · matte oil',
-        indicativePrice: '₹950 – ₹1,650 / sq.ft.',
+        x: 62,
+        y: 27,
+        mobileX: 44,
+        mobileY: 28,
+        name: 'Fluted-Glass Upper Cabinets',
+        category: 'Kitchen Joinery',
+        material: 'Ivory laminate / fluted glass / brass knobs',
+        specs: 'Internally lit display units · open walnut niche below',
+        indicativePrice: 'Signature Residence · In Execution',
       },
     ],
   },
   {
     number: '05',
-    title: 'Turnkey Civil & Facade Showcase',
-    subtitle: 'Modern Ahmedabad villa structure by LXY Construction',
-    division: 'Floor 2 — LXY Construction',
-    divisionShort: 'LXY CONSTRUCTION',
-    image: '/images/showroom-05.jpg',
-    elevation: 'F.L. +0.000 M · G+1',
+    title: 'Master Bedroom Suite',
+    subtitle: 'Palm mural arch, scalloped bouclé bed & cane wardrobes',
+    division: 'Private Suites',
+    divisionShort: 'SIGNATURE RESIDENCE · BEDROOM',
+    image: '/images/ongoing/render-009.jpg',
+    elevation: 'BEDROOM · SUITE',
     description:
-      'Structure, facade, services and landscape coordinated by one civil team — built for the Gujarat climate.',
+      'A restful suite framed by a timber-edged arch of hand-painted palms, a scalloped bouclé bed and a softly lit coffered ceiling.',
     hotspots: [
       {
         id: 's5a',
-        x: 50,
-        y: 58,
-        name: 'Architectural Concrete & Stone Facade',
-        category: 'Civil & Envelope',
-        material: 'Exposed structural concrete / Jaisalmer limestone cladding',
-        specs: 'Deep shade fins · weather-resistant sealant · thermal breaks',
-        indicativePrice: '₹2,400 – ₹3,600 / sq.ft.',
+        x: 41,
+        y: 40,
+        name: 'Arched Palm Mural Headboard',
+        category: 'Feature Wall',
+        material: 'Botanical palm mural / timber arch surround',
+        specs: 'Full-height arch · scalloped upholstered headboard in front',
+        indicativePrice: 'Signature Residence · In Execution',
       },
       {
         id: 's5b',
-        x: 24,
-        y: 42,
-        name: 'Full-Height Glazing System',
-        category: 'Facade Engineering',
-        material: 'Low-E double glazing / anodised aluminium frames',
-        specs: 'Up to 3.0 m panels · SSG detailing · rain-screen junction',
-        indicativePrice: '₹850 – ₹1,400 / sq.ft.',
+        x: 46,
+        y: 72,
+        name: 'Scalloped Bouclé Bed',
+        category: 'Bespoke Furniture',
+        material: 'Ivory bouclé upholstery / blush linen',
+        specs: 'Rounded bolster base · channelled headboard · low profile',
+        indicativePrice: 'Signature Residence · In Execution',
       },
     ],
   },
@@ -309,7 +328,7 @@ export const PROJECTS: Project[] = [
     division: 'LXY Construction + LXY Studio',
     image: '/images/project-01.jpg',
     brief:
-      'A representative concept for a climate-responsive family villa organised around a planted central court, balancing private quiet zones with generous spaces for gathering.',
+      'A concept study for a climate-responsive family villa organised around a planted central court, balancing private quiet zones with generous spaces for gathering.',
     scope: ['Architectural Design', 'Construction & Civil Works', 'Interior Design', 'Turnkey Solutions'],
     specs: [
       { label: 'PLOT CONFIGURATION', value: 'G + 1 Residential' },
@@ -327,7 +346,7 @@ export const PROJECTS: Project[] = [
     division: 'LXY Studio',
     image: '/images/project-02.jpg',
     brief:
-      'A representative interior concept using warm alabaster surfaces, fluted timber and tailored furniture to bring calm and continuity to a double-height city penthouse.',
+      'An interior concept study using warm alabaster surfaces, fluted timber and tailored furniture to bring calm and continuity to a double-height city penthouse.',
     scope: ['Interior Design', 'Space Planning & Layout', '3D Visualization', 'Bespoke Furniture'],
     specs: [
       { label: 'INTERIOR AREA', value: '3,200 sq.ft.' },
@@ -345,7 +364,7 @@ export const PROJECTS: Project[] = [
     division: 'LXY Studio + LXY Construction',
     image: '/images/project-03.jpg',
     brief:
-      'A representative workplace concept pairing disciplined meeting rooms with a warm hospitality-grade reception and collaborative lounge.',
+      'A workplace concept study pairing disciplined meeting rooms with a warm hospitality-grade reception and collaborative lounge.',
     scope: ['Space Planning & Layout', 'Project Management', 'Interior Design', 'Construction & Civil Works'],
     specs: [
       { label: 'TYPOLOGY', value: 'Corporate Office & Client Lounge' },
@@ -363,7 +382,7 @@ export const PROJECTS: Project[] = [
     division: 'LXY Construction',
     image: '/images/project-04.jpg',
     brief:
-      'A representative weekend-home concept shaped by deep verandahs, local stone and shaded outdoor rooms suited to the Saurashtra climate.',
+      'A weekend-home concept study shaped by deep verandahs, local stone and shaded outdoor rooms suited to the Saurashtra climate.',
     scope: ['Architectural Design', 'Construction & Civil Works', 'Project Management'],
     specs: [
       { label: 'CONFIGURATION', value: 'G + 1 with Courtyard & Verandah' },
@@ -381,7 +400,7 @@ export const PROJECTS: Project[] = [
     division: 'LXY Studio',
     image: '/images/project-05.jpg',
     brief:
-      'A representative showroom and studio concept demonstrating modular joinery, custom lighting and material samples in a gallery-like setting.',
+      'A showroom and studio concept study demonstrating modular joinery, custom lighting and material samples in a gallery-like setting.',
     scope: ['Interior Design', '3D Visualization', 'Bespoke Furniture & Lighting'],
     specs: [
       { label: 'TYPOLOGY', value: 'Studio & Material Gallery' },
@@ -579,3 +598,40 @@ export const ESTIMATOR_OPTIONS = {
     'Turnkey Solutions': 26,
   } as Record<string, number>,
 }
+
+export interface OngoingRender {
+  id: string
+  image: string
+  room: string
+  title: string
+  detail: string
+  zone: 'Foyer' | 'Living' | 'Kitchen & Dining' | 'Bedrooms'
+}
+
+export const ONGOING_PROJECT = {
+  title: 'Signature Residence — Ongoing Project',
+  status: 'In Execution',
+  kicker: 'ONGOING PROJECT — CURRENTLY IN EXECUTION',
+  scope: 'Residential Interiors · LXY Studio',
+  summary:
+    'A private residence currently in execution by LXY Studio — warm ivory walls, arched fluted-glass partitions, cane and teak joinery, carved sacred screens and softly sculpted bedrooms, carried from approved renders to site.',
+} as const
+
+export const ONGOING_RENDERS: OngoingRender[] = [
+  { id: 'r00', image: '/images/ongoing/render-000.jpg', room: 'Foyer', zone: 'Foyer', title: 'Foyer & Krishna Relief Pooja Niche', detail: 'Recessed pooja niche with a Krishna relief panel, floating teak console and a stepped teak-and-cane shoe cabinet.' },
+  { id: 'r01', image: '/images/ongoing/render-001.jpg', room: 'Living Room', zone: 'Living', title: 'Living Room with Arched Glass Partition', detail: 'Curved bouclé sofa and ottoman beside black-framed arched fluted-glass screens, a floating TV console and an arched display niche.' },
+  { id: 'r02', image: '/images/ongoing/render-002.jpg', room: 'Living Room', zone: 'Living', title: 'Living Room TV Wall & Cane Console', detail: 'Wall-mounted television above a floating cane-fronted console, with the arched fluted-glass partition opening to the kitchen.' },
+  { id: 'r03', image: '/images/ongoing/render-003.jpg', room: 'Living Room', zone: 'Living', title: 'Living Lounge, Arched Niches & Mandir Screen', detail: 'Curved bouclé seating set against arched niches with walnut shelves, beside the carved mandir screen with brass bells.' },
+  { id: 'r04', image: '/images/ongoing/render-004.jpg', room: 'Kitchen', zone: 'Kitchen & Dining', title: 'Kitchen with Walnut-Fluted Island', detail: 'Ivory cabinetry, fluted-glass uppers and a dark stone backsplash, with a marble-topped island wrapped in fluted walnut.' },
+  { id: 'r05', image: '/images/ongoing/render-005.jpg', room: 'Dining', zone: 'Kitchen & Dining', title: 'Dining Area with Cane Pendant', detail: 'Marble dining table on a brass base beneath a cane pendant, framed by the arched fluted-glass partition.' },
+  { id: 'r06', image: '/images/ongoing/render-006.jpg', room: 'Bedroom', zone: 'Bedrooms', title: 'Bedroom with Fluted Walnut Headboard Wall', detail: 'Curved upholstered headboard set into a fluted walnut dado with a concealed cove light, dressed in warm taupe linen.' },
+  { id: 'r07', image: '/images/ongoing/render-007.jpg', room: 'Bedroom', zone: 'Bedrooms', title: 'Bedroom with Oak Wardrobe', detail: 'The fluted headboard wall and integrated bedside ledges viewed from the wardrobe side, with full-height oak shutters.' },
+  { id: 'r08', image: '/images/ongoing/render-008.jpg', room: 'Bedroom', zone: 'Bedrooms', title: 'Cane Wardrobe & Arched Dressing Mirror', detail: 'Floor-to-ceiling wardrobe with arched cane panels, paired with a backlit arched dressing mirror and woven pendant.' },
+  { id: 'r09', image: '/images/ongoing/render-009.jpg', room: 'Master Bedroom', zone: 'Bedrooms', title: 'Master Bedroom with Palm Mural Arch', detail: 'Scalloped bouclé bed set within a timber-edged arch of painted palms, under a marble-finished coffered ceiling.' },
+  { id: 'r10', image: '/images/ongoing/render-010.jpg', room: 'Master Bedroom', zone: 'Bedrooms', title: 'Master Bedroom TV Wall & Arched Mirror', detail: 'Floating cane-fronted media console beneath the television, with a backlit arched mirror and brass picture light.' },
+  { id: 'r11', image: '/images/ongoing/render-011.jpg', room: 'Master Bedroom', zone: 'Bedrooms', title: 'Master Bedroom Wardrobe & Curved Console', detail: 'Arched cane wardrobe doors with brass handles, a curved floating console and the palm mural arch behind the bed.' },
+  { id: 'r12', image: '/images/ongoing/render-012.jpg', room: 'Master Bedroom', zone: 'Bedrooms', title: 'Master Bedroom Suite Overview', detail: 'A wide view across the suite: floating media console, arched mirror, cane wardrobe and the palm-mural headboard arch.' },
+  { id: 'r13', image: '/images/ongoing/render-013.jpg', room: 'Guest Bedroom', zone: 'Bedrooms', title: 'Guest Bedroom with Terracotta Headboard', detail: 'Charcoal linen against a rust-toned upholstered headboard with cove lighting, glass pendant lights and coral-study artwork.' },
+  { id: 'r14', image: '/images/ongoing/render-014.jpg', room: 'Guest Bedroom', zone: 'Bedrooms', title: 'Guest Bedroom Cane Wardrobe', detail: 'Full-height wardrobe with arched cane panels and brass handles facing the terracotta headboard and upholstered bed.' },
+  { id: 'r15', image: '/images/ongoing/render-015.jpg', room: 'Guest Bedroom', zone: 'Bedrooms', title: 'Guest Bedroom from the Entrance', detail: 'The guest bedroom seen from the doorway, with pendant lights, a rounded bedside table and the rust-toned headboard.' },
+]

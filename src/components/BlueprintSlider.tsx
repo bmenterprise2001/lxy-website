@@ -60,7 +60,7 @@ export default function BlueprintSlider() {
           </div>
           <p className="eyebrow flex items-center gap-2 text-charcoal/55">
             <MoveHorizontal className="h-4 w-4 text-copper" />
-            DRAG THE COPPER DIVIDER OR USE ARROW KEYS
+            DRAG THE DIVIDER TO COMPARE
           </p>
         </div>
 

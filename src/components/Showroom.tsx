@@ -67,16 +67,19 @@ function SceneMedia({
         return { left: x, top: y }
       }
       const pad = 26
+      const narrow = cw < 768
+      const hx = (h: Hotspot) => (narrow && h.mobileX !== undefined ? h.mobileX : h.x)
+      const hy = (h: Hotspot) => (narrow && h.mobileY !== undefined ? h.mobileY : h.y)
       const fits = (px: number) =>
         scene.hotspots.every((h) => {
-          const { left } = place(px, h.x, h.y)
+          const { left } = place(px, hx(h), hy(h))
           return left >= pad && left <= cw - pad
         })
       let chosen = 50
       if (!fits(50)) {
         const overflow = (px: number) =>
           scene.hotspots.reduce((sum, h) => {
-            const { left } = place(px, h.x, h.y)
+            const { left } = place(px, hx(h), hy(h))
             return sum + Math.max(0, pad - left) + Math.max(0, left - (cw - pad))
           }, 0)
         let bestScore = Infinity
@@ -88,8 +91,9 @@ function SceneMedia({
           }
         }
       }
+      if (narrow && scene.mobileFocus !== undefined) chosen = scene.mobileFocus
       setPosX(chosen)
-      setSpots(scene.hotspots.map((h) => place(chosen, h.x, h.y)))
+      setSpots(scene.hotspots.map((h) => place(chosen, hx(h), hy(h))))
     }
 
     measure()
@@ -294,11 +298,11 @@ export default function Showroom() {
         <div>
           <p className="eyebrow text-copper">02 / THE SHOWROOM WALKTHROUGH</p>
           <p className="mt-1 font-serif text-2xl italic text-alabaster sm:text-3xl">
-            Five spaces, one standard.
+            Signature Residence, room by room.
           </p>
         </div>
         <div className="text-right">
-          <p className="eyebrow text-muted">INTERACTIVE GALLERY</p>
+          <p className="eyebrow text-muted">ONGOING · IN EXECUTION</p>
           <p className="eyebrow mt-1 text-alabaster">
             {SHOWROOM_SCENES[activeIndex].number} / 0{SHOWROOM_SCENES.length}
           </p>
@@ -316,8 +320,8 @@ export default function Showroom() {
         <div ref={trackRef} className="flex h-full w-max will-change-transform">
           {SHOWROOM_SCENES.map((scene, index) => {
             const sameFloor =
-              (activeFloor === 1 && scene.division.startsWith('Floor 1')) ||
-              (activeFloor === 2 && scene.division.startsWith('Floor 2'))
+              (activeFloor === 1 && scene.division === 'Living Spaces') ||
+              (activeFloor === 2 && scene.division === 'Private Suites')
             return (
               <article
                 key={scene.number}
@@ -355,7 +359,7 @@ export default function Showroom() {
                     </p>
                   </div>
                   <p className="eyebrow mt-4 max-w-[15rem] leading-relaxed text-copper/90 sm:mt-5 sm:max-w-none">
-                    TAP THE PULSING DOTS TO INSPECT MATERIALS &amp; PIECES
+                    SELECT A MARKER TO VIEW MATERIALS &amp; DETAILS
                   </p>
                 </div>
               </article>
@@ -377,10 +381,10 @@ export default function Showroom() {
             >
               <Layers3 className="h-3.5 w-3.5 shrink-0" />
               <span className="hidden flex-col leading-tight sm:flex">
-                <span className="eyebrow text-[9px]">FLOOR 1</span>
-                <span className="text-[10px] font-medium">LXY Studio (Interiors &amp; Furniture)</span>
+                <span className="eyebrow text-[9px]">ZONE 01</span>
+                <span className="text-[10px] font-medium">Living, Kitchen &amp; Foyer</span>
               </span>
-              <span className="whitespace-nowrap text-[10px] font-medium sm:hidden">F1 · STUDIO</span>
+              <span className="whitespace-nowrap text-[10px] font-medium sm:hidden">LIVING SPACES</span>
             </button>
             <button
               type="button"
@@ -391,10 +395,10 @@ export default function Showroom() {
             >
               <Building2 className="h-3.5 w-3.5 shrink-0" />
               <span className="hidden flex-col leading-tight sm:flex">
-                <span className="eyebrow text-[9px]">FLOOR 2</span>
-                <span className="text-[10px] font-medium">LXY Construction (Civil &amp; Turnkey)</span>
+                <span className="eyebrow text-[9px]">ZONE 02</span>
+                <span className="text-[10px] font-medium">Bedrooms &amp; Private Suites</span>
               </span>
-              <span className="whitespace-nowrap text-[10px] font-medium sm:hidden">F2 · CONSTRUCTION</span>
+              <span className="whitespace-nowrap text-[10px] font-medium sm:hidden">PRIVATE SUITES</span>
             </button>
             <div className="flex border-l border-white/15 pl-1">
               <button
@@ -466,7 +470,7 @@ export default function Showroom() {
               <dd className="text-right text-alabaster/85">{activeHotspot.hotspot.specs}</dd>
             </div>
             <div className="flex justify-between gap-4">
-              <dt className="eyebrow shrink-0 text-muted">INDICATIVE</dt>
+              <dt className="eyebrow shrink-0 text-muted">PROJECT</dt>
               <dd className="text-right font-medium text-brass">
                 {activeHotspot.hotspot.indicativePrice}
               </dd>

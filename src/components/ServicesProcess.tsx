@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { Minus, Plus } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 import { PROCESS_PHASES, PROCESS_TIMELINE, SERVICES } from '../data/site'
 
-export default function ServicesProcess() {
+export default function ServicesProcess({ overview = false }: { overview?: boolean }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0)
 
   return (
@@ -70,6 +72,17 @@ export default function ServicesProcess() {
           })}
         </div>
 
+        {overview && (
+          <div className="mt-10 flex justify-center">
+            <Link
+              to="/services"
+              className="inline-flex items-center gap-2 border border-charcoal px-7 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-charcoal transition-colors hover:border-copper hover:bg-copper hover:text-white"
+            >
+              EXPLORE ALL SERVICES <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        )}
+
         {/* Part B — From Sketch to Structure */}
         <div className="mt-24 border-t border-hairline pt-16">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
@@ -81,7 +94,7 @@ export default function ServicesProcess() {
                 </p>
                 <p className="eyebrow mt-3 text-charcoal/55">TYPICAL DELIVERY WINDOW</p>
                 <p className="mt-6 max-w-sm text-sm font-light leading-[1.85] text-charcoal/65">
-                  A clear, deterministic sequence — so you always know what is happening on site,
+                  A clear, disciplined sequence — so you always know what is happening on site,
                   what is being approved, and what comes next.
                 </p>
               </div>

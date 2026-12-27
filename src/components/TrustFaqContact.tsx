@@ -41,13 +41,21 @@ function AccordionItem({
   )
 }
 
-export default function TrustFaqContact() {
+export default function TrustFaqContact({
+  testimonials = true,
+  faq = true,
+  contact = true,
+}: {
+  testimonials?: boolean
+  faq?: boolean
+  contact?: boolean
+}) {
   const [openFaq, setOpenFaq] = useState<number | null>(0)
 
   return (
     <div className="bg-alabaster text-charcoal">
       {/* Client Testimonials */}
-      <section id="testimonials" className="border-b border-hairline">
+      {testimonials && (<section id="testimonials" className="border-b border-hairline">
         <div className="mx-auto max-w-[1760px] px-5 py-20 sm:px-10 sm:py-28">
           <div className="border-b border-hairline pb-8">
             <p className="eyebrow text-copper">10 / CLIENT TRUST</p>
@@ -72,10 +80,10 @@ export default function TrustFaqContact() {
             ))}
           </div>
         </div>
-      </section>
+      </section>)}
 
       {/* FAQ */}
-      <section id="faq" className="border-b border-hairline">
+      {faq && (<section id="faq" className="border-b border-hairline">
         <div className="mx-auto max-w-[1760px] px-5 py-20 sm:px-10 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-5">
@@ -105,14 +113,14 @@ export default function TrustFaqContact() {
             </div>
           </div>
         </div>
-      </section>
+      </section>)}
 
       {/* Contact Section */}
-      <section id="contact">
+      {contact && (<section id="contact">
         <div className="mx-auto max-w-[1760px] px-5 py-20 sm:px-10 sm:py-28">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
             <div className="lg:col-span-6">
-              <p className="eyebrow text-copper">12 / INQUIRE</p>
+              <p className="eyebrow text-copper">12 / PRIVATE CONSULTATION</p>
               <h2 className="mt-5 font-serif text-[clamp(2.8rem,5.8vw,5.8rem)] leading-[0.96] text-charcoal">
                 Let&apos;s build <span className="italic text-copper">something lasting.</span>
               </h2>
@@ -133,7 +141,7 @@ export default function TrustFaqContact() {
 
             <div className="lg:col-span-6">
               <div className="border border-hairline bg-[#efeae2] p-6 sm:p-9">
-                <p className="eyebrow text-charcoal/50">CALL OR MESSAGE — WE ANSWER ON CALL OR MESSAGE</p>
+                <p className="eyebrow text-charcoal/50">SPEAK DIRECTLY WITH OUR PARTNERS</p>
                 <div className="mt-6 divide-y divide-hairline border-y border-hairline">
                   {BRAND.phones.map((phone) => (
                     <div key={phone.digits} className="flex flex-wrap items-center justify-between gap-3 py-5">
@@ -165,7 +173,7 @@ export default function TrustFaqContact() {
                   ))}
                 </div>
                 <p className="mt-5 font-serif text-xl italic text-charcoal/70">
-                  We Answer on Call or Message
+                  Private Studio Consultation
                 </p>
                 <a
                   href={whatsappLink(`Hello ${BRAND.name}, I would like to discuss my project.`)}
@@ -173,13 +181,13 @@ export default function TrustFaqContact() {
                   rel="noopener noreferrer"
                   className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-copper py-4 text-[10px] font-semibold tracking-[0.2em] text-white transition-colors hover:bg-[#d17b5b]"
                 >
-                  START ON WHATSAPP <ArrowUpRight className="h-4 w-4" />
+                  BEGIN THE CONVERSATION <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </section>)}
     </div>
   )
 }

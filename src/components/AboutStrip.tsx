@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 import { BRAND, VALUE_PILLARS } from '../data/site'
 
 export default function AboutStrip() {
@@ -21,6 +23,12 @@ export default function AboutStrip() {
               envision is the one that gets built, down to the last joint and finish.
             </p>
             <p className="eyebrow mt-7 text-charcoal/50">{BRAND.tagline}</p>
+            <Link
+              to="/studio"
+              className="eyebrow mt-7 inline-flex items-center gap-2 text-copper transition-colors hover:text-charcoal"
+            >
+              DISCOVER THE STUDIO <ArrowUpRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
 
           <div className="lg:col-span-5">

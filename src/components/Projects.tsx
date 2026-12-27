@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { PROJECTS, whatsappLink, type Project } from '../data/site'
 
-export default function Projects() {
+export default function Projects({ preview = false }: { preview?: boolean }) {
   const [activeId, setActiveId] = useState(PROJECTS[0].id)
   const [modalProject, setModalProject] = useState<Project | null>(null)
   const active = PROJECTS.find((p) => p.id === activeId) ?? PROJECTS[0]
@@ -26,8 +27,8 @@ export default function Projects() {
             </h2>
           </div>
           <p className="max-w-sm text-xs font-light leading-relaxed text-charcoal/60">
-            Representative / concept portfolio showcasing our design and execution language.
-            Client photography will be published as projects are handed over.
+            Design studies illustrating our approach to planning, materials and execution.
+            Our Signature Residence, currently in execution, is presented above.
           </p>
         </div>
 
@@ -46,7 +47,7 @@ export default function Projects() {
               />
             ))}
             <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/80 to-transparent p-5 sm:p-8">
-              <p className="eyebrow text-alabaster/75">REPRESENTATIVE PORTFOLIO · {active.number}</p>
+              <p className="eyebrow text-alabaster/75">DESIGN STUDY · {active.number}</p>
               <p className="mt-2 font-serif text-3xl italic text-alabaster sm:text-4xl">
                 {active.title}
               </p>
@@ -118,6 +119,17 @@ export default function Projects() {
             </div>
           </div>
         </div>
+        {preview && (
+        <div className="mt-10 flex justify-center">
+          <Link
+            to="/projects"
+            className="inline-flex items-center gap-2 border border-charcoal px-7 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-charcoal transition-colors hover:border-copper hover:bg-copper hover:text-white"
+          >
+            VIEW ALL PROJECTS <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+      )}
+
       </div>
 
       {/* Case study modal */}

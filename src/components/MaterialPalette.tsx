@@ -110,7 +110,7 @@ export default function MaterialPalette() {
                   className="eyebrow mt-6 inline-flex items-center gap-2 text-brass transition-colors hover:text-copper"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
-                  REQUEST MATERIAL SAMPLE ON WHATSAPP
+                  DISCUSS THIS MATERIAL WITH OUR STUDIO
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
