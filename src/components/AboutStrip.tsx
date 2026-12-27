@@ -1,0 +1,71 @@
+import { BRAND, VALUE_PILLARS } from '../data/site'
+
+export default function AboutStrip() {
+  return (
+    <section id="studio" className="border-b border-hairline bg-alabaster text-charcoal">
+      <div className="mx-auto max-w-[1760px] px-5 py-20 sm:px-10 sm:py-28">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <p className="eyebrow text-copper">03 / THE STUDIO</p>
+            <h2 className="mt-6 font-serif text-[clamp(2.5rem,5.4vw,5.2rem)] leading-[0.98] tracking-tight text-charcoal">
+              One studio for{' '}
+              <span className="italic text-copper">bricks, wires,</span> pipes &amp; perfection.
+            </h2>
+            <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-charcoal/70 sm:text-sm">
+              BRICKS, WIRES, PIPES &amp; PERFECTION. ALL UNDER ONE ROOF.
+            </p>
+            <p className="mt-6 max-w-2xl text-sm font-light leading-[1.9] text-charcoal/70 sm:text-base">
+              {BRAND.name} is an integrated architecture, interior design, bespoke furniture and
+              civil construction practice rooted in Satellite, Ahmedabad. We bring design intent and
+              site execution together under one accountable roof — so the home or workplace you
+              envision is the one that gets built, down to the last joint and finish.
+            </p>
+            <p className="eyebrow mt-7 text-charcoal/50">{BRAND.tagline}</p>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative h-[300px] overflow-hidden border border-hairline sm:h-[420px]">
+              <img
+                src="/images/about-studio.jpg"
+                alt="Architectural detailing by LXY Studio & Construction"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+              <div className="absolute bottom-0 inset-x-0 flex items-center justify-between bg-charcoal/85 px-4 py-3 text-alabaster backdrop-blur-sm">
+                <span className="eyebrow text-alabaster/85">SATELLITE, AHMEDABAD</span>
+                <span className="eyebrow text-brass">23.0225° N, 72.5714° E</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* 4 Value Pillars — 1px architectural strip */}
+        <div className="mt-16 grid grid-cols-1 border-t border-l border-hairline sm:grid-cols-2 lg:grid-cols-4">
+          {VALUE_PILLARS.map((pillar, i) => (
+            <div key={pillar.title} className="border-r border-b border-hairline p-6 sm:p-7">
+              <p className="eyebrow text-copper">0{i + 1}</p>
+              <h3 className="mt-4 font-serif text-2xl text-charcoal">{pillar.title}</h3>
+              <p className="mt-2 text-xs font-light leading-relaxed text-charcoal/60">
+                {pillar.note}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Founding partners (names only) + service areas */}
+        <div className="mt-10 flex flex-col gap-6 border-t border-hairline pt-8 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="eyebrow text-muted">FOUNDING PARTNERS</p>
+            <p className="mt-3 font-serif text-2xl text-charcoal sm:text-3xl">
+              {BRAND.foundingPartners.join('  ·  ')}
+            </p>
+          </div>
+          <div className="md:text-right">
+            <p className="eyebrow text-copper">{BRAND.serviceAreas}</p>
+            <p className="mt-2 text-xs font-light text-charcoal/60">and across Gujarat</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

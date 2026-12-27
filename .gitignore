@@ -1,0 +1,9 @@
+node_modules/
+dist/
+PROMPT.md
+PROMPT.reel-blueprint.backup.md
+AGENTS.md
+FREE_MODELS.md
+.DS_Store
+*.log
+tsconfig.tsbuildinfo
