@@ -60,7 +60,7 @@ export default function TrustFaqContact({
           <div className="border-b border-[#D4AF78]/25 pb-8">
             <p className="eyebrow text-copper">10 / CLIENT TRUST</p>
             <h2 className="mt-4 font-serif text-[clamp(2.6rem,5.4vw,5.2rem)] leading-[0.98] text-alabaster">
-              Built on <span className="italic text-copper">confidence.</span>
+              Held in <span className="italic text-copper">quiet confidence.</span>
             </h2>
           </div>
           <div className="mt-10 grid grid-cols-1 divide-y divide-[#D4AF78]/25 border-b border-[#D4AF78]/25 md:grid-cols-3 md:divide-x md:divide-y-0">
@@ -90,10 +90,10 @@ export default function TrustFaqContact({
               <div className="lg:sticky lg:top-28">
                 <p className="eyebrow text-copper">11 / FREQUENTLY ASKED</p>
                 <h2 className="mt-5 font-serif text-[clamp(2.8rem,5.4vw,5.4rem)] leading-[0.98] text-alabaster">
-                  Questions, <span className="italic text-copper">Clarified.</span>
+                  Questions, <span className="italic text-copper">considered.</span>
                 </h2>
                 <p className="mt-6 max-w-sm text-sm font-light leading-[1.9] text-alabaster/65">
-                  Straight answers about our services, timelines and how we work across Ahmedabad,
+                  Notes on disciplines, delivery and how the studio works across Ahmedabad,
                   Gandhinagar &amp; Bhavnagar.
                 </p>
               </div>
@@ -122,7 +122,7 @@ export default function TrustFaqContact({
             <div className="lg:col-span-6">
               <p className="eyebrow text-copper">12 / PRIVATE CONSULTATION</p>
               <h2 className="mt-5 font-serif text-[clamp(2.8rem,5.8vw,5.8rem)] leading-[0.96] text-alabaster">
-                Let&apos;s build <span className="italic text-copper">something lasting.</span>
+                Commission a <span className="italic text-copper">residence.</span>
               </h2>
               <p className="mt-6 max-w-lg text-sm font-light leading-[1.9] text-alabaster/70">
                 {BRAND.heroTagline}
@@ -141,47 +141,37 @@ export default function TrustFaqContact({
 
             <div className="lg:col-span-6">
               <div className="card-luxe p-6 sm:p-9">
-                <p className="eyebrow text-alabaster/50">SPEAK DIRECTLY WITH OUR PARTNERS</p>
-                <div className="mt-6 divide-y divide-[#D4AF78]/25 border-y border-[#D4AF78]/25">
-                  {BRAND.phones.map((phone) => (
-                    <div key={phone.digits} className="flex flex-wrap items-center justify-between gap-3 py-5">
-                      <a
-                        href={`tel:+${phone.digits}`}
-                        className="group flex items-center gap-3 font-mono text-lg text-alabaster transition-colors hover:text-copper sm:text-2xl"
-                      >
-                        <Phone className="h-4 w-4 text-copper" />
-                        {phone.display}
-                        {phone.primary && (
-                          <span className="eyebrow border border-copper px-2 py-0.5 text-[8px] text-copper">
-                            PRIMARY
-                          </span>
-                        )}
-                      </a>
-                      <a
-                        href={whatsappLink(
-                          `Hello ${BRAND.name}, I would like to inquire about a project.`,
-                          phone.digits
-                        )}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 border border-[#D4AF78]/35 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-alabaster transition-colors hover:border-copper hover:bg-copper hover:text-obsidian"
-                      >
-                        <MessageCircle className="h-3.5 w-3.5" />
-                        WHATSAPP
-                      </a>
-                    </div>
-                  ))}
+                <p className="eyebrow text-alabaster/50">THE STUDIO LINE</p>
+                <div className="mt-6 border-y border-[#D4AF78]/25 py-5">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <a
+                      href={`tel:+${BRAND.primaryPhone}`}
+                      className="group flex items-center gap-3 font-mono text-lg text-alabaster transition-colors hover:text-copper sm:text-2xl"
+                    >
+                      <Phone className="h-4 w-4 text-copper" />
+                      {BRAND.primaryPhoneDisplay}
+                    </a>
+                    <a
+                      href={whatsappLink(`Hello ${BRAND.name}, I would like to request a private consultation.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 border border-[#D4AF78]/35 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-alabaster transition-colors hover:border-copper hover:bg-copper hover:text-obsidian"
+                    >
+                      <MessageCircle className="h-3.5 w-3.5" />
+                      WHATSAPP
+                    </a>
+                  </div>
                 </div>
                 <p className="mt-5 font-serif text-xl italic text-alabaster/70">
-                  Private Studio Consultation
+                  Private Consultation
                 </p>
                 <a
-                  href={whatsappLink(`Hello ${BRAND.name}, I would like to discuss my project.`)}
+                  href={whatsappLink(`Hello ${BRAND.name}, I would like to request a private consultation.`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-copper py-4 text-[10px] font-semibold tracking-[0.2em] text-obsidian transition-colors hover:bg-[#E5C794]"
                 >
-                  BEGIN THE CONVERSATION <ArrowUpRight className="h-4 w-4" />
+                  PRIVATE CONSULTATION <ArrowUpRight className="h-4 w-4" />
                 </a>
               </div>
             </div>

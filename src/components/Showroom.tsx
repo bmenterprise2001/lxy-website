@@ -460,13 +460,13 @@ export default function Showroom() {
           </dl>
           <a
             href={whatsappLink(
-              `Hello LXY Studio & Construction, I would like to inquire about "${activeHotspot.hotspot.name}" seen in the ${SHOWROOM_SCENES[activeHotspot.sceneIndex].title} showroom scene (${activeHotspot.hotspot.material}). Please share details.`
+              `Hello LXY Studio & Construction, I would like to consult the studio on "${activeHotspot.hotspot.name}" from the ${SHOWROOM_SCENES[activeHotspot.sceneIndex].title} (${activeHotspot.hotspot.material}).`
             )}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-copper py-3 text-[10px] font-semibold tracking-[0.18em] text-obsidian transition-colors hover:bg-[#E5C794]"
           >
-            INQUIRE ON WHATSAPP
+            CONSULT THE STUDIO
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>

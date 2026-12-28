@@ -23,12 +23,12 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
           <div>
             <p className="eyebrow text-copper">04 / CURATED PROJECTS</p>
             <h2 className="mt-4 font-serif text-[clamp(2.6rem,5.4vw,5.2rem)] leading-[0.98] text-alabaster">
-              Spaces with <span className="italic text-copper">a point of view.</span>
+              Studies in <span className="italic text-copper">quiet proportion.</span>
             </h2>
           </div>
           <p className="max-w-sm text-xs font-light leading-relaxed text-alabaster/60">
-            Design studies illustrating our approach to planning, materials and execution.
-            Our Signature Residence, currently in execution, is presented above.
+            Design studies in planning, material and execution.
+            The Signature Residence, now in execution, is presented above.
           </p>
         </div>
 
@@ -212,7 +212,7 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
                 rel="noopener noreferrer"
                 className="mt-9 inline-flex items-center gap-2 rounded-full bg-copper px-6 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-obsidian hover:bg-[#E5C794]"
               >
-                DISCUSS A SIMILAR PROJECT <ArrowUpRight className="h-3.5 w-3.5" />
+                COMMISSION A SIMILAR RESIDENCE <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>

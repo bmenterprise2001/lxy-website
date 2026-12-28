@@ -10,24 +10,24 @@ export default function AboutStrip() {
           <div className="lg:col-span-7">
             <p className="eyebrow text-copper">03 / THE STUDIO</p>
             <h2 className="mt-6 font-serif text-[clamp(2.5rem,5.4vw,5.2rem)] leading-[0.98] tracking-tight text-alabaster">
-              One studio for{' '}
-              <span className="italic text-copper">bricks, wires,</span> pipes &amp; perfection.
+              One atelier for{' '}
+              <span className="italic text-copper">architecture,</span> interiors &amp; making.
             </h2>
             <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-alabaster/70 sm:text-sm">
               BRICKS, WIRES, PIPES &amp; PERFECTION. ALL UNDER ONE ROOF.
             </p>
             <p className="mt-6 max-w-2xl text-sm font-light leading-[1.9] text-alabaster/70 sm:text-base">
-              {BRAND.name} is an integrated architecture, interior design, bespoke furniture and
-              civil construction practice rooted in Satellite, Ahmedabad. We bring design intent and
-              site execution together under one accountable roof — so the home or workplace you
-              envision is the one that gets built, down to the last joint and finish.
+              {BRAND.name} is an architecture, interior, bespoke furniture and civil construction
+              atelier in Satellite, Ahmedabad. Design intent and site execution are held under one
+              roof, so the residence or workplace that is drawn is the one that is made, down to the
+              last joint and finish.
             </p>
             <p className="eyebrow mt-7 text-alabaster/50">{BRAND.tagline}</p>
             <Link
               to="/studio"
               className="eyebrow mt-7 inline-flex items-center gap-2 text-copper transition-colors hover:text-alabaster"
             >
-              DISCOVER THE STUDIO <ArrowUpRight className="h-3.5 w-3.5" />
+              ENTER THE STUDIO <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 

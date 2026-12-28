@@ -8,10 +8,10 @@ export default function ServicesPage() {
   return (
     <>
       <PageBanner
-        eyebrow="OUR SERVICES"
+        eyebrow="THE DISCIPLINES"
         title="Eight disciplines."
-        accent="One accountable roof."
-        intro="Architecture, interiors, visualisation, planning, civil construction, renovation, project management and turnkey delivery — coordinated by one studio from Satellite, Ahmedabad."
+        accent="One atelier."
+        intro="Architecture, interiors, visualisation, planning, civil construction, renovation, project stewardship and turnkey delivery — held by one studio in Satellite, Ahmedabad."
         image="/images/ongoing/render-003.jpg"
         imageAlt="Living room interior from the Signature Residence ongoing project"
       />
@@ -44,7 +44,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-[1760px] px-5 py-20 sm:px-10 sm:py-24">
           <p className="eyebrow text-copper">OUR COMMITMENT</p>
           <h2 className="mt-4 font-serif text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.98]">
-            Four principles, <span className="italic text-copper">held throughout.</span>
+            Four principles, <span className="italic text-copper">kept throughout.</span>
           </h2>
           <div className="mt-10 grid grid-cols-1 border-l border-t border-[#D4AF78]/25 sm:grid-cols-2 lg:grid-cols-4">
             {VALUE_PILLARS.map((pillar, i) => (
@@ -68,14 +68,14 @@ export default function ServicesPage() {
               </p>
               <p className="eyebrow mt-3 text-alabaster/55">TYPICAL DELIVERY WINDOW</p>
               <p className="mt-6 max-w-sm text-sm font-light leading-[1.85] text-alabaster/65">
-                A clear, disciplined sequence — so you always know what is happening on site, what is
-                being approved, and what comes next.
+                A measured sequence, so the residence proceeds with clarity: what is drawn, what is
+                approved, and what follows on site.
               </p>
               <Link
                 to="/estimator"
                 className="eyebrow mt-8 inline-flex items-center gap-2 text-copper transition-colors hover:text-alabaster"
               >
-                ESTIMATE YOUR INVESTMENT <ArrowUpRight className="h-3.5 w-3.5" />
+                REQUEST AN INDICATIVE RANGE <ArrowUpRight className="h-3.5 w-3.5" />
               </Link>
             </div>
             <div className="lg:col-span-8">
@@ -100,7 +100,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <ConsultationCta title="Commission a service," accent="or the complete project." />
+      <ConsultationCta title="Commission a discipline," accent="or the complete residence." />
     </>
   )
 }

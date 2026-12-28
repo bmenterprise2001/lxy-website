@@ -11,7 +11,7 @@ export default function StudioPage() {
         eyebrow="THE STUDIO"
         title="Design intent and site execution,"
         accent="under one roof."
-        intro={`${BRAND.name} is an integrated architecture, interior design, bespoke furniture and civil construction practice rooted in Satellite, Ahmedabad.`}
+        intro={`${BRAND.name} is an architecture, interior and civil atelier in Satellite, Ahmedabad — quiet luxury, curated materiality and turnkey stewardship.`}
         image="/images/about-studio.jpg"
         imageAlt="Architectural detailing by LXY Studio & Construction"
       >
@@ -26,7 +26,7 @@ export default function StudioPage() {
             <div className="lg:col-span-5">
               <p className="eyebrow text-copper">FOUNDING PARTNERS</p>
               <h2 className="mt-4 font-serif text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.98]">
-                Led personally, <span className="italic text-copper">from first sketch to handover.</span>
+                Held personally, <span className="italic text-copper">from first sketch to handover.</span>
               </h2>
             </div>
             <div className="lg:col-span-7">
@@ -55,7 +55,7 @@ export default function StudioPage() {
       </section>
 
       <MaterialPalette />
-      <ConsultationCta eyebrow="MEET THE STUDIO" title="Speak directly" accent="with our partners." />
+      <ConsultationCta eyebrow="THE STUDIO" title="Request a private" accent="consultation." />
     </>
   )
 }

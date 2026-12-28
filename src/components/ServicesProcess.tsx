@@ -14,7 +14,7 @@ export default function ServicesProcess({ overview = false }: { overview?: boole
         <div className="border-b border-[#D4AF78]/25 pb-8">
           <p className="eyebrow text-copper">07 / OUR SERVICES</p>
           <h2 className="mt-4 font-serif text-[clamp(2.6rem,5.4vw,5.2rem)] leading-[0.98] text-alabaster">
-            All disciplines. <span className="italic text-copper">One roof.</span>
+            Eight disciplines. <span className="italic text-copper">One atelier.</span>
           </h2>
         </div>
 
@@ -78,7 +78,7 @@ export default function ServicesProcess({ overview = false }: { overview?: boole
               to="/services"
               className="inline-flex items-center gap-2 border border-[#D4AF78]/45 px-7 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-alabaster transition-colors hover:border-copper hover:bg-copper hover:text-obsidian"
             >
-              EXPLORE ALL SERVICES <ArrowUpRight className="h-3.5 w-3.5" />
+              VIEW THE DISCIPLINES <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         )}
@@ -94,8 +94,8 @@ export default function ServicesProcess({ overview = false }: { overview?: boole
                 </p>
                 <p className="eyebrow mt-3 text-alabaster/55">TYPICAL DELIVERY WINDOW</p>
                 <p className="mt-6 max-w-sm text-sm font-light leading-[1.85] text-alabaster/65">
-                  A clear, disciplined sequence — so you always know what is happening on site,
-                  what is being approved, and what comes next.
+                  A measured sequence, so the commission proceeds with clarity from drawing
+                  to documented handover.
                 </p>
               </div>
             </div>

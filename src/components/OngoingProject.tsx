@@ -67,7 +67,7 @@ export function OngoingShowcase({ compact = false }: { compact?: boolean }) {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-alabaster transition-colors hover:border-copper hover:text-copper"
               >
-                DISCUSS A SIMILAR RESIDENCE
+                COMMISSION A SIMILAR RESIDENCE
               </a>
             </div>
           </div>
@@ -148,8 +148,8 @@ export function OngoingGallery() {
               Signature Residence, <span className="italic text-copper">room by room.</span>
             </h2>
             <p className="mt-4 max-w-xl text-sm font-light leading-[1.85] text-alabaster/65">
-              Approved design renders of the residence currently in execution. Select any view to open it
-              full screen.
+              Approved renders of the residence now in execution. Select any view to study it
+              at full scale.
             </p>
           </div>
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filter renders by space">

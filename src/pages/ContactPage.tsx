@@ -30,10 +30,10 @@ export default function ContactPage() {
   return (
     <>
       <PageBanner
-        eyebrow="CONTACT"
-        title="Private Studio"
-        accent="Consultation"
-        intro="Speak directly with our partners about your residence, workplace or renovation. Share a few details and we will arrange a site visit at your convenience."
+        eyebrow="PRIVATE CONSULTATION"
+        title="Commission a"
+        accent="Residence"
+        intro="A private audience with the studio for a residence, workplace or considered renovation. Share a brief and we will arrange a studio visit at your convenience."
         image="/images/ongoing/render-000.jpg"
         imageAlt="Foyer and pooja niche from the Signature Residence ongoing project"
       />
@@ -41,9 +41,9 @@ export default function ContactPage() {
       <section className="section-rich border-b border-[#D4AF78]/25 text-alabaster">
         <div className="mx-auto grid max-w-[1760px] gap-12 px-5 py-20 sm:px-10 sm:py-28 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <p className="eyebrow text-copper">SPEAK DIRECTLY WITH OUR PARTNERS</p>
+            <p className="eyebrow text-copper">THE STUDIO LINE</p>
             <h2 className="mt-4 font-serif text-[clamp(2.3rem,4.6vw,4.2rem)] leading-[0.98]">
-              Call, message, <span className="italic text-copper">or visit the studio.</span>
+              Private Consultation, <span className="italic text-copper">by appointment.</span>
             </h2>
 
             <div className="mt-10 border-t border-[#D4AF78]/25 pt-6">
@@ -72,39 +72,34 @@ export default function ContactPage() {
               </a>
             </div>
 
-            <div className="mt-8 divide-y divide-[#D4AF78]/25 border-y border-[#D4AF78]/25">
-              {BRAND.phones.map((p) => (
-                <div key={p.digits} className="flex flex-wrap items-center justify-between gap-3 py-5">
-                  <a
-                    href={`tel:+${p.digits}`}
-                    className="flex items-center gap-3 font-mono text-lg text-alabaster transition-colors hover:text-copper sm:text-2xl"
-                  >
-                    <Phone className="h-4 w-4 text-copper" />
-                    {p.display}
-                    {p.primary && (
-                      <span className="eyebrow border border-copper px-2 py-0.5 text-[8px] text-copper">PRIMARY</span>
-                    )}
-                  </a>
-                  <a
-                    href={whatsappLink(`Hello ${BRAND.name}, I would like to inquire about a project.`, p.digits)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 border border-[#D4AF78]/35 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-alabaster transition-colors hover:border-copper hover:bg-copper hover:text-obsidian"
-                  >
-                    <MessageCircle className="h-3.5 w-3.5" />
-                    WHATSAPP
-                  </a>
-                </div>
-              ))}
+            <div className="mt-8 border-y border-[#D4AF78]/25 py-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <a
+                  href={`tel:+${BRAND.primaryPhone}`}
+                  className="flex items-center gap-3 font-mono text-lg text-alabaster transition-colors hover:text-copper sm:text-2xl"
+                >
+                  <Phone className="h-4 w-4 text-copper" />
+                  {BRAND.primaryPhoneDisplay}
+                </a>
+                <a
+                  href={whatsappLink(`Hello ${BRAND.name}, I would like to request a private consultation.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 border border-[#D4AF78]/35 px-3 py-2 text-[10px] font-semibold tracking-[0.14em] text-alabaster transition-colors hover:border-copper hover:bg-copper hover:text-obsidian"
+                >
+                  <MessageCircle className="h-3.5 w-3.5" />
+                  WHATSAPP
+                </a>
+              </div>
             </div>
           </div>
 
           <div className="lg:col-span-7">
             <form onSubmit={send} className="card-luxe p-6 sm:p-10">
-              <p className="eyebrow text-copper">WHATSAPP ENQUIRY</p>
-              <h2 className="mt-3 font-serif text-3xl text-alabaster sm:text-4xl">Tell us about your project</h2>
+              <p className="eyebrow text-copper">PRIVATE CONSULTATION</p>
+              <h2 className="mt-3 font-serif text-3xl text-alabaster sm:text-4xl">Share a brief with the studio</h2>
               <p className="mt-3 text-sm font-light leading-relaxed text-alabaster/65">
-                Your enquiry opens in WhatsApp, addressed to our studio, so you can review it before sending.
+                Your note opens in WhatsApp, addressed to the studio, so you may review it before sending.
               </p>
 
               <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -113,7 +108,7 @@ export default function ContactPage() {
                   <input className={field} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
                 </label>
                 <label className="block">
-                  <span className="eyebrow text-alabaster/55">PHONE NUMBER</span>
+                  <span className="eyebrow text-alabaster/55">TELEPHONE</span>
                   <input
                     className={field}
                     value={phone}
@@ -125,7 +120,7 @@ export default function ContactPage() {
               </div>
 
               <label className="mt-6 block">
-                <span className="eyebrow text-alabaster/55">SERVICE OF INTEREST</span>
+                <span className="eyebrow text-alabaster/55">DISCIPLINE OF INTEREST</span>
                 <select className={field} value={service} onChange={(e) => setService(e.target.value)}>
                   {SERVICES.map((s) => (
                     <option key={s.name} value={s.name}>
@@ -136,12 +131,12 @@ export default function ContactPage() {
               </label>
 
               <label className="mt-6 block">
-                <span className="eyebrow text-alabaster/55">PROJECT NOTES</span>
+                <span className="eyebrow text-alabaster/55">COMMISSION NOTES</span>
                 <textarea
                   className={`${field} min-h-[140px] resize-y`}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Location, approximate area, and the spaces you would like designed."
+                  placeholder="Location, approximate area, and the rooms you wish considered."
                 />
               </label>
 
@@ -149,7 +144,7 @@ export default function ContactPage() {
                 type="submit"
                 className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-copper py-4 text-[10px] font-semibold tracking-[0.2em] text-obsidian transition-colors hover:bg-[#E5C794]"
               >
-                SEND ENQUIRY ON WHATSAPP <ArrowUpRight className="h-4 w-4" />
+                SCHEDULE A STUDIO VISIT <ArrowUpRight className="h-4 w-4" />
               </button>
             </form>
           </div>

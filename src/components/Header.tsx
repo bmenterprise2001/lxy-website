@@ -112,7 +112,7 @@ export default function Header() {
               onClick={goContact}
               className="hidden items-center gap-2 rounded-full border sm:inline-flex border-[#d9b77f]/70 bg-[#d9b77f]/10 px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] text-[#f1dfc0] backdrop-blur-md transition-all hover:bg-[#d9b77f] hover:text-[#1a1611] sm:px-5"
             >
-              CONSULT
+              CONSULTATION
               <ArrowUpRight className="h-3.5 w-3.5" />
             </button>
             <button
@@ -169,7 +169,7 @@ export default function Header() {
               tabIndex={open ? 0 : -1}
               className="w-full rounded-full bg-copper py-4 text-xs font-semibold tracking-[0.2em] text-obsidian"
             >
-              PRIVATE STUDIO CONSULTATION
+              PRIVATE CONSULTATION
             </button>
           </div>
         </div>

@@ -48,7 +48,7 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   '/contact': {
     title: `Private Studio Consultation — ${SITE}`,
     description:
-      'Contact LXY Studio & Construction at 53/N, Nandanvan-5, Satellite, Jodhpur Gam, Ahmedabad. Call or WhatsApp +91 90677 00301, +91 84013 07167 or +91 73833 70069.',
+      'Private consultation with LXY Studio & Construction at 53/N, Nandanvan-5, Satellite, Jodhpur Gam, Ahmedabad. Studio line +91 90677 00301.',
   },
 }
 

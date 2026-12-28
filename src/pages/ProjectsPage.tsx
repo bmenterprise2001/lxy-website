@@ -11,7 +11,7 @@ export default function ProjectsPage() {
       <OngoingGallery />
       <Projects />
       <BlueprintSlider />
-      <ConsultationCta title="Have a residence in mind?" accent="Let us draw it first." />
+      <ConsultationCta title="Commission a residence," accent="drawn before it is built." />
     </>
   )
 }

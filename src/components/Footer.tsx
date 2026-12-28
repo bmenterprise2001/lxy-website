@@ -63,36 +63,29 @@ export default function Footer() {
             </a>
           </div>
 
-          {/* Contact numbers */}
+          {/* Studio line */}
           <div className="lg:col-span-3">
-            <p className="eyebrow text-copper">SPEAK DIRECTLY WITH OUR PARTNERS</p>
-            <ul className="mt-4 space-y-3">
-              {BRAND.phones.map((phone) => (
-                <li key={phone.digits} className="flex items-center justify-between gap-2">
-                  <a
-                    href={`tel:+${phone.digits}`}
-                    className="inline-flex items-center gap-2 font-mono text-xs text-alabaster/85 transition-colors hover:text-copper sm:text-sm"
-                  >
-                    <Phone className="h-3.5 w-3.5 text-brass" />
-                    {phone.display}
-                  </a>
-                  <a
-                    href={whatsappLink(
-                      `Hello ${BRAND.name}, I would like to inquire about a project.`,
-                      phone.digits
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-alabaster/45 transition-colors hover:text-copper"
-                    aria-label={`WhatsApp ${phone.display}`}
-                  >
-                    <MessageCircle className="h-4 w-4" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <p className="eyebrow text-copper">PRIVATE CONSULTATION</p>
+            <div className="mt-4 flex items-center justify-between gap-2">
+              <a
+                href={`tel:+${BRAND.primaryPhone}`}
+                className="inline-flex items-center gap-2 font-mono text-xs text-alabaster/85 transition-colors hover:text-copper sm:text-sm"
+              >
+                <Phone className="h-3.5 w-3.5 text-brass" />
+                {BRAND.primaryPhoneDisplay}
+              </a>
+              <a
+                href={whatsappLink(`Hello ${BRAND.name}, I would like to request a private consultation.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-alabaster/45 transition-colors hover:text-copper"
+                aria-label={`WhatsApp ${BRAND.primaryPhoneDisplay}`}
+              >
+                <MessageCircle className="h-4 w-4" />
+              </a>
+            </div>
             <p className="mt-4 text-xs font-light leading-relaxed text-muted">
-              Call or message any of our partners for a private consultation.
+              Consultations are arranged by appointment on the studio line.
             </p>
           </div>
         </div>
@@ -105,7 +98,7 @@ export default function Footer() {
             to="/contact"
             className="eyebrow inline-flex items-center gap-2 text-brass transition-colors hover:text-copper"
           >
-            PRIVATE STUDIO CONSULTATION <ArrowUpRight className="h-3.5 w-3.5" />
+            PRIVATE CONSULTATION <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
         </div>
       </div>

@@ -16,7 +16,7 @@ export default function MaterialPalette() {
               Materials that <span className="italic text-brass">age beautifully.</span>
             </h2>
           </div>
-          <p className="eyebrow text-muted">SELECT A MATERIAL TO EXPLORE ITS CHARACTER</p>
+          <p className="eyebrow text-muted">SELECT A MATERIAL TO READ ITS CHARACTER</p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
@@ -110,7 +110,7 @@ export default function MaterialPalette() {
                   className="eyebrow mt-6 inline-flex items-center gap-2 text-brass transition-colors hover:text-copper"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
-                  DISCUSS THIS MATERIAL WITH OUR STUDIO
+                  CONSULT THE STUDIO ON THIS MATERIAL
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
