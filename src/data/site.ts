@@ -4,8 +4,7 @@ export const BRAND = {
   logo: '/images/lxy-logo.webp',
   tagline: 'PLAN • DESIGN • BUILD • TRANSFORM',
   heroTagline: 'BRICKS, WIRES, PIPES & PERFECTION. ALL UNDER ONE ROOF.',
-  address:
-    '53/N, Nandanvan-5, Nr. Prerna Tirth Bunglows, Satellite, Jodhpur Gam, Ahmedabad - 380015, Gujarat',
+  address: 'Satellite, Ahmedabad, Gujarat',
   serviceAreas: 'Serving Ahmedabad, Gandhinagar & Bhavnagar',
   serviceAreasFull: 'Serving Ahmedabad, Gandhinagar & Bhavnagar (and across Gujarat)',
   email: 'info@lxyconstruction.in',
@@ -337,8 +336,8 @@ export const PROJECTS: Project[] = [
   {
     id: 'p2',
     number: '02',
-    title: 'Nandanvan Penthouse',
-    location: 'Jodhpur Gam, Ahmedabad',
+    title: 'Satellite Penthouse',
+    location: 'Satellite, Ahmedabad',
     area: '3,200 sq.ft.',
     typology: 'Luxury Interior & Bespoke Furniture',
     division: 'LXY Studio',
@@ -391,7 +390,7 @@ export const PROJECTS: Project[] = [
   {
     id: 'p5',
     number: '05',
-    title: 'Prerna Design Studio',
+    title: 'Prahlad Design Studio',
     location: 'Prahlad Nagar, Ahmedabad',
     area: '2,100 sq.ft.',
     typology: 'Bespoke Furniture & Lighting',
@@ -507,7 +506,7 @@ export const TESTIMONIALS = [
     quote:
       'The material honesty is what stayed with us — the timber, stone and lighting feel considered in every room, and the site was managed with remarkable discipline.',
     attribution: 'Penthouse Client',
-    location: 'Jodhpur Gam, Ahmedabad',
+    location: 'Satellite, Ahmedabad',
   },
   {
     quote:
@@ -532,7 +531,7 @@ export const FAQS = [
   },
   {
     q: 'Which areas do you serve?',
-    a: 'Serving Ahmedabad, Gandhinagar & Bhavnagar, and across Gujarat. The registered office is in Satellite, Jodhpur Gam, Ahmedabad.',
+    a: 'Serving Ahmedabad, Gandhinagar & Bhavnagar, and across Gujarat. The registered office is in Satellite, Ahmedabad.',
   },
   {
     q: 'How does project management work?',
