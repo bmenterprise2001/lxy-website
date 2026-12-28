@@ -36,6 +36,7 @@ export default function ArchitecturalGrimoire({
   const [readerIndex, setReaderIndex] = useState(0)
   const [ready, setReady] = useState(false)
   const [fallback, setFallback] = useState(false)
+  const [hudVisible, setHudVisible] = useState(false)
   const [chapter, setChapter] = useState<(typeof CHAPTERS)[number]['id']>('all')
   const pushedHistoryRef = useRef(false)
   const readerOpenRef = useRef(false)
@@ -72,12 +73,15 @@ export default function ArchitecturalGrimoire({
     if (!canvas) return
     if (!webglAvailable()) {
       setFallback(true)
+      setHudVisible(true)
       return
     }
 
     let cancelled = false
     let handle: GrimoireSceneHandle | null = null
     const parent = canvas.parentElement
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) setHudVisible(true)
 
     createGrimoireScene(canvas, {
       onActivePlate: (index) => {
@@ -90,7 +94,13 @@ export default function ArchitecturalGrimoire({
         if (!cancelled) setReady(true)
       },
       onError: () => {
-        if (!cancelled) setFallback(true)
+        if (!cancelled) {
+          setFallback(true)
+          setHudVisible(true)
+        }
+      },
+      onSummonHud: () => {
+        if (!cancelled) setHudVisible(true)
       },
     })
       .then((scene) => {
@@ -102,7 +112,10 @@ export default function ArchitecturalGrimoire({
         sceneRef.current = scene
       })
       .catch(() => {
-        if (!cancelled) setFallback(true)
+        if (!cancelled) {
+          setFallback(true)
+          setHudVisible(true)
+        }
       })
 
     const onResize = () => handle?.resize()
@@ -206,8 +219,16 @@ export default function ArchitecturalGrimoire({
         )}
       </div>
 
-      <div className="grimoire-hud pointer-events-none absolute inset-x-0 bottom-0 z-20 px-3 pb-2.5 pt-8 sm:px-6 sm:pb-3">
-        <div className="pointer-events-auto mx-auto flex w-full max-w-[1760px] flex-col gap-2 pr-16 sm:pr-24">
+      <div
+        className={`grimoire-hud pointer-events-none absolute inset-x-0 bottom-0 z-20 px-3 pb-2.5 pt-8 sm:px-6 sm:pb-3 ${
+          hudVisible ? 'is-visible' : ''
+        }`}
+      >
+        <div
+          className={`mx-auto flex w-full max-w-[1760px] flex-col gap-2 pr-16 sm:pr-24 ${
+            hudVisible ? 'pointer-events-auto' : 'pointer-events-none'
+          }`}
+        >
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <p className="eyebrow max-w-[46rem] truncate text-[8px] tracking-[0.16em] text-[#f1dfc0] sm:text-[10px] sm:tracking-[0.2em]">
               {plateLabel(active)}

@@ -38,7 +38,7 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   '/studio': {
     title: `The Studio — ${SITE}`,
     description:
-      'Meet LXY Studio & Construction, founded by Jaydeep Gohil, Dikshit Kalani and Jalpan Sarvaiya. Architecture, interiors and civil construction from Satellite, Ahmedabad, serving Ahmedabad, Gandhinagar & Bhavnagar.',
+      'LXY Studio & Construction — architecture, interiors and civil construction from Satellite, Ahmedabad. Studio Desk private consultation, serving Ahmedabad, Gandhinagar & Bhavnagar.',
   },
   '/estimator': {
     title: `Project Investment Estimator — ${SITE}`,

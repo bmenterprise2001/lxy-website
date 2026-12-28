@@ -65,7 +65,7 @@ export default function Footer() {
 
           {/* Studio line */}
           <div className="lg:col-span-3">
-            <p className="eyebrow text-copper">PRIVATE CONSULTATION</p>
+            <p className="eyebrow text-copper">{BRAND.studioDesk} · {BRAND.consultationLabel}</p>
             <div className="mt-4 flex items-center justify-between gap-2">
               <a
                 href={`tel:+${BRAND.primaryPhone}`}

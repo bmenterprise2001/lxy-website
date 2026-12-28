@@ -41,10 +41,13 @@ export default function ContactPage() {
       <section className="section-rich border-b border-[#D4AF78]/25 text-alabaster">
         <div className="mx-auto grid max-w-[1760px] gap-12 px-5 py-20 sm:px-10 sm:py-28 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
-            <p className="eyebrow text-copper">THE STUDIO LINE</p>
+            <p className="eyebrow text-copper">{BRAND.studioDesk}</p>
             <h2 className="mt-4 font-serif text-[clamp(2.3rem,4.6vw,4.2rem)] leading-[0.98]">
-              Private Consultation, <span className="italic text-copper">by appointment.</span>
+              LXY Studio &amp; Construction
             </h2>
+            <p className="mt-4 font-serif text-2xl italic text-copper sm:text-3xl">
+              {BRAND.consultationLabel}, by appointment.
+            </p>
 
             <div className="mt-10 border-t border-[#D4AF78]/25 pt-6">
               <p className="eyebrow flex items-center gap-2 text-alabaster/45">
