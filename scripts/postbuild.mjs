@@ -50,8 +50,7 @@ function applyMeta(html, meta) {
     .replace(/<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${meta.title}" />`)
     .replace(/<meta name="twitter:description" content="[^"]*" \/>/, `<meta name="twitter:description" content="${meta.description}" />`)
     .replace(/<meta name="twitter:image" content="[^"]*" \/>/, `<meta name="twitter:image" content="${OG_IMAGE}" />`)
-    .replace(/\s*<link rel="preload" as="image" href="\/grimoire-poster\.webp" fetchpriority="high" \/>/, '')
-    .replace(/\s*<img\s+id="lcp-poster"[\s\S]*?\/>/, '')
+    .replace(/\s*<div id="boot-compass"[\s\S]*?<\/div>\s*(?=<div id="root">)/, '\n    ')
 }
 
 const homeHtml = readFileSync(join(dist, 'index.html'), 'utf8')

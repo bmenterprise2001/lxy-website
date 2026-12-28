@@ -317,14 +317,10 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
   const folioSrc = (index: number) => `/grimoire-thumbs/folio-${String(index).padStart(3, '0')}.webp`
   const logo = await loadImage('/images/lxy-logo-mark.png')
-  const folioImages: HTMLImageElement[] = []
-  for (let i = 0; i < PAGE_COUNT; i += 4) {
-    const batch = await Promise.all(
-      Array.from({ length: Math.min(4, PAGE_COUNT - i) }, (_, offset) => loadImage(folioSrc(i + offset)))
-    )
-    folioImages.push(...batch)
-    await nextFrame()
-  }
+  const folioImages = await Promise.all(
+    Array.from({ length: PAGE_COUNT }, (_, index) => loadImage(folioSrc(index)))
+  )
+  await nextFrame()
 
   const book = new THREE.Group()
   book.rotation.x = THREE.MathUtils.degToRad(12)
