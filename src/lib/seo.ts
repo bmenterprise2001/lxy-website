@@ -24,7 +24,7 @@ export const ROUTE_META: Record<string, { title: string; description: string; pa
   '/studio': {
     title: 'Architecture Studio in Satellite Ahmedabad | LXY Studio',
     description:
-      'LXY Studio & Construction is an architecture, interior and civil atelier at Nandanvan-5, Satellite, Ahmedabad, serving Gandhinagar and Bhavnagar.',
+      'LXY Studio & Construction is an architecture, interior and civil atelier in Satellite, Ahmedabad, serving Gandhinagar and Bhavnagar.',
     path: '/studio/',
   },
   '/estimator': {
@@ -36,7 +36,7 @@ export const ROUTE_META: Record<string, { title: string; description: string; pa
   '/contact': {
     title: 'Book a Studio Consultation in Ahmedabad | LXY Studio',
     description:
-      'Book a private studio consultation with LXY Studio and Construction at 53/N, Nandanvan-5, Satellite, Ahmedabad. Call the studio on +91 90677 00301.',
+      'Book a private studio consultation with LXY Studio and Construction in Satellite, Ahmedabad. Call the studio on +91 90677 00301.',
     path: '/contact/',
   },
 }
