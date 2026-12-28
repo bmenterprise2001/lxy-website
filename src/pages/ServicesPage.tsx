@@ -12,7 +12,7 @@ export default function ServicesPage() {
         title="Eight disciplines."
         accent="One atelier."
         intro="Architecture, interiors, visualisation, planning, civil construction, renovation, project stewardship and turnkey delivery — held by one studio in Satellite, Ahmedabad."
-        image="/images/ongoing/render-003.jpg"
+        image="/images/ongoing/render-003.webp"
         imageAlt="Living room interior from the Signature Residence ongoing project"
       />
 

@@ -52,7 +52,7 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
                 {active.title}
               </p>
             </div>
-            <div className="pointer-events-none absolute right-4 top-4 border border-white/25 bg-charcoal/65 px-3 py-1.5 backdrop-blur-sm">
+            <div className="pointer-events-none absolute right-4 top-4 border border-[#D4AF78]/25 bg-[rgba(11,10,8,0.88)] px-3 py-1.5">
               <span className="eyebrow text-alabaster">{active.area}</span>
             </div>
           </div>
@@ -135,7 +135,7 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
       {/* Case study modal */}
       {modalProject && (
         <div
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-obsidian/85 p-4 backdrop-blur-md"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-[rgba(11,10,8,0.92)] p-4"
           role="dialog"
           aria-modal="true"
           aria-label={`${modalProject.title} case study`}

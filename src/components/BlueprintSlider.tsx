@@ -76,7 +76,7 @@ export default function BlueprintSlider() {
         >
           {/* Right / base layer: finished luxury interior */}
           <img
-            src="/images/blueprint-finished.jpg"
+            src="/images/blueprint-finished.webp"
             alt="Finished luxury interior designed by LXY Studio"
             loading="lazy"
             draggable={false}
@@ -95,11 +95,11 @@ export default function BlueprintSlider() {
           </div>
 
           {/* Labels */}
-          <div className="pointer-events-none absolute left-3 top-3 max-w-[48%] border border-[#7FB0D4]/60 bg-[#0E2233]/85 px-2.5 py-2 backdrop-blur-sm sm:left-6 sm:top-6 sm:max-w-none sm:px-3">
+          <div className="pointer-events-none absolute left-3 top-3 max-w-[48%] border border-[#7FB0D4]/60 bg-[#0E2233]/90 px-2.5 py-2 sm:left-6 sm:top-6 sm:max-w-none sm:px-3">
             <p className="eyebrow text-[#DCEEF9]">ARCHITECTURAL CAD</p>
             <p className="eyebrow mt-1 text-[#8FB9D6]">F.L. +3.200 M · W-01 2400mm · SCALE 1:50</p>
           </div>
-          <div className="pointer-events-none absolute bottom-4 right-4 border border-white/30 bg-obsidian/75 px-3 py-2 backdrop-blur-sm sm:bottom-auto sm:right-6 sm:top-6">
+          <div className="pointer-events-none absolute bottom-4 right-4 border border-[#D4AF78]/25 bg-[rgba(11,10,8,0.88)] px-3 py-2 sm:bottom-auto sm:right-6 sm:top-6">
             <p className="eyebrow text-alabaster">FINISHED INTERIOR</p>
             <p className="eyebrow mt-1 text-brass">LXY STUDIO &amp; CONSTRUCTION</p>
           </div>

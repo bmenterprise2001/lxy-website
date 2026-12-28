@@ -56,7 +56,7 @@ export default function Header() {
         data-site-header="true"
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled || open
-            ? 'border-b border-white/10 bg-obsidian/[0.78] backdrop-blur-xl'
+            ? 'border-b border-[#D4AF78]/25 bg-[rgba(11,10,8,0.88)]'
             : 'border-b border-transparent bg-gradient-to-b from-obsidian/55 via-obsidian/20 to-transparent'
         }`}
       >
@@ -111,7 +111,7 @@ export default function Header() {
             <button
               type="button"
               onClick={goContact}
-              className="hidden items-center gap-2 rounded-full border sm:inline-flex border-[#d9b77f]/70 bg-[#d9b77f]/10 px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] text-[#f1dfc0] backdrop-blur-md transition-all hover:bg-[#d9b77f] hover:text-[#1a1611] sm:px-5"
+              className="hidden items-center gap-2 rounded-full border sm:inline-flex border-[#d9b77f]/70 bg-[rgba(11,10,8,0.88)] px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] text-[#f1dfc0] transition-all hover:bg-[#d9b77f] hover:text-[#1a1611] sm:px-5"
             >
               CONSULTATION
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -131,7 +131,7 @@ export default function Header() {
 
       {/* Mobile / tablet drawer */}
       <div
-        className={`fixed inset-0 z-40 bg-obsidian/[0.98] backdrop-blur-2xl transition-all duration-500 xl:hidden ${
+        className={`fixed inset-0 z-40 bg-[rgba(11,10,8,0.98)] transition-all duration-500 xl:hidden ${
           open ? 'pointer-events-auto opacity-100' : 'pointer-events-none opacity-0'
         }`}
         aria-hidden={!open}

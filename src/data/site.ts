@@ -1,7 +1,7 @@
 export const BRAND = {
   name: 'LXY STUDIO & CONSTRUCTION',
   legal: 'M/s LXY Studio / M/s LXY Construction',
-  logo: '/images/lxy-logo.png',
+  logo: '/images/lxy-logo.webp',
   tagline: 'PLAN • DESIGN • BUILD • TRANSFORM',
   heroTagline: 'BRICKS, WIRES, PIPES & PERFECTION. ALL UNDER ONE ROOF.',
   address:
@@ -41,56 +41,56 @@ export const SERVICES: Service[] = [
     name: 'Architectural Design',
     description:
       'Site-responsive architecture with measured massing, considered daylight and enduring proportion — drawn to construction-grade precision.',
-    image: '/images/service-01.jpg',
+    image: '/images/service-01.webp',
     tag: '01 / FORM & STRUCTURE',
   },
   {
     name: 'Interior Design',
     description:
       'Curated material palettes, bespoke furniture, lighting and joinery composed for the way each room is inhabited, from private residences to workplaces.',
-    image: '/images/service-02.jpg',
+    image: '/images/service-02.webp',
     tag: '02 / LIVING SPACES',
   },
   {
     name: '3D Visualization',
     description:
       'Photoreal interiors, exteriors and material studies so every decision is settled with clarity before execution begins.',
-    image: '/images/service-03.jpg',
+    image: '/images/service-03.webp',
     tag: '03 / SEE IT FIRST',
   },
   {
     name: 'Space Planning & Layout',
     description:
       'Circulation, zoning and furniture plans that give every measure of the plan purpose, without sacrificing openness or calm.',
-    image: '/images/service-04.jpg',
+    image: '/images/service-04.webp',
     tag: '04 / EVERY INCH COUNTED',
   },
   {
     name: 'Construction & Civil Works',
     description:
       'Structural execution, masonry, MEP coordination and finishing under disciplined site stewardship and quality review at every stage.',
-    image: '/images/service-05.jpg',
+    image: '/images/service-05.webp',
     tag: '05 / BUILT TO LAST',
   },
   {
     name: 'Renovations & Modernization',
     description:
       'Considered restructuring, services renewal and a complete material refresh for residences and workplaces entering a new chapter.',
-    image: '/images/service-06.jpg',
+    image: '/images/service-06.webp',
     tag: '06 / REIMAGINE',
   },
   {
     name: 'Project Management',
     description:
       'Single-point stewardship of programme, vendors, budget, site audits and handover — with measured progress reported throughout.',
-    image: '/images/service-07.jpg',
+    image: '/images/service-07.webp',
     tag: '07 / ONE POINT OF CONTROL',
   },
   {
     name: 'Turnkey Solutions',
     description:
       'Design, approvals, civil construction, interiors, bespoke furniture and styling delivered as one fully stewarded commission.',
-    image: '/images/service-08.jpg',
+    image: '/images/service-08.webp',
     tag: '08 / ALL UNDER ONE ROOF',
   },
 ]
@@ -130,7 +130,7 @@ export const SHOWROOM_SCENES: ShowroomScene[] = [
     subtitle: 'Krishna relief panel, teak & cane shoe console, marble flooring',
     division: 'Living Spaces',
     divisionShort: 'SIGNATURE RESIDENCE · FOYER',
-    image: '/images/ongoing/render-000.jpg',
+    image: '/images/ongoing/render-000.webp',
     elevation: 'ENTRY · POOJA NICHE',
     description:
       'A composed arrival: a recessed pooja niche lit from a coffered ceiling, anchored by a floating teak console and a cane-fronted shoe cabinet.',
@@ -165,7 +165,7 @@ export const SHOWROOM_SCENES: ShowroomScene[] = [
     subtitle: 'Black-framed fluted glass arches, floating cane TV console',
     division: 'Living Spaces',
     divisionShort: 'SIGNATURE RESIDENCE · LIVING',
-    image: '/images/ongoing/render-002.jpg',
+    image: '/images/ongoing/render-002.webp',
     elevation: 'LIVING · PARTITION',
     description:
       'Arched fluted-glass screens divide the living room from the kitchen while keeping light and sightlines open across the home.',
@@ -200,7 +200,7 @@ export const SHOWROOM_SCENES: ShowroomScene[] = [
     subtitle: 'Curved bouclé sofa, arched display niches & carved mandir screen',
     division: 'Living Spaces',
     divisionShort: 'SIGNATURE RESIDENCE · LIVING',
-    image: '/images/ongoing/render-003.jpg',
+    image: '/images/ongoing/render-003.webp',
     elevation: 'LIVING · LOUNGE',
     description:
       'Soft curves, lime-toned walls and arched niches lined with walnut shelves create a calm lounge beside the carved mandir screen.',
@@ -234,7 +234,7 @@ export const SHOWROOM_SCENES: ShowroomScene[] = [
     subtitle: 'Fluted-glass uppers, dark stone backsplash & walnut-fluted island',
     division: 'Living Spaces',
     divisionShort: 'SIGNATURE RESIDENCE · KITCHEN',
-    image: '/images/ongoing/render-004.jpg',
+    image: '/images/ongoing/render-004.webp',
     elevation: 'KITCHEN · ISLAND',
     mobileFocus: 30,
     description:
@@ -272,7 +272,7 @@ export const SHOWROOM_SCENES: ShowroomScene[] = [
     subtitle: 'Palm mural arch, scalloped bouclé bed & cane wardrobes',
     division: 'Private Suites',
     divisionShort: 'SIGNATURE RESIDENCE · BEDROOM',
-    image: '/images/ongoing/render-009.jpg',
+    image: '/images/ongoing/render-009.webp',
     elevation: 'BEDROOM · SUITE',
     description:
       'A restful suite framed by a timber-edged arch of hand-painted palms, a scalloped bouclé bed and a softly lit coffered ceiling.',
@@ -324,7 +324,7 @@ export const PROJECTS: Project[] = [
     area: '4,800 sq.ft.',
     typology: 'Turnkey Villa + Interiors',
     division: 'LXY Construction + LXY Studio',
-    image: '/images/project-01.jpg',
+    image: '/images/project-01.webp',
     brief:
       'A concept study for a climate-responsive family villa organised around a planted central court, balancing private quiet zones with generous spaces for gathering.',
     scope: ['Architectural Design', 'Construction & Civil Works', 'Interior Design', 'Turnkey Solutions'],
@@ -342,7 +342,7 @@ export const PROJECTS: Project[] = [
     area: '3,200 sq.ft.',
     typology: 'Luxury Interior & Bespoke Furniture',
     division: 'LXY Studio',
-    image: '/images/project-02.jpg',
+    image: '/images/project-02.webp',
     brief:
       'An interior concept study using warm alabaster surfaces, fluted timber and tailored furniture to bring calm and continuity to a double-height city penthouse.',
     scope: ['Interior Design', 'Space Planning & Layout', '3D Visualization', 'Bespoke Furniture'],
@@ -360,7 +360,7 @@ export const PROJECTS: Project[] = [
     area: '6,500 sq.ft.',
     typology: 'Commercial Fit-Out',
     division: 'LXY Studio + LXY Construction',
-    image: '/images/project-03.jpg',
+    image: '/images/project-03.webp',
     brief:
       'A workplace concept study pairing disciplined meeting rooms with a warm hospitality-grade reception and collaborative lounge.',
     scope: ['Space Planning & Layout', 'Project Management', 'Interior Design', 'Construction & Civil Works'],
@@ -378,7 +378,7 @@ export const PROJECTS: Project[] = [
     area: '5,400 sq.ft.',
     typology: 'Civil Construction & Landscape',
     division: 'LXY Construction',
-    image: '/images/project-04.jpg',
+    image: '/images/project-04.webp',
     brief:
       'A weekend-home concept study shaped by deep verandahs, local stone and shaded outdoor rooms suited to the Saurashtra climate.',
     scope: ['Architectural Design', 'Construction & Civil Works', 'Project Management'],
@@ -396,7 +396,7 @@ export const PROJECTS: Project[] = [
     area: '2,100 sq.ft.',
     typology: 'Bespoke Furniture & Lighting',
     division: 'LXY Studio',
-    image: '/images/project-05.jpg',
+    image: '/images/project-05.webp',
     brief:
       'A showroom and studio concept study demonstrating modular joinery, custom lighting and material samples in a gallery-like setting.',
     scope: ['Interior Design', '3D Visualization', 'Bespoke Furniture & Lighting'],
@@ -424,7 +424,7 @@ export const MATERIALS: Material[] = [
     finish: 'Warm honey grain, honed matte finish',
     application: 'Flooring, facade cladding, courtyard steps',
     description: 'A sun-toned sedimentary stone that ages gracefully in Gujarat light.',
-    image: '/images/material-01-limestone.jpg',
+    image: '/images/material-01-limestone.webp',
   },
   {
     name: 'Burma Teak & American Walnut',
@@ -432,7 +432,7 @@ export const MATERIALS: Material[] = [
     finish: 'Hand-oiled joinery',
     application: 'Doors, fluted panelling, bespoke furniture',
     description: 'Fine-grained hardwoods selected for warmth, stability and tactile depth.',
-    image: '/images/material-02-walnut.jpg',
+    image: '/images/material-02-walnut.webp',
   },
   {
     name: 'Hand-Cast Brushed Brass',
@@ -440,7 +440,7 @@ export const MATERIALS: Material[] = [
     finish: 'Living patina hardware',
     application: 'Handles, lighting, inlay & architectural trims',
     description: 'Artisan-cast details that develop a character-rich patina over time.',
-    image: '/images/material-03-brass.jpg',
+    image: '/images/material-03-brass.webp',
   },
   {
     name: 'Italian Silver Travertine',
@@ -448,7 +448,7 @@ export const MATERIALS: Material[] = [
     finish: 'Architectural stone cladding',
     application: 'Feature walls, consoles, bathroom vanities',
     description: 'Quiet horizontal veining with a cool silver undertone for refined contrast.',
-    image: '/images/material-04-travertine.jpg',
+    image: '/images/material-04-travertine.webp',
   },
   {
     name: 'Lime Plaster & Terracotta',
@@ -456,7 +456,7 @@ export const MATERIALS: Material[] = [
     finish: 'Breathable tactile walls',
     application: 'Living room walls, niches, curved features',
     description: 'Hand-trowelled mineral surfaces that keep interiors cool and quietly textured.',
-    image: '/images/material-05-terracotta.jpg',
+    image: '/images/material-05-terracotta.webp',
   },
   {
     name: 'Exposed Architectural Concrete',
@@ -464,7 +464,7 @@ export const MATERIALS: Material[] = [
     finish: 'Structural minimalism',
     application: 'Columns, soffits, facades & staircase cores',
     description: 'Honest structure expressed as finish, executed with formwork precision.',
-    image: '/images/material-06-concrete.jpg',
+    image: '/images/material-06-concrete.webp',
   },
 ]
 
@@ -567,20 +567,20 @@ export const ONGOING_PROJECT = {
 } as const
 
 export const ONGOING_RENDERS: OngoingRender[] = [
-  { id: 'r00', image: '/images/ongoing/render-000.jpg', room: 'Foyer', zone: 'Foyer', title: 'Foyer & Krishna Relief Pooja Niche', detail: 'Recessed pooja niche with a Krishna relief panel, floating teak console and a stepped teak-and-cane shoe cabinet.' },
-  { id: 'r01', image: '/images/ongoing/render-001.jpg', room: 'Living Room', zone: 'Living', title: 'Living Room with Arched Glass Partition', detail: 'Curved bouclé sofa and ottoman beside black-framed arched fluted-glass screens, a floating TV console and an arched display niche.' },
-  { id: 'r02', image: '/images/ongoing/render-002.jpg', room: 'Living Room', zone: 'Living', title: 'Living Room TV Wall & Cane Console', detail: 'Wall-mounted television above a floating cane-fronted console, with the arched fluted-glass partition opening to the kitchen.' },
-  { id: 'r03', image: '/images/ongoing/render-003.jpg', room: 'Living Room', zone: 'Living', title: 'Living Lounge, Arched Niches & Mandir Screen', detail: 'Curved bouclé seating set against arched niches with walnut shelves, beside the carved mandir screen with brass bells.' },
-  { id: 'r04', image: '/images/ongoing/render-004.jpg', room: 'Kitchen', zone: 'Kitchen & Dining', title: 'Kitchen with Walnut-Fluted Island', detail: 'Ivory cabinetry, fluted-glass uppers and a dark stone backsplash, with a marble-topped island wrapped in fluted walnut.' },
-  { id: 'r05', image: '/images/ongoing/render-005.jpg', room: 'Dining', zone: 'Kitchen & Dining', title: 'Dining Area with Cane Pendant', detail: 'Marble dining table on a brass base beneath a cane pendant, framed by the arched fluted-glass partition.' },
-  { id: 'r06', image: '/images/ongoing/render-006.jpg', room: 'Bedroom', zone: 'Bedrooms', title: 'Bedroom with Fluted Walnut Headboard Wall', detail: 'Curved upholstered headboard set into a fluted walnut dado with a concealed cove light, dressed in warm taupe linen.' },
-  { id: 'r07', image: '/images/ongoing/render-007.jpg', room: 'Bedroom', zone: 'Bedrooms', title: 'Bedroom with Oak Wardrobe', detail: 'The fluted headboard wall and integrated bedside ledges viewed from the wardrobe side, with full-height oak shutters.' },
-  { id: 'r08', image: '/images/ongoing/render-008.jpg', room: 'Bedroom', zone: 'Bedrooms', title: 'Cane Wardrobe & Arched Dressing Mirror', detail: 'Floor-to-ceiling wardrobe with arched cane panels, paired with a backlit arched dressing mirror and woven pendant.' },
-  { id: 'r09', image: '/images/ongoing/render-009.jpg', room: 'Master Bedroom', zone: 'Bedrooms', title: 'Master Bedroom with Palm Mural Arch', detail: 'Scalloped bouclé bed set within a timber-edged arch of painted palms, under a marble-finished coffered ceiling.' },
-  { id: 'r10', image: '/images/ongoing/render-010.jpg', room: 'Master Bedroom', zone: 'Bedrooms', title: 'Master Bedroom TV Wall & Arched Mirror', detail: 'Floating cane-fronted media console beneath the television, with a backlit arched mirror and brass picture light.' },
-  { id: 'r11', image: '/images/ongoing/render-011.jpg', room: 'Master Bedroom', zone: 'Bedrooms', title: 'Master Bedroom Wardrobe & Curved Console', detail: 'Arched cane wardrobe doors with brass handles, a curved floating console and the palm mural arch behind the bed.' },
-  { id: 'r12', image: '/images/ongoing/render-012.jpg', room: 'Master Bedroom', zone: 'Bedrooms', title: 'Master Bedroom Suite Overview', detail: 'A wide view across the suite: floating media console, arched mirror, cane wardrobe and the palm-mural headboard arch.' },
-  { id: 'r13', image: '/images/ongoing/render-013.jpg', room: 'Guest Bedroom', zone: 'Bedrooms', title: 'Guest Bedroom with Terracotta Headboard', detail: 'Charcoal linen against a rust-toned upholstered headboard with cove lighting, glass pendant lights and coral-study artwork.' },
-  { id: 'r14', image: '/images/ongoing/render-014.jpg', room: 'Guest Bedroom', zone: 'Bedrooms', title: 'Guest Bedroom Cane Wardrobe', detail: 'Full-height wardrobe with arched cane panels and brass handles facing the terracotta headboard and upholstered bed.' },
-  { id: 'r15', image: '/images/ongoing/render-015.jpg', room: 'Guest Bedroom', zone: 'Bedrooms', title: 'Guest Bedroom from the Entrance', detail: 'The guest bedroom seen from the doorway, with pendant lights, a rounded bedside table and the rust-toned headboard.' },
+  { id: 'r00', image: '/images/ongoing/render-000.webp', room: 'Foyer', zone: 'Foyer', title: 'Foyer & Krishna Relief Pooja Niche', detail: 'Recessed pooja niche with a Krishna relief panel, floating teak console and a stepped teak-and-cane shoe cabinet.' },
+  { id: 'r01', image: '/images/ongoing/render-001.webp', room: 'Living Room', zone: 'Living', title: 'Living Room with Arched Glass Partition', detail: 'Curved bouclé sofa and ottoman beside black-framed arched fluted-glass screens, a floating TV console and an arched display niche.' },
+  { id: 'r02', image: '/images/ongoing/render-002.webp', room: 'Living Room', zone: 'Living', title: 'Living Room TV Wall & Cane Console', detail: 'Wall-mounted television above a floating cane-fronted console, with the arched fluted-glass partition opening to the kitchen.' },
+  { id: 'r03', image: '/images/ongoing/render-003.webp', room: 'Living Room', zone: 'Living', title: 'Living Lounge, Arched Niches & Mandir Screen', detail: 'Curved bouclé seating set against arched niches with walnut shelves, beside the carved mandir screen with brass bells.' },
+  { id: 'r04', image: '/images/ongoing/render-004.webp', room: 'Kitchen', zone: 'Kitchen & Dining', title: 'Kitchen with Walnut-Fluted Island', detail: 'Ivory cabinetry, fluted-glass uppers and a dark stone backsplash, with a marble-topped island wrapped in fluted walnut.' },
+  { id: 'r05', image: '/images/ongoing/render-005.webp', room: 'Dining', zone: 'Kitchen & Dining', title: 'Dining Area with Cane Pendant', detail: 'Marble dining table on a brass base beneath a cane pendant, framed by the arched fluted-glass partition.' },
+  { id: 'r06', image: '/images/ongoing/render-006.webp', room: 'Bedroom', zone: 'Bedrooms', title: 'Bedroom with Fluted Walnut Headboard Wall', detail: 'Curved upholstered headboard set into a fluted walnut dado with a concealed cove light, dressed in warm taupe linen.' },
+  { id: 'r07', image: '/images/ongoing/render-007.webp', room: 'Bedroom', zone: 'Bedrooms', title: 'Bedroom with Oak Wardrobe', detail: 'The fluted headboard wall and integrated bedside ledges viewed from the wardrobe side, with full-height oak shutters.' },
+  { id: 'r08', image: '/images/ongoing/render-008.webp', room: 'Bedroom', zone: 'Bedrooms', title: 'Cane Wardrobe & Arched Dressing Mirror', detail: 'Floor-to-ceiling wardrobe with arched cane panels, paired with a backlit arched dressing mirror and woven pendant.' },
+  { id: 'r09', image: '/images/ongoing/render-009.webp', room: 'Master Bedroom', zone: 'Bedrooms', title: 'Master Bedroom with Palm Mural Arch', detail: 'Scalloped bouclé bed set within a timber-edged arch of painted palms, under a marble-finished coffered ceiling.' },
+  { id: 'r10', image: '/images/ongoing/render-010.webp', room: 'Master Bedroom', zone: 'Bedrooms', title: 'Master Bedroom TV Wall & Arched Mirror', detail: 'Floating cane-fronted media console beneath the television, with a backlit arched mirror and brass picture light.' },
+  { id: 'r11', image: '/images/ongoing/render-011.webp', room: 'Master Bedroom', zone: 'Bedrooms', title: 'Master Bedroom Wardrobe & Curved Console', detail: 'Arched cane wardrobe doors with brass handles, a curved floating console and the palm mural arch behind the bed.' },
+  { id: 'r12', image: '/images/ongoing/render-012.webp', room: 'Master Bedroom', zone: 'Bedrooms', title: 'Master Bedroom Suite Overview', detail: 'A wide view across the suite: floating media console, arched mirror, cane wardrobe and the palm-mural headboard arch.' },
+  { id: 'r13', image: '/images/ongoing/render-013.webp', room: 'Guest Bedroom', zone: 'Bedrooms', title: 'Guest Bedroom with Terracotta Headboard', detail: 'Charcoal linen against a rust-toned upholstered headboard with cove lighting, glass pendant lights and coral-study artwork.' },
+  { id: 'r14', image: '/images/ongoing/render-014.webp', room: 'Guest Bedroom', zone: 'Bedrooms', title: 'Guest Bedroom Cane Wardrobe', detail: 'Full-height wardrobe with arched cane panels and brass handles facing the terracotta headboard and upholstered bed.' },
+  { id: 'r15', image: '/images/ongoing/render-015.webp', room: 'Guest Bedroom', zone: 'Bedrooms', title: 'Guest Bedroom from the Entrance', detail: 'The guest bedroom seen from the doorway, with pendant lights, a rounded bedside table and the rust-toned headboard.' },
 ]

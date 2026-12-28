@@ -110,7 +110,7 @@ export default function StudioRateCard({ card, onChange, onSave, onReset, onClos
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+      className="fixed inset-0 z-[80] flex items-end justify-center bg-black/80 p-0 sm:items-center sm:p-6"
       data-studio-rate-card="true"
       role="dialog"
       aria-modal="true"

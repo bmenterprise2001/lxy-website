@@ -194,7 +194,6 @@ input[type='range'].lxy-range::-moz-range-thumb {
 .hero-kenburns {
   animation: hero-kenburns 13s ease-in-out infinite alternate;
   transform-origin: 55% 50%;
-  will-change: transform;
 }
 @keyframes hero-kenburns-intro {
   from { transform: scale(1.06); }
@@ -240,7 +239,6 @@ input[type='range'].lxy-range::-moz-range-thumb {
 }
 .intro-curtain {
   animation: intro-curtain-up 1.12s cubic-bezier(0.76, 0, 0.24, 1) both;
-  will-change: transform;
 }
 .intro-curtain-inner {
   animation: intro-curtain-inner 1.0s ease both;
@@ -284,7 +282,6 @@ input[type='range'].lxy-range::-moz-range-thumb {
     radial-gradient(ellipse 46% 42% at 50% 46%, rgba(235, 195, 120, 0.36) 0%, rgba(212, 175, 120, 0.14) 30%, transparent 60%),
     radial-gradient(ellipse 70% 60% at 50% 48%, rgba(196, 146, 74, 0.16) 0%, rgba(110, 76, 34, 0.08) 44%, transparent 74%),
     radial-gradient(ellipse 100% 90% at 50% 50%, transparent 46%, #0B0A08 90%);
-  animation: grimoire-pulse 7.5s ease-in-out infinite;
 }
 
 .grimoire-vignette {
@@ -459,7 +456,7 @@ body.grimoire-lightbox-open [data-site-header='true'] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: blur(28px) saturate(1.05) brightness(0.72);
+  filter: brightness(0.55) saturate(1.02);
   transform: none;
   pointer-events: none;
   user-select: none;
@@ -529,10 +526,9 @@ body.grimoire-lightbox-open [data-site-header='true'] {
 .residence-wide-toggle,
 .residence-close,
 .residence-commission {
-  border: 1px solid rgba(212, 175, 120, 0.45);
-  background: rgba(11, 10, 8, 0.42);
+  border: 1px solid rgba(212, 175, 120, 0.25);
+  background: rgba(11, 10, 8, 0.88);
   color: #f1dfc0;
-  backdrop-filter: blur(14px);
   font-size: 8px;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -644,7 +640,7 @@ body.grimoire-lightbox-open [data-site-header='true'] {
 .residence-jump button {
   border: 1px solid rgba(212, 175, 120, 0.28);
   border-radius: 9999px;
-  background: rgba(11, 10, 8, 0.42);
+  background: rgba(11, 10, 8, 0.88);
   color: rgba(245, 239, 230, 0.78);
   padding: 5px 9px;
   font-size: 9px;
@@ -680,9 +676,8 @@ body.grimoire-lightbox-open [data-site-header='true'] {
   justify-content: center;
   border: 1px solid rgba(212, 175, 120, 0.4);
   border-radius: 9999px;
-  background: rgba(11, 10, 8, 0.42);
+  background: rgba(11, 10, 8, 0.88);
   color: #f1dfc0;
-  backdrop-filter: blur(14px);
   transform: translateY(-50%);
 }
 .residence-nav-prev { left: 12px; }
@@ -708,15 +703,13 @@ body.grimoire-lightbox-open [data-site-header='true'] {
   z-index: 32;
   border: 1px solid rgba(232, 196, 126, 0.7);
   border-radius: 9999px;
-  background: rgba(11, 10, 8, 0.5);
+  background: rgba(11, 10, 8, 0.88);
   color: #f1dfc0;
   padding: 8px 12px;
   font-size: 8px;
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  backdrop-filter: blur(14px);
-  box-shadow: 0 0 24px rgba(212, 175, 120, 0.18);
 }
 .residence-doorway span {
   color: #e8c47e;
@@ -730,9 +723,8 @@ body.grimoire-lightbox-open [data-site-header='true'] {
   width: min(86vw, 340px);
   transform: translateX(-50%);
   border: 1px solid rgba(212, 175, 120, 0.45);
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(11, 10, 8, 0.88);
   padding: 16px 18px 18px;
-  backdrop-filter: blur(18px);
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
 }
 .residence-callout-kicker {
@@ -867,13 +859,7 @@ body.grimoire-lightbox-open [data-site-header='true'] {
   }
 }
 
-@keyframes grimoire-pulse {
-  0%, 100% { opacity: 0.82; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.035); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .grimoire-halo { animation: none !important; }
   .grimoire-hud {
     opacity: 1;
     transform: none;

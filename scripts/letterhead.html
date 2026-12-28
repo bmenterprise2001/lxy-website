@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>LXY Studio &amp; Construction — Letterhead</title>
+    <style>
+      @page { size: A4; margin: 0; }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: #ffffff;
+        color: #1a1611;
+        font-family: "Palatino Linotype", Palatino, "Times New Roman", serif;
+      }
+      .page {
+        width: 210mm;
+        height: 297mm;
+        padding: 16mm 18mm 18mm;
+        position: relative;
+        overflow: hidden;
+        background: #fffdf8;
+      }
+      .top-rule {
+        height: 3px;
+        background: linear-gradient(90deg, #0B0A08 0%, #D4AF78 42%, #0B0A08 100%);
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10mm 0 6mm;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .brand img {
+        height: 22mm;
+        width: auto;
+      }
+      .wordmark {
+        letter-spacing: 0.18em;
+        font-size: 22px;
+        margin: 0;
+      }
+      .sub {
+        margin: 4px 0 0;
+        letter-spacing: 0.22em;
+        font-size: 10px;
+        color: #8a6a38;
+        font-family: "Courier New", monospace;
+      }
+      .contact {
+        text-align: right;
+        font-size: 12px;
+        line-height: 1.55;
+        color: #3a332b;
+      }
+      .contact strong {
+        display: block;
+        color: #0B0A08;
+        font-size: 13px;
+        letter-spacing: 0.04em;
+      }
+      .gold-line {
+        height: 1px;
+        background: rgba(180, 140, 80, 0.55);
+      }
+      .body {
+        min-height: 190mm;
+        padding-top: 14mm;
+      }
+      footer {
+        position: absolute;
+        left: 18mm;
+        right: 18mm;
+        bottom: 12mm;
+      }
+      footer p {
+        margin: 6px 0 0;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        color: #6b5d4c;
+        font-family: "Courier New", monospace;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="top-rule"></div>
+      <header>
+        <div class="brand">
+          <img src="../public/images/lxy-logo-mark.png" alt="LXY Studio &amp; Construction" />
+          <div>
+            <p class="wordmark">LXY</p>
+            <p class="sub">STUDIO &amp; CONSTRUCTION</p>
+          </div>
+        </div>
+        <div class="contact">
+          <strong>+91 90677 00301</strong>
+          info@lxyconstruction.in<br />
+          lxyconstruction.in
+        </div>
+      </header>
+      <div class="gold-line"></div>
+      <div class="body"></div>
+      <footer>
+        <div class="gold-line"></div>
+        <p>53/N, NANDANVAN-5, NR. PRERNA TIRTH BUNGLOWS, SATELLITE, JODHPUR GAM, AHMEDABAD - 380015</p>
+        <p>PLAN • DESIGN • BUILD • TRANSFORM</p>
+      </footer>
+    </div>
+  </body>
+</html>

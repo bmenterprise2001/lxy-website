@@ -77,7 +77,7 @@ export default function MaterialPalette() {
                   className="h-full w-full object-cover animate-[fadeIn_0.6s_ease-out]"
                 />
                 <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10" />
-                <div className="absolute bottom-4 left-4 border border-white/20 bg-obsidian/75 px-3 py-2 backdrop-blur-md">
+                <div className="absolute bottom-4 left-4 border border-[#D4AF78]/25 bg-[rgba(11,10,8,0.88)] px-3 py-2">
                   <p className="eyebrow text-alabaster">0{activeIndex + 1} / 0{MATERIALS.length}</p>
                 </div>
               </div>
