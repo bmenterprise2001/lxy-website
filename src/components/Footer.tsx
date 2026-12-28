@@ -3,6 +3,7 @@ import { ArrowUpRight, Mail, MessageCircle, Phone } from 'lucide-react'
 import { BRAND, whatsappLink } from '../data/site'
 import { NAV } from './Header'
 import BrochureDownload from './BrochureDownload'
+import LetterheadDownload from './LetterheadDownload'
 
 export default function Footer() {
   return (
@@ -88,8 +89,9 @@ export default function Footer() {
             <p className="mt-4 text-xs font-light leading-relaxed text-muted">
               Consultations are arranged by appointment on the studio line.
             </p>
-            <div className="mt-5">
+            <div className="mt-5 flex flex-wrap gap-3">
               <BrochureDownload />
+              <LetterheadDownload />
             </div>
           </div>
         </div>

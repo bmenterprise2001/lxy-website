@@ -155,13 +155,18 @@ export default function ArchitecturalGrimoire({
         }
       })
 
-    const onResize = () => handle?.resize()
+    let resizeTimer = 0
+    const onResize = () => {
+      window.clearTimeout(resizeTimer)
+      resizeTimer = window.setTimeout(() => handle?.resize(), 80)
+    }
     const observer = parent ? new ResizeObserver(onResize) : null
     if (parent && observer) observer.observe(parent)
     window.addEventListener('resize', onResize)
 
     return () => {
       cancelled = true
+      window.clearTimeout(resizeTimer)
       observer?.disconnect()
       window.removeEventListener('resize', onResize)
       handle?.dispose()
@@ -294,7 +299,7 @@ export default function ArchitecturalGrimoire({
               <button
                 type="button"
                 onClick={() => setPaused((v) => !v)}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF78]/40 bg-[#0B0A08]/55 px-2.5 py-1 text-[8px] font-semibold tracking-[0.16em] text-[#f1dfc0] backdrop-blur-md"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#D4AF78]/25 bg-[rgba(11,10,8,0.88)] px-2.5 py-1 text-[8px] font-semibold tracking-[0.16em] text-[#f1dfc0]"
                 aria-pressed={paused}
               >
                 {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
@@ -318,7 +323,7 @@ export default function ArchitecturalGrimoire({
                 className={`rounded-full border px-2.5 py-1 text-[8px] font-semibold tracking-[0.14em] sm:px-3 sm:text-[9px] ${
                   chapter === item.id
                     ? 'border-[#D4AF78] bg-[#D4AF78] text-[#0B0A08]'
-                    : 'border-[#D4AF78]/30 bg-[#0B0A08]/45 text-alabaster/75 hover:border-[#D4AF78] hover:text-[#e2c79a]'
+                    : 'border-[#D4AF78]/25 bg-[rgba(11,10,8,0.88)] text-alabaster/75 hover:border-[#D4AF78] hover:text-[#e2c79a]'
                 }`}
               >
                 {item.label}

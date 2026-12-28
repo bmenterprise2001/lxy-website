@@ -5,19 +5,19 @@ import { scrollToSection } from '../lib/scroll'
 
 const SLIDES = [
   {
-    src: '/images/ongoing/render-002.jpg',
+    src: '/images/ongoing/render-002.webp',
     alt: 'Signature Residence living room with arched fluted-glass partition by LXY Studio & Construction',
     position: '50% 55%',
     mobilePosition: '46% 50%',
   },
   {
-    src: '/images/ongoing/render-003.jpg',
+    src: '/images/ongoing/render-003.webp',
     alt: 'Signature Residence lounge with curved bouclé sofa and arched niches',
     position: '50% 55%',
     mobilePosition: '58% 50%',
   },
   {
-    src: '/images/ongoing/render-000.jpg',
+    src: '/images/ongoing/render-000.webp',
     alt: 'Signature Residence foyer with Krishna pooja niche and teak console',
     position: '50% 50%',
     mobilePosition: '62% 50%',
@@ -136,7 +136,7 @@ export default function Hero() {
             </Link>
             <Link
               to="/estimator"
-              className="inline-flex items-center gap-2.5 rounded-full border border-white/45 bg-white/10 px-6 py-3.5 text-[10.5px] font-semibold tracking-[0.2em] text-alabaster backdrop-blur-md transition-all hover:border-white/80 hover:bg-white/20 sm:px-8 sm:py-4 sm:text-[11px]"
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#D4AF78]/25 bg-[rgba(11,10,8,0.88)] px-6 py-3.5 text-[10.5px] font-semibold tracking-[0.2em] text-alabaster transition-all hover:border-white/80 hover:bg-white/20 sm:px-8 sm:py-4 sm:text-[11px]"
             >
               ESTIMATE YOUR SPACE
             </Link>

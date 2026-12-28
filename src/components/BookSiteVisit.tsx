@@ -45,14 +45,14 @@ export default function BookSiteVisit() {
         type="button"
         data-book-site-visit="true"
         onClick={() => setOpen(true)}
-        className="fixed bottom-5 left-4 z-[65] inline-flex items-center gap-2 rounded-full border border-[#D4AF78]/55 bg-[#0B0A08]/88 px-4 py-3 text-[9px] font-semibold tracking-[0.16em] text-[#f1dfc0] shadow-[0_10px_30px_rgba(0,0,0,0.35)] backdrop-blur-md transition-colors hover:border-[#D4AF78] hover:bg-[#D4AF78] hover:text-[#0B0A08] sm:bottom-7 sm:left-7 sm:text-[10px]"
+        className="fixed bottom-5 left-4 z-[65] inline-flex items-center gap-2 rounded-full border border-[#D4AF78]/25 bg-[rgba(11,10,8,0.88)] px-4 py-3 text-[9px] font-semibold tracking-[0.16em] text-[#f1dfc0] shadow-[0_10px_30px_rgba(0,0,0,0.35)] transition-colors hover:border-[#D4AF78] hover:bg-[#D4AF78] hover:text-[#0B0A08] sm:bottom-7 sm:left-7 sm:text-[10px]"
       >
         <CalendarCheck className="h-3.5 w-3.5" />
         BOOK SITE VISIT
       </button>
 
       {open && (
-        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/65 p-0 backdrop-blur-sm sm:items-center sm:p-6">
+        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/75 p-0 sm:items-center sm:p-6">
           <form
             onSubmit={submit}
             className="w-full max-w-md border border-[#D4AF78]/35 bg-[#0B0A08] p-5 text-alabaster shadow-[0_0_60px_rgba(0,0,0,0.45)] sm:p-7"

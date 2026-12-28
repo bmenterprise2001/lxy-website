@@ -34,12 +34,12 @@ export default function AboutStrip() {
           <div className="lg:col-span-5">
             <div className="relative h-[300px] overflow-hidden border border-[#D4AF78]/25 sm:h-[420px]">
               <img
-                src="/images/about-studio.jpg"
+                src="/images/about-studio.webp"
                 alt="Architectural detailing by LXY Studio & Construction"
                 loading="lazy"
                 className="h-full w-full object-cover"
               />
-              <div className="absolute bottom-0 inset-x-0 flex items-center justify-between bg-charcoal/85 px-4 py-3 text-alabaster backdrop-blur-sm">
+              <div className="absolute bottom-0 inset-x-0 flex items-center justify-between bg-[rgba(11,10,8,0.88)] px-4 py-3 text-alabaster">
                 <span className="eyebrow text-alabaster/85">SATELLITE, AHMEDABAD</span>
                 <span className="eyebrow text-brass">23.0225° N, 72.5714° E</span>
               </div>

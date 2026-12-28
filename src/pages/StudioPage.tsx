@@ -3,6 +3,7 @@ import AboutStrip from '../components/AboutStrip'
 import MaterialPalette from '../components/MaterialPalette'
 import ConsultationCta from '../components/ConsultationCta'
 import BrochureDownload from '../components/BrochureDownload'
+import LetterheadDownload from '../components/LetterheadDownload'
 import { BRAND } from '../data/site'
 
 export default function StudioPage() {
@@ -13,12 +14,13 @@ export default function StudioPage() {
         title="Design intent and site execution,"
         accent="under one roof."
         intro={`${BRAND.name} is an architecture, interior and civil atelier in Satellite, Ahmedabad — quiet luxury, curated materiality and turnkey stewardship.`}
-        image="/images/about-studio.jpg"
+        image="/images/about-studio.webp"
         imageAlt="Architectural detailing by LXY Studio & Construction"
       >
         <p className="eyebrow mt-8 text-brass">{BRAND.tagline}</p>
-        <div className="mt-8">
+        <div className="mt-8 flex flex-wrap gap-3">
           <BrochureDownload />
+          <LetterheadDownload />
         </div>
       </PageBanner>
 

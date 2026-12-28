@@ -89,23 +89,17 @@ export default function ResidenceWalkthrough({
     const root = scrollerRef.current
     if (!root) return
 
+    let measureFrame = 0
     const measure = () => {
-      const maxScroll = Math.max(root.scrollWidth - root.clientWidth, 1)
-      setTourProgress(clamp(root.scrollLeft / maxScroll, 0, 1))
-      const rootLeft = root.getBoundingClientRect().left
-      let best = 0
-      let bestScore = Infinity
-      ONGOING_RENDERS.forEach((_, index) => {
-        const node = roomRefs.current.get(index)
-        if (!node) return
-        const left = node.getBoundingClientRect().left - rootLeft
-        const score = Math.abs(left)
-        if (score < bestScore) {
-          bestScore = score
-          best = index
-        }
+      if (measureFrame) return
+      measureFrame = window.requestAnimationFrame(() => {
+        measureFrame = 0
+        const width = Math.max(root.clientWidth, 1)
+        const maxScroll = Math.max(root.scrollWidth - width, 1)
+        setTourProgress(clamp(root.scrollLeft / maxScroll, 0, 1))
+        const best = clamp(Math.round(root.scrollLeft / width), 0, ONGOING_RENDERS.length - 1)
+        setActive(best)
       })
-      setActive(best)
     }
 
     let wheelLocked = false
@@ -127,6 +121,7 @@ export default function ResidenceWalkthrough({
     window.addEventListener('wheel', onWheel, { passive: false })
     window.addEventListener('resize', measure)
     return () => {
+      if (measureFrame) window.cancelAnimationFrame(measureFrame)
       root.removeEventListener('scroll', measure)
       window.removeEventListener('wheel', onWheel)
       window.removeEventListener('resize', measure)
@@ -167,6 +162,7 @@ export default function ResidenceWalkthrough({
       >
         {ONGOING_RENDERS.map((item, index) => {
           const room = WALKTHROUGH_ROOMS[index]
+          const nearby = Math.abs(index - active) <= 1
           return (
             <section
               key={item.id}
@@ -179,22 +175,27 @@ export default function ResidenceWalkthrough({
               className="residence-room"
             >
               <div className={`residence-camera ${wideView ? 'is-wide' : ''}`}>
-                {wideView && (
+                {wideView && nearby && (
                   <img
                     src={item.image}
                     alt=""
                     aria-hidden="true"
                     className="residence-wide-fill"
                     draggable={false}
+                    loading={nearby ? 'eager' : 'lazy'}
+                    decoding="async"
                   />
                 )}
                 <img
-                  src={item.image}
+                  src={nearby ? item.image : undefined}
                   alt={`${ONGOING_PROJECT.title} — ${item.title}`}
                   className={`residence-photo ${wideView ? 'is-wide' : ''}`}
                   draggable={false}
+                  loading={nearby ? 'eager' : 'lazy'}
+                  decoding="async"
                 />
                 {!wideView &&
+                  nearby &&
                   room.hotspots.map((spot) => {
                     const x = isMobile && spot.mobileX !== undefined ? spot.mobileX : spot.x
                     const y = isMobile && spot.mobileY !== undefined ? spot.mobileY : spot.y

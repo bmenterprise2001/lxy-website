@@ -94,7 +94,7 @@ export function OngoingShowcase({ compact = false }: { compact?: boolean }) {
                     loading="lazy"
                     className="aspect-[4/3] h-full w-full object-cover"
                   />
-                  <figcaption className="absolute bottom-2 left-2 bg-obsidian/75 px-2 py-1 backdrop-blur-sm">
+                  <figcaption className="absolute bottom-2 left-2 bg-[rgba(11,10,8,0.88)] px-2 py-1">
                     <span className="eyebrow text-[8px] text-alabaster sm:text-[9px]">{item.room}</span>
                   </figcaption>
                 </figure>
@@ -190,7 +190,7 @@ export function OngoingGallery() {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                 />
-                <span className="absolute left-3 top-3 bg-obsidian/75 px-2.5 py-1 backdrop-blur-sm">
+                <span className="absolute left-3 top-3 bg-[rgba(11,10,8,0.88)] px-2.5 py-1">
                   <span className="eyebrow text-[9px] text-alabaster">
                     {String(ONGOING_RENDERS.indexOf(item) + 1).padStart(2, '0')} / 16
                   </span>
@@ -211,7 +211,7 @@ export function OngoingGallery() {
 
       {current && lightbox !== null && (
         <div
-          className="fixed inset-0 z-[80] flex flex-col bg-obsidian/[0.97] text-alabaster backdrop-blur-md"
+          className="fixed inset-0 z-[80] flex flex-col bg-[rgba(11,10,8,0.97)] text-alabaster"
           role="dialog"
           aria-modal="true"
           aria-label={current.title}

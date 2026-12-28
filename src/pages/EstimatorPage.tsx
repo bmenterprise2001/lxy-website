@@ -10,7 +10,7 @@ export default function EstimatorPage() {
         title="A considered"
         accent="starting point."
         intro="Select the discipline, approximate area, material tier and scope for an indicative range. A precise quotation follows a site survey and a detailed brief."
-        image="/images/ongoing/render-005.jpg"
+        image="/images/ongoing/render-005.webp"
         imageAlt="Dining area from the Signature Residence ongoing project"
       />
       <Estimator />

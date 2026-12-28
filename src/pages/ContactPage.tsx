@@ -35,7 +35,7 @@ export default function ContactPage() {
         title="Commission a"
         accent="Residence"
         intro="A private audience with the studio for a residence, workplace or considered renovation. Share a brief and we will arrange a studio visit at your convenience."
-        image="/images/ongoing/render-000.jpg"
+        image="/images/ongoing/render-000.webp"
         imageAlt="Foyer and pooja niche from the Signature Residence ongoing project"
       />
 

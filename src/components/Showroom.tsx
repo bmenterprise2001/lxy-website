@@ -121,7 +121,7 @@ function SceneMedia({
           alt={scene.title + ' — ' + scene.subtitle}
           loading={eager ? 'eager' : 'lazy'}
           style={{ objectPosition: posX + '% 50%' }}
-          className="showroom-img h-full w-full object-cover will-change-transform md:scale-110"
+          className="showroom-img h-full w-full object-cover md:scale-110"
         />
         <div className="showroom-scrim absolute inset-0" />
       </div>
@@ -296,7 +296,7 @@ export default function Showroom() {
     >
       {/* Minimal scene pill */}
       <div className="pointer-events-none absolute inset-x-0 top-[84px] z-20 flex justify-center px-5 sm:top-[100px]">
-        <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.14] bg-[#0d0c0a]/60 px-4 py-2 backdrop-blur-md">
+        <div className="inline-flex items-center gap-2.5 rounded-full border border-[#D4AF78]/25 bg-[rgba(11,10,8,0.88)] px-4 py-2">
           <span className="eyebrow text-[9px] text-[#e2c79a] sm:text-[10px]">
             {SHOWROOM_SCENES[activeIndex].number} / 0{SHOWROOM_SCENES.length}
           </span>
@@ -315,7 +315,7 @@ export default function Showroom() {
           pinned ? 'overflow-x-hidden' : 'snap-x snap-mandatory overflow-x-auto'
         )}
       >
-        <div ref={trackRef} className="flex h-full w-max will-change-transform">
+        <div ref={trackRef} className="flex h-full w-max">
           {SHOWROOM_SCENES.map((scene, index) => {
             const sameFloor =
               (activeFloor === 1 && scene.division === 'Living Spaces') ||
@@ -335,7 +335,7 @@ export default function Showroom() {
 
                 {/* Compact frosted caption card */}
                 <div className="pointer-events-none absolute inset-x-4 bottom-[5.25rem] z-10 sm:inset-x-10 sm:bottom-[6.75rem]">
-                  <div className="pointer-events-auto inline-block max-w-[calc(100%-0.5rem)] rounded-2xl border border-white/[0.12] bg-[#0d0c0a]/[0.72] px-4 py-3 backdrop-blur-md sm:max-w-lg sm:px-6 sm:py-4">
+                  <div className="pointer-events-auto inline-block max-w-[calc(100%-0.5rem)] rounded-2xl border border-[#D4AF78]/25 bg-[rgba(11,10,8,0.88)] px-4 py-3 sm:max-w-lg sm:px-6 sm:py-4">
                     <h2 className="font-serif text-[1.55rem] leading-[1.05] text-alabaster sm:text-[2.4rem]">
                       {scene.title}
                     </h2>
@@ -352,7 +352,7 @@ export default function Showroom() {
 
       {/* Floating bottom-left Floor Switcher (kept clear of the WhatsApp button on phones) */}
       <div className="absolute bottom-5 left-3 z-30 max-w-[calc(100%-6.25rem)] sm:bottom-7 sm:left-10 sm:max-w-none">
-        <div className="border border-white/15 bg-obsidian/80 p-1.5 backdrop-blur-xl sm:p-2">
+        <div className="border border-[#D4AF78]/25 bg-[rgba(11,10,8,0.88)] p-1.5 sm:p-2">
           <div className="flex items-center gap-1">
             <button
               type="button"
@@ -421,7 +421,7 @@ export default function Showroom() {
         <div
           role="dialog"
           aria-label={activeHotspot.hotspot.name}
-          className="fixed inset-x-4 bottom-4 z-[60] border border-white/20 bg-obsidian/[0.88] p-5 text-alabaster shadow-[0_24px_80px_rgba(0,0,0,0.7)] backdrop-blur-2xl sm:inset-x-auto sm:bottom-24 sm:right-8 sm:w-[390px] sm:p-6"
+          className="fixed inset-x-4 bottom-4 z-[60] border border-[#D4AF78]/25 bg-[rgba(11,10,8,0.88)] p-5 text-alabaster shadow-[0_24px_80px_rgba(0,0,0,0.7)] sm:inset-x-auto sm:bottom-24 sm:right-8 sm:w-[390px] sm:p-6"
         >
           <div className="flex items-start justify-between gap-4">
             <div>
