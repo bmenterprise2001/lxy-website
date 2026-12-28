@@ -2,6 +2,7 @@ import PageBanner from '../components/PageBanner'
 import AboutStrip from '../components/AboutStrip'
 import MaterialPalette from '../components/MaterialPalette'
 import ConsultationCta from '../components/ConsultationCta'
+import BrochureDownload from '../components/BrochureDownload'
 import { BRAND } from '../data/site'
 
 export default function StudioPage() {
@@ -16,6 +17,9 @@ export default function StudioPage() {
         imageAlt="Architectural detailing by LXY Studio & Construction"
       >
         <p className="eyebrow mt-8 text-brass">{BRAND.tagline}</p>
+        <div className="mt-8">
+          <BrochureDownload />
+        </div>
       </PageBanner>
 
       <AboutStrip />

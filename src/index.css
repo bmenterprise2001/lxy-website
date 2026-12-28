@@ -363,22 +363,33 @@ body.grimoire-lightbox-open [data-site-header='true'] {
 .residence-scroller {
   position: absolute;
   inset: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior: contain;
-  scroll-snap-type: y proximity;
+  scroll-snap-type: x mandatory;
   background: #1a140c;
+  scrollbar-width: none;
+}
+.residence-scroller::-webkit-scrollbar {
+  display: none;
 }
 
 .residence-room {
   position: relative;
-  width: 100%;
+  flex: 0 0 100vw;
+  width: 100vw;
   height: 100dvh;
   margin: 0;
   padding: 0;
   overflow: hidden;
   scroll-snap-align: start;
+  scroll-snap-stop: always;
   background: #1a140c;
 }
 
@@ -423,18 +434,18 @@ body.grimoire-lightbox-open [data-site-header='true'] {
 .residence-seam {
   pointer-events: none;
   position: absolute;
-  left: 0;
-  right: 0;
-  height: 12%;
+  top: 0;
+  bottom: 0;
+  width: 10%;
   z-index: 4;
 }
 .residence-seam-top {
-  top: 0;
-  background: linear-gradient(to bottom, rgba(232, 196, 126, 0.14) 0%, rgba(255, 246, 232, 0.08) 42%, transparent 100%);
+  left: 0;
+  background: linear-gradient(to right, rgba(232, 196, 126, 0.16) 0%, rgba(255, 246, 232, 0.08) 42%, transparent 100%);
 }
 .residence-seam-bottom {
-  bottom: 0;
-  background: linear-gradient(to top, rgba(232, 196, 126, 0.16) 0%, rgba(255, 246, 232, 0.08) 42%, transparent 100%);
+  right: 0;
+  background: linear-gradient(to left, rgba(232, 196, 126, 0.18) 0%, rgba(255, 246, 232, 0.08) 42%, transparent 100%);
 }
 
 .residence-hotspot {
@@ -495,6 +506,9 @@ body.grimoire-lightbox-open [data-site-header='true'] {
 .residence-back {
   padding: 7px 10px;
   white-space: nowrap;
+}
+.residence-progress-wrap {
+  min-width: 0;
 }
 .residence-progress {
   margin: 0;
@@ -593,16 +607,54 @@ body.grimoire-lightbox-open [data-site-header='true'] {
   font-size: 10px;
 }
 .residence-jump button {
-  border: 0;
-  background: transparent;
-  color: rgba(245, 239, 230, 0.7);
+  border: 1px solid rgba(212, 175, 120, 0.28);
+  border-radius: 9999px;
+  background: rgba(11, 10, 8, 0.42);
+  color: rgba(245, 239, 230, 0.78);
+  padding: 5px 9px;
   font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.16em;
   cursor: pointer;
 }
 .residence-jump button.is-active {
-  color: #e8c47e;
+  border-color: #d4af78;
+  background: #d4af78;
+  color: #0b0a08;
+}
+.residence-progress-track {
+  width: min(42vw, 280px);
+  height: 2px;
+  margin: 8px auto 0;
+  overflow: hidden;
+  background: rgba(245, 239, 230, 0.18);
+}
+.residence-progress-fill {
+  height: 100%;
+  background: #d4af78;
+  transition: width 0.18s linear;
+}
+.residence-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 32;
+  display: flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(212, 175, 120, 0.4);
+  border-radius: 9999px;
+  background: rgba(11, 10, 8, 0.42);
+  color: #f1dfc0;
+  backdrop-filter: blur(14px);
+  transform: translateY(-50%);
+}
+.residence-nav-prev { left: 12px; }
+.residence-nav-next { right: 12px; }
+.residence-nav:disabled {
+  opacity: 0.28;
+  cursor: default;
 }
 .residence-scroll-cue {
   margin: 8px 0 0;
@@ -693,8 +745,8 @@ body.grimoire-lightbox-open [data-site-header='true'] {
   100% { transform: scale(2.35); opacity: 0; }
 }
 @keyframes residence-cue {
-  0%, 100% { opacity: 0.55; transform: translateY(0); }
-  50% { opacity: 1; transform: translateY(3px); }
+  0%, 100% { opacity: 0.55; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(4px); }
 }
 
 @media (min-width: 768px) {
@@ -735,15 +787,26 @@ body.grimoire-lightbox-open [data-site-header='true'] {
       'progress progress';
   }
   .residence-back { grid-area: back; }
-  .residence-progress {
+  .residence-progress-wrap {
     grid-area: progress;
-    max-width: none;
     padding-top: 4px;
+  }
+  .residence-progress {
+    max-width: none;
+  }
+  .residence-progress-track {
+    width: min(72vw, 280px);
   }
   .residence-hud-actions { grid-area: actions; }
   .residence-camera {
-    inset: -8% -18%;
+    inset: -6%;
   }
+  .residence-nav {
+    width: 34px;
+    height: 34px;
+  }
+  .residence-nav-prev { left: 8px; }
+  .residence-nav-next { right: 8px; }
   .residence-commission-full {
     display: none;
   }

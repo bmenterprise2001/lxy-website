@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { ArrowUpRight, Mail, MessageCircle, Phone } from 'lucide-react'
 import { BRAND, whatsappLink } from '../data/site'
 import { NAV } from './Header'
+import BrochureDownload from './BrochureDownload'
 
 export default function Footer() {
   return (
@@ -87,6 +88,9 @@ export default function Footer() {
             <p className="mt-4 text-xs font-light leading-relaxed text-muted">
               Consultations are arranged by appointment on the studio line.
             </p>
+            <div className="mt-5">
+              <BrochureDownload />
+            </div>
           </div>
         </div>
 

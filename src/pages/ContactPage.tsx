@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowUpRight, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import PageBanner from '../components/PageBanner'
+import BrochureDownload from '../components/BrochureDownload'
 import { BRAND, SERVICES, whatsappLink } from '../data/site'
 
 export default function ContactPage() {
@@ -73,6 +74,10 @@ export default function ContactPage() {
               >
                 <Mail className="h-3.5 w-3.5 text-copper" /> {BRAND.email}
               </a>
+            </div>
+
+            <div className="mt-8">
+              <BrochureDownload />
             </div>
 
             <div className="mt-8 border-y border-[#D4AF78]/25 py-5">

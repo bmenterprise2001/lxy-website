@@ -11,6 +11,7 @@ import {
   type EstimatorRateCard,
 } from '../data/estimatorRates'
 import StudioRateCard from './StudioRateCard'
+import { setEstimatorArea } from '../lib/estimatorBridge'
 
 const SERVICE_NAMES = SERVICES.map((s) => s.name)
 const areaFormat = (n: number) => n.toLocaleString('en-IN')
@@ -40,6 +41,10 @@ export default function Estimator() {
     setRateCard(resolveInitialRateCard(search || window.location.search))
     setShowEditor(isRateEditorSearch(search || window.location.search))
   }, [search])
+
+  useEffect(() => {
+    setEstimatorArea(area)
+  }, [area])
 
   const tier = rateCard.tiers.find((t) => t.id === tierId) ?? rateCard.tiers[1]
 
