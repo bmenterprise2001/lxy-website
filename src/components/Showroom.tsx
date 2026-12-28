@@ -7,6 +7,8 @@ import { scrollToY } from '../lib/scroll'
 
 gsap.registerPlugin(ScrollTrigger)
 
+const SCENE_SHORT = ['FOYER & POOJA', 'LIVING ROOM', 'LIVING LOUNGE', 'KITCHEN', 'MASTER BEDROOM']
+
 interface ActiveHotspot {
   sceneIndex: number
   hotspot: Hotspot
@@ -121,8 +123,7 @@ function SceneMedia({
           style={{ objectPosition: posX + '% 50%' }}
           className="showroom-img h-full w-full object-cover will-change-transform md:scale-110"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/25 to-obsidian/55" />
-        <div className="absolute inset-0 bg-gradient-to-r from-obsidian/60 via-transparent to-obsidian/30" />
+        <div className="showroom-scrim absolute inset-0" />
       </div>
 
       {/* Hotspots */}
@@ -293,19 +294,16 @@ export default function Showroom() {
       className="relative h-[100svh] w-full overflow-hidden bg-obsidian"
       aria-label="Interactive Showroom Walkthrough"
     >
-      {/* Section title / HUD */}
-      <div className="pointer-events-none absolute inset-x-0 top-[74px] z-20 flex items-start justify-between px-5 pt-4 sm:px-10">
-        <div>
-          <p className="eyebrow text-copper">02 / THE SHOWROOM WALKTHROUGH</p>
-          <p className="mt-1 font-serif text-2xl italic text-alabaster sm:text-3xl">
-            Signature Residence, room by room.
-          </p>
-        </div>
-        <div className="text-right">
-          <p className="eyebrow text-muted">ONGOING · IN EXECUTION</p>
-          <p className="eyebrow mt-1 text-alabaster">
+      {/* Minimal scene pill */}
+      <div className="pointer-events-none absolute inset-x-0 top-[84px] z-20 flex justify-center px-5 sm:top-[100px]">
+        <div className="inline-flex items-center gap-2.5 rounded-full border border-white/[0.14] bg-[#0d0c0a]/60 px-4 py-2 backdrop-blur-md">
+          <span className="eyebrow text-[9px] text-[#e2c79a] sm:text-[10px]">
             {SHOWROOM_SCENES[activeIndex].number} / 0{SHOWROOM_SCENES.length}
-          </p>
+          </span>
+          <span className="h-1 w-1 rounded-full bg-[#e2c79a]/70" />
+          <span className="eyebrow text-[9px] text-alabaster sm:text-[10px]">
+            {SCENE_SHORT[activeIndex]}
+          </span>
         </div>
       </div>
 
@@ -335,32 +333,16 @@ export default function Showroom() {
                   onHotspot={(hotspot) => setActiveHotspot({ sceneIndex: index, hotspot })}
                 />
 
-                {/* Scene architectural header */}
-                <div className="pointer-events-none absolute left-5 top-[196px] z-10 sm:left-10 sm:top-[160px]">
-                  <div className="inline-flex items-center gap-3 border border-white/20 bg-obsidian/45 px-3 py-1.5 backdrop-blur-md">
-                    <span className="eyebrow text-copper">{scene.number} / 05</span>
-                    <span className="h-3 w-px bg-white/25" />
-                    <span className="eyebrow text-alabaster/85">{scene.elevation}</span>
-                  </div>
-                </div>
-
-                {/* Scene caption & copy */}
-                <div className="absolute inset-x-5 bottom-[6.5rem] z-10 sm:inset-x-10 sm:bottom-28">
-                  <div className="max-w-xl border-l border-copper pl-4 sm:pl-6">
-                    <p className="eyebrow text-alabaster/70">{scene.divisionShort}</p>
-                    <h2 className="mt-2 font-serif text-[clamp(2.1rem,5vw,4.6rem)] leading-[0.95] text-alabaster">
+                {/* Compact frosted caption card */}
+                <div className="pointer-events-none absolute inset-x-4 bottom-[5.25rem] z-10 sm:inset-x-10 sm:bottom-[6.75rem]">
+                  <div className="pointer-events-auto inline-block max-w-[calc(100%-0.5rem)] rounded-2xl border border-white/[0.12] bg-[#0d0c0a]/[0.72] px-4 py-3 backdrop-blur-md sm:max-w-lg sm:px-6 sm:py-4">
+                    <h2 className="font-serif text-[1.55rem] leading-[1.05] text-alabaster sm:text-[2.4rem]">
                       {scene.title}
                     </h2>
-                    <p className="mt-3 text-xs font-light tracking-wide text-alabaster/75 sm:text-sm">
+                    <p className="mt-1.5 text-[11.5px] font-light leading-snug tracking-wide text-alabaster/80 sm:text-sm">
                       {scene.subtitle}
                     </p>
-                    <p className="mt-3 max-w-md text-xs leading-relaxed text-alabaster/60">
-                      {scene.description}
-                    </p>
                   </div>
-                  <p className="eyebrow mt-4 max-w-[15rem] leading-relaxed text-copper/90 sm:mt-5 sm:max-w-none">
-                    SELECT A MARKER TO VIEW MATERIALS &amp; DETAILS
-                  </p>
                 </div>
               </article>
             )
@@ -369,13 +351,13 @@ export default function Showroom() {
       </div>
 
       {/* Floating bottom-left Floor Switcher (kept clear of the WhatsApp button on phones) */}
-      <div className="absolute bottom-5 left-3 z-30 max-w-[calc(100%-5.25rem)] sm:bottom-7 sm:left-10 sm:max-w-none">
-        <div className="border border-white/15 bg-obsidian/80 p-2 backdrop-blur-xl">
+      <div className="absolute bottom-5 left-3 z-30 max-w-[calc(100%-6.25rem)] sm:bottom-7 sm:left-10 sm:max-w-none">
+        <div className="border border-white/15 bg-obsidian/80 p-1.5 backdrop-blur-xl sm:p-2">
           <div className="flex items-center gap-1">
             <button
               type="button"
               onClick={() => selectFloor(1)}
-              className={`flex items-center gap-2 px-2 py-2 text-left transition-colors sm:px-3 ${
+              className={`flex items-center gap-2 px-1.5 py-2 text-left transition-colors sm:px-3 ${
                 activeFloor === 1 ? 'bg-copper text-white' : 'text-alabaster/70 hover:text-alabaster'
               }`}
             >
@@ -389,7 +371,7 @@ export default function Showroom() {
             <button
               type="button"
               onClick={() => selectFloor(2)}
-              className={`flex items-center gap-2 px-2 py-2 text-left transition-colors sm:px-3 ${
+              className={`flex items-center gap-2 px-1.5 py-2 text-left transition-colors sm:px-3 ${
                 activeFloor === 2 ? 'bg-copper text-white' : 'text-alabaster/70 hover:text-alabaster'
               }`}
             >
@@ -404,7 +386,7 @@ export default function Showroom() {
               <button
                 type="button"
                 onClick={() => stepScene(-1)}
-                className="flex h-9 w-8 items-center justify-center sm:w-9 text-alabaster/75 transition-colors hover:bg-white/10 hover:text-alabaster"
+                className="flex h-9 w-7 items-center justify-center sm:w-9 text-alabaster/75 transition-colors hover:bg-white/10 hover:text-alabaster"
                 aria-label="Previous scene"
               >
                 <ArrowLeft className="h-4 w-4" />
@@ -412,7 +394,7 @@ export default function Showroom() {
               <button
                 type="button"
                 onClick={() => stepScene(1)}
-                className="flex h-9 w-8 items-center justify-center sm:w-9 text-alabaster/75 transition-colors hover:bg-white/10 hover:text-alabaster"
+                className="flex h-9 w-7 items-center justify-center sm:w-9 text-alabaster/75 transition-colors hover:bg-white/10 hover:text-alabaster"
                 aria-label="Next scene"
               >
                 <ArrowRight className="h-4 w-4" />
@@ -423,7 +405,7 @@ export default function Showroom() {
       </div>
 
       {/* Progress indicator */}
-      <div className="pointer-events-none absolute right-5 top-[124px] z-20 flex md:bottom-8 md:top-auto md:right-10 items-center gap-2 md:bottom-8 md:right-10">
+      <div className="pointer-events-none absolute z-20 hidden items-center gap-2 md:bottom-9 md:right-10 md:flex">
         {SHOWROOM_SCENES.map((s, i) => (
           <span
             key={s.number}

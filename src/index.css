@@ -155,3 +155,84 @@ input[type='range'].lxy-range::-moz-range-thumb {
   .reveal { opacity: 1; transform: none; transition: none; }
   .hotspot-pulse::before { animation: none; }
 }
+
+
+/* ===== WOW makeover: hero, intro reveal ===== */
+.hero-slide {
+  opacity: 0;
+  transition: opacity 1.6s ease-in-out;
+}
+.hero-slide.is-active { opacity: 1; }
+
+@keyframes hero-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+.hero-kenburns {
+  animation: hero-kenburns 13s ease-in-out infinite alternate;
+  transform-origin: 55% 50%;
+  will-change: transform;
+}
+@keyframes hero-kenburns-intro {
+  from { transform: scale(1.06); }
+  to { transform: scale(1); }
+}
+.hero-kenburns-intro {
+  animation: hero-kenburns-intro 1.6s cubic-bezier(0.22, 1, 0.36, 1) both,
+    hero-kenburns 13s 1.6s ease-in-out infinite alternate;
+}
+
+.hero-scrim {
+  background:
+    linear-gradient(to bottom, rgba(13, 12, 10, 0.55) 0%, rgba(13, 12, 10, 0.18) 12%, rgba(13, 12, 10, 0) 26%),
+    linear-gradient(to top, rgba(13, 12, 10, 0.62) 0%, rgba(13, 12, 10, 0.22) 22%, rgba(13, 12, 10, 0) 46%),
+    linear-gradient(to right, rgba(13, 12, 10, 0.66) 0%, rgba(13, 12, 10, 0.42) 26%, rgba(13, 12, 10, 0.12) 52%, rgba(13, 12, 10, 0) 72%);
+}
+@media (max-width: 767px) {
+  .hero-scrim {
+    background:
+      linear-gradient(to bottom, rgba(13, 12, 10, 0.6) 0%, rgba(13, 12, 10, 0.2) 12%, rgba(13, 12, 10, 0) 24%),
+      linear-gradient(to top, rgba(13, 12, 10, 0.78) 0%, rgba(13, 12, 10, 0.55) 30%, rgba(13, 12, 10, 0.18) 55%, rgba(13, 12, 10, 0) 72%);
+  }
+}
+
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-rise {
+  opacity: 0;
+  animation: hero-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes intro-curtain-up {
+  0%, 40% { transform: translateY(0); }
+  100% { transform: translateY(-101%); }
+}
+@keyframes intro-curtain-inner {
+  0% { opacity: 0; transform: translateY(10px); letter-spacing: 0.1em; }
+  35% { opacity: 1; transform: none; }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+.intro-curtain {
+  animation: intro-curtain-up 1.12s cubic-bezier(0.76, 0, 0.24, 1) both;
+  will-change: transform;
+}
+.intro-curtain-inner {
+  animation: intro-curtain-inner 1.0s ease both;
+}
+
+/* Showroom: light scrims so the real render stays the star */
+.showroom-scrim {
+  background:
+    linear-gradient(to bottom, rgba(13, 12, 10, 0.5) 0%, rgba(13, 12, 10, 0.12) 14%, rgba(13, 12, 10, 0) 28%),
+    linear-gradient(to top, rgba(13, 12, 10, 0.55) 0%, rgba(13, 12, 10, 0.18) 22%, rgba(13, 12, 10, 0) 42%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-kenburns, .hero-kenburns-intro { animation: none; }
+  .hero-rise { opacity: 1; animation: none; }
+  .hero-slide { transition: none; }
+  .intro-curtain { display: none; }
+}

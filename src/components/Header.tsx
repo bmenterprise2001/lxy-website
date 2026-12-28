@@ -55,33 +55,32 @@ export default function Header() {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled || open
-            ? 'bg-obsidian/[0.92] backdrop-blur-xl border-b border-darkline'
-            : 'bg-gradient-to-b from-obsidian/80 to-transparent border-b border-white/10'
+            ? 'border-b border-white/10 bg-obsidian/[0.78] backdrop-blur-xl'
+            : 'border-b border-transparent bg-gradient-to-b from-obsidian/55 via-obsidian/20 to-transparent'
         }`}
       >
-        <div className="mx-auto flex h-[84px] max-w-[1760px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-10">
-          {/* Left: official logo in warm-alabaster pill + wordmark */}
+        <div className="mx-auto flex h-[72px] max-w-[1760px] items-center justify-between gap-3 px-4 sm:h-[84px] sm:px-6 lg:px-10">
+          {/* Transparent champagne emblem + editorial wordmark, no box */}
           <Link
             to="/"
             onClick={onLogo}
-            className="flex items-center gap-3 text-left group"
+            className="group flex min-w-0 items-center gap-2.5 text-left sm:gap-3.5"
             aria-label="LXY Studio & Construction — home"
           >
-            <span className="logo-pill h-[58px] w-[64px] sm:h-[68px] sm:w-[74px]">
-              <img
-                src={BRAND.logo}
-                alt="LXY Studio & Construction"
-                width={52}
-                height={52}
-                className="h-full w-full object-contain"
-              />
-            </span>
-            <span className="flex flex-col leading-none">
-              <span className="text-[11px] font-semibold tracking-[0.2em] text-alabaster">
-                LXY STUDIO
+            <img
+              src="/images/lxy-logo-mark.png"
+              alt="LXY Studio & Construction emblem"
+              width={420}
+              height={208}
+              className="h-[34px] w-auto shrink-0 drop-shadow-[0_2px_10px_rgba(0,0,0,0.35)] transition-transform duration-500 group-hover:scale-[1.04] sm:h-[44px]"
+            />
+            <span className="hidden h-8 w-px bg-[#d4af78]/45 min-[360px]:block sm:h-10" />
+            <span className="hidden flex-col leading-none min-[360px]:flex">
+              <span className="font-serif text-[22px] font-medium tracking-[0.18em] text-[#f4ede2] sm:text-[26px]">
+                LXY
               </span>
-              <span className="mt-1 text-[9px] font-medium tracking-[0.22em] text-muted">
-                &amp; CONSTRUCTION
+              <span className="mt-1 whitespace-nowrap text-[7.5px] font-medium tracking-[0.24em] text-[#d4af78] sm:text-[8.5px] sm:tracking-[0.28em]">
+                STUDIO &amp; CONSTRUCTION
               </span>
             </span>
           </Link>
@@ -94,10 +93,10 @@ export default function Header() {
                 to={item.to}
                 end={item.to === '/'}
                 className={({ isActive }) =>
-                  `eyebrow relative py-2 transition-colors hover:text-copper ${
+                  `eyebrow relative py-2 transition-colors hover:text-[#e2c79a] ${
                     isActive
-                      ? 'text-copper after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-copper'
-                      : 'text-alabaster/75'
+                      ? 'text-[#e2c79a] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-[#e2c79a]'
+                      : 'text-alabaster/85'
                   }`
                 }
               >
@@ -111,7 +110,7 @@ export default function Header() {
             <button
               type="button"
               onClick={goContact}
-              className="inline-flex items-center gap-2 rounded-full bg-copper px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] text-white transition-all hover:bg-[#d17b5b] hover:shadow-[0_0_28px_rgba(192,107,76,0.35)] sm:px-5"
+              className="hidden items-center gap-2 rounded-full border sm:inline-flex border-[#d9b77f]/70 bg-[#d9b77f]/10 px-4 py-2.5 text-[10px] font-semibold tracking-[0.2em] text-[#f1dfc0] backdrop-blur-md transition-all hover:bg-[#d9b77f] hover:text-[#1a1611] sm:px-5"
             >
               CONSULT
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -119,7 +118,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="flex h-10 w-10 items-center justify-center border border-darkline text-alabaster xl:hidden"
+              className="flex h-10 w-10 items-center justify-center border border-white/20 text-alabaster xl:hidden"
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
             >
