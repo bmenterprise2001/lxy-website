@@ -9,10 +9,12 @@ export function registerLenis(instance: Lenis | null) {
 export function scrollToSection(id: string) {
   const el = document.getElementById(id)
   if (!el) return
+  // The pinned showroom must land at the top of the viewport, not 72px short.
+  const offset = id === 'showroom' ? 0 : -72
   if (lenisInstance) {
-    lenisInstance.scrollTo(el, { offset: -72, duration: 1.25 })
+    lenisInstance.scrollTo(el, { offset, duration: 1.25 })
   } else {
-    const top = el.getBoundingClientRect().top + window.scrollY - 72
+    const top = el.getBoundingClientRect().top + window.scrollY + offset
     window.scrollTo({ top, behavior: 'smooth' })
   }
 }
