@@ -1,8 +1,9 @@
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js'
 import { ONGOING_RENDERS } from '../data/site'
+import { ROMAN } from './roman'
 
-export const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI']
+export { ROMAN }
 
 const GOLD = '#D4AF78'
 const GOLD_BRIGHT = '#E6C589'
@@ -79,13 +80,6 @@ function canvasTexture(canvas: HTMLCanvasElement) {
   return texture
 }
 
-function drawCover(ctx: CanvasRenderingContext2D, img: HTMLImageElement, x: number, y: number, w: number, h: number) {
-  const scale = Math.max(w / img.width, h / img.height)
-  const dw = img.width * scale
-  const dh = img.height * scale
-  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh)
-}
-
 function drawCornerBrackets(ctx: CanvasRenderingContext2D, w: number, h: number, inset: number, len: number) {
   ctx.strokeStyle = GOLD_BRIGHT
   ctx.lineWidth = 3
@@ -104,39 +98,17 @@ function drawCornerBrackets(ctx: CanvasRenderingContext2D, w: number, h: number,
   }
 }
 
-function makeInnerTexture(img: HTMLImageElement) {
-  const w = 1024
-  const h = 1408
-  const { canvas, ctx } = makeCanvas(w, h)
-  ctx.fillStyle = '#1a140c'
-  ctx.fillRect(0, 0, w, h)
-  const border = 28
-  ctx.save()
-  ctx.beginPath()
-  ctx.rect(border, border, w - border * 2, h - border * 2)
-  ctx.clip()
-  drawCover(ctx, img, border, border, w - border * 2, h - border * 2)
-  ctx.restore()
-
-  const gold = ctx.createLinearGradient(0, 0, w, h)
-  gold.addColorStop(0, '#F3E0B5')
-  gold.addColorStop(0.45, GOLD)
-  gold.addColorStop(1, '#B58E52')
-  ctx.strokeStyle = gold
-  ctx.lineWidth = 18
-  ctx.strokeRect(10, 10, w - 20, h - 20)
-  ctx.lineWidth = 3
-  ctx.strokeStyle = '#F6E7C4'
-  ctx.strokeRect(24, 24, w - 48, h - 48)
-  ctx.strokeStyle = 'rgba(230, 197, 137, 0.85)'
-  ctx.lineWidth = 2
-  ctx.strokeRect(border - 2, border - 2, w - (border - 2) * 2, h - (border - 2) * 2)
-  return canvasTexture(canvas)
+function textureFromImage(img: HTMLImageElement) {
+  const texture = new THREE.Texture(img)
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.anisotropy = 4
+  texture.needsUpdate = true
+  return texture
 }
 
-function makeOuterTexture(logo: HTMLImageElement, index: number) {
-  const w = 1024
-  const h = 1408
+function makeSharedOuterTexture(logo: HTMLImageElement) {
+  const w = 512
+  const h = 704
   const { canvas, ctx } = makeCanvas(w, h)
 
   const bg = ctx.createRadialGradient(w * 0.5, h * 0.42, 40, w * 0.5, h * 0.5, h * 0.72)
@@ -156,22 +128,18 @@ function makeOuterTexture(logo: HTMLImageElement, index: number) {
   ctx.strokeStyle = 'rgba(212, 175, 120, 0.55)'
   ctx.strokeRect(64, 64, w - 128, h - 128)
   drawCornerBrackets(ctx, w, h, 78, 54)
-
-  ctx.fillStyle = GOLD_BRIGHT
-  ctx.font = '500 42px "Cormorant Garamond", Georgia, serif'
   ctx.textAlign = 'center'
-  ctx.fillText(ROMAN[index], w / 2, 150)
 
-  const logoW = 520
+  const logoW = 260
   const logoH = (logo.height / logo.width) * logoW
   ctx.drawImage(logo, (w - logoW) / 2, h * 0.34 - logoH / 2, logoW, logoH)
 
   ctx.fillStyle = GOLD_BRIGHT
-  ctx.font = '600 46px "Cormorant Garamond", Georgia, serif'
+  ctx.font = '600 28px "Cormorant Garamond", Georgia, serif'
   ctx.fillText('LXY STUDIO', w / 2, h * 0.62)
-  ctx.font = '500 28px "Plus Jakarta Sans", sans-serif'
+  ctx.font = '500 16px "Plus Jakarta Sans", sans-serif'
   ctx.fillStyle = GOLD
-  ctx.fillText('&  CONSTRUCTION', w / 2, h * 0.62 + 46)
+  ctx.fillText('&  CONSTRUCTION', w / 2, h * 0.62 + 28)
 
   ctx.strokeStyle = 'rgba(212, 175, 120, 0.7)'
   ctx.lineWidth = 1.5
@@ -181,11 +149,11 @@ function makeOuterTexture(logo: HTMLImageElement, index: number) {
   ctx.stroke()
 
   ctx.fillStyle = 'rgba(230, 197, 137, 0.88)'
-  ctx.font = '500 22px "JetBrains Mono", monospace'
+  ctx.font = '500 13px "JetBrains Mono", monospace'
   ctx.fillText('PLAN  ·  DESIGN  ·  BUILD  ·  TRANSFORM', w / 2, h * 0.76)
-  ctx.font = '500 20px "JetBrains Mono", monospace'
+  ctx.font = '500 12px "JetBrains Mono", monospace'
   ctx.fillStyle = 'rgba(212, 175, 120, 0.7)'
-  ctx.fillText(`PLATE  ${ROMAN[index]}   ·   SIGNATURE RESIDENCE`, w / 2, h - 118)
+  ctx.fillText('SIGNATURE RESIDENCE', w / 2, h - 64)
 
   return canvasTexture(canvas)
 }
@@ -228,12 +196,13 @@ function makeHaloTexture() {
 }
 
 function makeCompassTexture(kind: 'inner' | 'outer') {
-  const size = 2048
+  const size = 1024
   const { canvas, ctx } = makeCanvas(size, size)
   ctx.clearRect(0, 0, size, size)
   const cx = size / 2
   const cy = size / 2
   ctx.translate(cx, cy)
+  ctx.scale(size / 2048, size / 2048)
   ctx.strokeStyle = GOLD
   ctx.fillStyle = GOLD_BRIGHT
 
@@ -325,15 +294,6 @@ function wrapAngle(a: number) {
   return ((a % tau) + tau) % tau
 }
 
-export function webglAvailable() {
-  try {
-    const canvas = document.createElement('canvas')
-    return !!(canvas.getContext('webgl2') || canvas.getContext('webgl'))
-  } catch {
-    return false
-  }
-}
-
 export async function createGrimoireScene(canvas: HTMLCanvasElement, options: SceneOptions): Promise<GrimoireSceneHandle> {
   const renderer = new THREE.WebGLRenderer({
     canvas,
@@ -382,10 +342,17 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   coreLight.position.set(0, 0.2, 0)
   scene.add(coreLight)
 
-  const [logo, ...renders] = await Promise.all([
-    loadImage('/images/lxy-logo-mark.png'),
-    ...ONGOING_RENDERS.map((r) => loadImage(r.image)),
-  ])
+  const nextFrame = () => new Promise<void>((resolve) => requestAnimationFrame(() => resolve()))
+  const folioSrc = (index: number) => `/grimoire-thumbs/folio-${String(index).padStart(3, '0')}.webp`
+  const logo = await loadImage('/images/lxy-logo-mark.png')
+  const folioImages: HTMLImageElement[] = []
+  for (let i = 0; i < PAGE_COUNT; i += 3) {
+    const batch = await Promise.all(
+      Array.from({ length: Math.min(3, PAGE_COUNT - i) }, (_, offset) => loadImage(folioSrc(i + offset)))
+    )
+    folioImages.push(...batch)
+    await nextFrame()
+  }
 
   const book = new THREE.Group()
   book.rotation.x = THREE.MathUtils.degToRad(12)
@@ -421,10 +388,21 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   )
   book.add(spineGlow)
 
+  const sharedOuterMap = makeSharedOuterTexture(logo)
+  disposables.push(sharedOuterMap)
+  const sharedOuterMat = new THREE.MeshStandardMaterial({
+    map: sharedOuterMap,
+    metalness: 0.65,
+    roughness: 0.28,
+    envMapIntensity: 1.55,
+    emissive: new THREE.Color('#E8C47E'),
+    emissiveMap: sharedOuterMap,
+    emissiveIntensity: 0.28,
+  })
+
   for (let i = 0; i < PAGE_COUNT; i++) {
-    const innerMap = makeInnerTexture(renders[i])
-    const outerMap = makeOuterTexture(logo, i)
-    disposables.push(innerMap, outerMap)
+    const innerMap = textureFromImage(folioImages[i])
+    disposables.push(innerMap)
 
     const innerMat = new THREE.MeshStandardMaterial({
       map: innerMap,
@@ -435,23 +413,14 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
       roughness: 0.58,
       envMapIntensity: 0.55,
     })
-    const outerMat = new THREE.MeshStandardMaterial({
-      map: outerMap,
-      metalness: 0.65,
-      roughness: 0.28,
-      envMapIntensity: 1.55,
-      emissive: new THREE.Color('#E8C47E'),
-      emissiveMap: outerMap,
-      emissiveIntensity: 0.28,
-    })
     innerMats.push(innerMat)
-    outerMats.push(outerMat)
+    outerMats.push(sharedOuterMat)
 
     const page = new THREE.Group()
     const front = new THREE.Mesh(folioGeo, innerMat)
     front.position.z = 0.014
     front.userData.plate = i
-    const back = new THREE.Mesh(folioGeo, outerMat)
+    const back = new THREE.Mesh(folioGeo, sharedOuterMat)
     back.rotation.y = Math.PI
     back.position.z = -0.014
     back.userData.plate = i
@@ -536,7 +505,8 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   floorGlow.position.y = -2.35
   scene.add(floorGlow)
 
-  const moteCount = 120
+  const isMobile = (canvas.parentElement?.clientWidth || window.innerWidth) < 768
+  const moteCount = isMobile ? 36 : 72
   const motePos = new Float32Array(moteCount * 3)
   const moteSpeed = new Float32Array(moteCount)
   for (let i = 0; i < moteCount; i++) {
@@ -562,7 +532,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   )
   scene.add(motes)
 
-  const emberCount = 90
+  const emberCount = isMobile ? 16 : 32
   const emberPos = new Float32Array(emberCount * 3)
   const emberSpeed = new Float32Array(emberCount)
   const emberPhase = new Float32Array(emberCount)
@@ -761,7 +731,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
     camera.position.set(0, fittedY, fittedDist * (1 + 0.58 * pull))
     camera.lookAt(0, 0.04, 0)
     camera.updateProjectionMatrix()
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.75))
     renderer.setSize(w, h, false)
     canvas.style.width = '100%'
     canvas.style.height = '100%'
@@ -843,10 +813,27 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   canvas.addEventListener('pointerup', onPointerUp)
   canvas.addEventListener('pointercancel', onPointerUp)
 
+  const frameInterval = 1000 / (isMobile ? 30 : 54)
+  let looping = false
+  let onScreen = true
+
+  const stopLoop = () => {
+    looping = false
+    cancelAnimationFrame(frame)
+  }
+
+  const startLoop = () => {
+    if (disposed || looping || document.hidden || !onScreen) return
+    looping = true
+    lastTick = performance.now()
+    frame = requestAnimationFrame(tick)
+  }
+
   const tick = () => {
-    if (disposed) return
+    if (disposed || !looping) return
     frame = requestAnimationFrame(tick)
     const now = performance.now()
+    if (now - lastTick < frameInterval) return
     const dt = Math.min((now - lastTick) / 1000, 0.25)
     lastTick = now
     const t = now / 1000
@@ -979,12 +966,30 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
     options.onSummonHud?.()
     options.onSummonComplete?.()
   }
-  tick()
+
+  const visibilityObserver = new IntersectionObserver(
+    ([entry]) => {
+      onScreen = !!entry?.isIntersecting
+      if (onScreen) startLoop()
+      else stopLoop()
+    },
+    { threshold: 0.05 }
+  )
+  visibilityObserver.observe(canvas)
+
+  const onVisibility = () => {
+    if (document.hidden) stopLoop()
+    else startLoop()
+  }
+  document.addEventListener('visibilitychange', onVisibility)
+  startLoop()
 
   return {
     dispose: () => {
       disposed = true
-      cancelAnimationFrame(frame)
+      stopLoop()
+      visibilityObserver.disconnect()
+      document.removeEventListener('visibilitychange', onVisibility)
       canvas.removeEventListener('pointerdown', onPointerDown)
       canvas.removeEventListener('pointermove', onPointerMove)
       canvas.removeEventListener('pointerup', onPointerUp)
@@ -1006,7 +1011,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
       shockHaloMat.dispose()
       emberMat.dispose()
       innerMats.forEach((m) => m.dispose())
-      outerMats.forEach((m) => m.dispose())
+      sharedOuterMat.dispose()
       disposables.forEach((tex) => tex.dispose())
       env.dispose()
       pmrem.dispose()
@@ -1014,6 +1019,8 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
     },
     setPaused: (value: boolean) => {
       paused = value
+      if (paused) stopLoop()
+      else startLoop()
     },
     jumpToPlate: (index: number) => {
       const wrapped = ((index % PAGE_COUNT) + PAGE_COUNT) % PAGE_COUNT
