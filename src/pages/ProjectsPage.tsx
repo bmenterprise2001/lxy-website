@@ -1,4 +1,5 @@
-import { OngoingShowcase, OngoingGallery } from '../components/OngoingProject'
+import ArchitecturalGrimoire from '../components/ArchitecturalGrimoire'
+import { OngoingGallery } from '../components/OngoingProject'
 import Projects from '../components/Projects'
 import BlueprintSlider from '../components/BlueprintSlider'
 import ConsultationCta from '../components/ConsultationCta'
@@ -6,8 +7,8 @@ import ConsultationCta from '../components/ConsultationCta'
 export default function ProjectsPage() {
   return (
     <>
-      <div className="pt-[84px] bg-obsidian" />
-      <OngoingShowcase compact />
+      <div className="bg-obsidian pt-[72px] sm:pt-[84px]" />
+      <ArchitecturalGrimoire mode="feature" />
       <OngoingGallery />
       <Projects />
       <BlueprintSlider />
