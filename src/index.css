@@ -282,6 +282,7 @@ input[type='range'].lxy-range::-moz-range-thumb {
     radial-gradient(ellipse 46% 42% at 50% 46%, rgba(235, 195, 120, 0.36) 0%, rgba(212, 175, 120, 0.14) 30%, transparent 60%),
     radial-gradient(ellipse 70% 60% at 50% 48%, rgba(196, 146, 74, 0.16) 0%, rgba(110, 76, 34, 0.08) 44%, transparent 74%),
     radial-gradient(ellipse 100% 90% at 50% 50%, transparent 46%, #0B0A08 90%);
+  animation: grimoire-pulse 7.5s ease-in-out infinite;
 }
 
 .grimoire-vignette {
@@ -294,30 +295,38 @@ input[type='range'].lxy-range::-moz-range-thumb {
     linear-gradient(to bottom, rgba(11, 10, 8, 0.34) 0%, transparent 14%, transparent 82%, rgba(11, 10, 8, 0.48) 100%);
 }
 
-#lcp-poster {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  background: #0B0A08;
-}
-.grimoire-poster {
+.grimoire-boot-compass {
+  pointer-events: none;
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: #0B0A08;
-  transition: opacity 0.55s ease;
+  transition: opacity 0.35s ease;
 }
-.grimoire-poster.is-visible {
-  opacity: 1;
-}
-.grimoire-poster.is-fading {
+.grimoire-boot-compass.is-fading {
   opacity: 0;
-  pointer-events: none;
+}
+.grimoire-boot-compass-svg {
+  width: min(72vw, 520px);
+  height: auto;
+  overflow: visible;
+}
+.grimoire-boot-compass-outer {
+  transform-origin: 200px 200px;
+  animation: boot-compass-spin 16s linear infinite;
+}
+.grimoire-boot-compass-inner {
+  transform-origin: 200px 200px;
+  animation: boot-compass-spin-rev 22s linear infinite;
+}
+@keyframes boot-compass-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes boot-compass-spin-rev {
+  to { transform: rotate(-360deg); }
 }
 
 .grimoire-canvas {
@@ -326,11 +335,6 @@ input[type='range'].lxy-range::-moz-range-thumb {
   height: 100%;
   touch-action: none;
   cursor: grab;
-  opacity: 0;
-  transition: opacity 0.55s ease;
-}
-.grimoire-canvas.is-ready {
-  opacity: 1;
 }
 .grimoire-canvas:active { cursor: grabbing; }
 
@@ -859,7 +863,17 @@ body.grimoire-lightbox-open [data-site-header='true'] {
   }
 }
 
+@keyframes grimoire-pulse {
+  0%, 100% { opacity: 0.82; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.035); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .grimoire-halo { animation: none !important; }
+  .grimoire-boot-compass-outer,
+  .grimoire-boot-compass-inner,
+  #boot-compass .boot-outer,
+  #boot-compass .boot-inner { animation: none !important; }
   .grimoire-hud {
     opacity: 1;
     transform: none;
