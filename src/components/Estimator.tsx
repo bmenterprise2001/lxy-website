@@ -1,6 +1,17 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { ArrowUpRight, Check } from 'lucide-react'
-import { BRAND, ESTIMATOR_OPTIONS, SERVICES, whatsappLink } from '../data/site'
+import { useSearchParams } from 'react-router-dom'
+import { BRAND, SERVICES, whatsappLink } from '../data/site'
+import {
+  clearStoredRateCard,
+  defaultRateCard,
+  isRateEditorSearch,
+  resolveInitialRateCard,
+  writeStoredRateCard,
+  type EstimatorRateCard,
+} from '../data/estimatorRates'
+import StudioRateCard from './StudioRateCard'
+import { setEstimatorArea } from '../lib/estimatorBridge'
 
 const SERVICE_NAMES = SERVICES.map((s) => s.name)
 const areaFormat = (n: number) => n.toLocaleString('en-IN')
@@ -15,22 +26,37 @@ function formatINR(amount: number): string {
 }
 
 export default function Estimator() {
+  const [searchParams] = useSearchParams()
+  const search = searchParams.toString() ? `?${searchParams.toString()}` : ''
+  const editorOpen = isRateEditorSearch(search || window.location.search)
+
   const [service, setService] = useState<string>('Turnkey Solutions')
   const [area, setArea] = useState<number>(2400)
   const [tierId, setTierId] = useState<string>('signature')
   const [addons, setAddons] = useState<string[]>(['cad3d'])
+  const [rateCard, setRateCard] = useState<EstimatorRateCard>(() => resolveInitialRateCard())
+  const [showEditor, setShowEditor] = useState(editorOpen)
 
-  const tier = ESTIMATOR_OPTIONS.tiers.find((t) => t.id === tierId) ?? ESTIMATOR_OPTIONS.tiers[1]
+  useEffect(() => {
+    setRateCard(resolveInitialRateCard(search || window.location.search))
+    setShowEditor(isRateEditorSearch(search || window.location.search))
+  }, [search])
+
+  useEffect(() => {
+    setEstimatorArea(area)
+  }, [area])
+
+  const tier = rateCard.tiers.find((t) => t.id === tierId) ?? rateCard.tiers[1]
 
   const estimate = useMemo(() => {
-    const baseRate = ESTIMATOR_OPTIONS.rates[service] ?? 1000
+    const baseRate = rateCard.rates[service as keyof typeof rateCard.rates] ?? 1000
     const base = area * baseRate * tier.multiplier
-    const addonRate = ESTIMATOR_OPTIONS.addons
+    const addonRate = rateCard.addons
       .filter((a) => addons.includes(a.id))
       .reduce((sum, a) => sum + a.rate, 0)
     const total = base * (1 + addonRate)
-    const low = Math.round((total * 0.92) / 10000) * 10000
-    const high = Math.round((total * 1.24) / 10000) * 10000
+    const low = Math.round((total * rateCard.rangeLow) / 10000) * 10000
+    const high = Math.round((total * rateCard.rangeHigh) / 10000) * 10000
 
     const isBuild = ['Construction & Civil Works', 'Renovations & Modernization', 'Turnkey Solutions'].includes(service)
     const isInterior = service === 'Interior Design'
@@ -38,7 +64,7 @@ export default function Estimator() {
     const minMonths = Math.max(1, Math.min(14, Math.round(isBuild ? 4 + scale * 1.6 : isInterior ? 2 + scale : 1.5 + scale * 0.6)))
     const maxMonths = Math.max(minMonths + 1, Math.min(14, Math.round(isBuild ? 6 + scale * 2.6 : isInterior ? 4 + scale * 1.6 : 3 + scale * 1.2)))
 
-    const designShare = ESTIMATOR_OPTIONS.designShare[service] ?? 50
+    const designShare = rateCard.designShare[service as keyof typeof rateCard.designShare] ?? 50
     return {
       low,
       high,
@@ -47,12 +73,12 @@ export default function Estimator() {
       designShare,
       buildShare: 100 - designShare,
     }
-  }, [service, area, tier, addons])
+  }, [service, area, tier, addons, rateCard])
 
   const toggleAddon = (id: string) =>
     setAddons((prev) => (prev.includes(id) ? prev.filter((a) => a !== id) : [...prev, id]))
 
-  const selectedAddonNames = ESTIMATOR_OPTIONS.addons
+  const selectedAddonNames = rateCard.addons
     .filter((a) => addons.includes(a.id))
     .map((a) => a.name)
 
@@ -143,7 +169,7 @@ export default function Estimator() {
             <div className="border-t border-darkline pt-8">
               <p className="eyebrow text-copper">03 / MATERIAL &amp; CRAFT TIER</p>
               <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {ESTIMATOR_OPTIONS.tiers.map((t) => {
+                {rateCard.tiers.map((t) => {
                   const active = t.id === tierId
                   return (
                     <button
@@ -180,7 +206,7 @@ export default function Estimator() {
             <div className="border-t border-darkline pt-8">
               <p className="eyebrow text-copper">04 / FURTHER SCOPE</p>
               <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {ESTIMATOR_OPTIONS.addons.map((addon) => {
+                {rateCard.addons.map((addon) => {
                   const checked = addons.includes(addon.id)
                   return (
                     <label
@@ -282,6 +308,19 @@ export default function Estimator() {
           </div>
         </div>
       </div>
+
+      {showEditor && (
+        <StudioRateCard
+          card={rateCard}
+          onChange={setRateCard}
+          onSave={() => writeStoredRateCard(rateCard)}
+          onReset={() => {
+            clearStoredRateCard()
+            setRateCard(defaultRateCard())
+          }}
+          onClose={() => setShowEditor(false)}
+        />
+      )}
     </section>
   )
 }

@@ -662,6 +662,8 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   let completeNotified = reducedMotion
   let fittedDist = 9.2
   let fittedY = 0.38
+  let bookLift = 0
+  let ringsLift = 0
   const spineMat = spine.material as THREE.MeshStandardMaterial
   const spineGlowMat = spineGlow.material as THREE.MeshBasicMaterial
   const ringInnerMat = ringInner.material as THREE.MeshBasicMaterial
@@ -738,8 +740,23 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect)
     const distW = bookW / fillW / (2 * Math.tan(hFov / 2))
     const dist = Math.max(distH, distW) * (mobile ? 0.78 : 0.98)
-    fittedDist = dist
-    fittedY = mobile ? 0.28 : 0.38
+    if (mobile) {
+      // Keep the existing mobile framing exactly as-is.
+      fittedDist = dist
+      fittedY = 0.28
+      bookLift = 0
+      ringsLift = 0
+    } else {
+      // Desktop / PC: pull the camera back and lift the Grimoire so the
+      // pages and full compass sit between the navbar and the bottom HUD.
+      // Short 16:9 laptop heights need the stronger pull-back.
+      const shortDesktop = h <= 820
+      fittedDist = dist * (shortDesktop ? 1.44 : 1.28)
+      fittedY = 0.38
+      bookLift = shortDesktop ? 0.18 : 0.16
+      ringsLift = shortDesktop ? 0.34 : 0.2
+    }
+    rings.position.y = -0.15 + ringsLift
     const pull = assembled() ? 0 : 1 - easeOutQuart(Math.min(1, summonT / 2.35))
     camera.position.set(0, fittedY, fittedDist * (1 + 0.58 * pull))
     camera.lookAt(0, 0.04, 0)
@@ -874,7 +891,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
     camera.position.set(0, fittedY, fittedDist * (1 + 0.58 * pull))
     camera.lookAt(0, 0.04, 0)
 
-    book.position.y = Math.sin(t * 0.85) * 0.12
+    book.position.y = bookLift + Math.sin(t * 0.85) * 0.12
     for (let i = 0; i < pages.length; i++) {
       const wave = Math.sin(t * 1.15 + i * 0.55) * 0.035
       const tilt = Math.sin(t * 0.7 + i * 0.4) * 0.025

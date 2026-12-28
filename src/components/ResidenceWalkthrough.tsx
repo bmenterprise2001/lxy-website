@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ArrowUpRight, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { BRAND, ONGOING_PROJECT, ONGOING_RENDERS, whatsappLink } from '../data/site'
 import { WALKTHROUGH_JUMPS, WALKTHROUGH_ROOMS, type WalkthroughHotspot } from '../data/walkthrough'
 import { ROMAN } from '../lib/grimoireScene'
@@ -22,21 +22,21 @@ export default function ResidenceWalkthrough({
   const scrollerRef = useRef<HTMLDivElement>(null)
   const roomRefs = useRef<Map<number, HTMLElement>>(new Map())
   const lookRef = useRef({ x: 0, y: 0 })
-  const panRef = useRef(0)
-  const dragRef = useRef<{ id: number; x: number; y: number; pan: number; axis: 'none' | 'x' | 'y' } | null>(null)
+  const activeRef = useRef(startIndex)
 
   const [active, setActive] = useState(startIndex)
   const [entered, setEntered] = useState(false)
   const [wideView, setWideView] = useState(false)
   const [look, setLook] = useState({ x: 0, y: 0 })
-  const [pan, setPan] = useState(0)
   const [progress, setProgress] = useState<number[]>(() => ONGOING_RENDERS.map(() => 0))
+  const [tourProgress, setTourProgress] = useState(0)
   const [hotspot, setHotspot] = useState<{ room: number; spot: WalkthroughHotspot } | null>(null)
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768)
 
+  activeRef.current = active
   const plate = ONGOING_RENDERS[active]
   const meta = WALKTHROUGH_ROOMS[active]
-  const nextIndex = (active + 1) % ONGOING_RENDERS.length
+  const nextIndex = Math.min(active + 1, ONGOING_RENDERS.length - 1)
   const nextMeta = WALKTHROUGH_ROOMS[nextIndex]
   const commissionHref = whatsappLink(
     `Hello ${BRAND.name}, I walked through the Signature Residence and would like to commission a residence.`
@@ -46,7 +46,7 @@ export default function ResidenceWalkthrough({
     const root = scrollerRef.current
     const node = roomRefs.current.get(index)
     if (!root || !node) return
-    root.scrollTo({ top: node.offsetTop, behavior: instant ? 'auto' : 'smooth' })
+    root.scrollTo({ left: node.offsetLeft, behavior: instant ? 'auto' : 'smooth' })
   }, [])
 
   const jumpZone = useCallback(
@@ -63,7 +63,7 @@ export default function ResidenceWalkthrough({
     const jump = () => {
       const node = roomRefs.current.get(startIndex)
       if (!node) return
-      root.scrollTop = node.offsetTop
+      root.scrollLeft = node.offsetLeft
     }
     jump()
     const frame = window.requestAnimationFrame(jump)
@@ -87,22 +87,24 @@ export default function ResidenceWalkthrough({
     if (!root) return
 
     const measure = () => {
-      const view = root.clientHeight || 1
-      const rootTop = root.getBoundingClientRect().top
+      const view = root.clientWidth || 1
+      const rootLeft = root.getBoundingClientRect().left
       const next = ONGOING_RENDERS.map((_, index) => {
         const node = roomRefs.current.get(index)
         if (!node) return 0
-        const top = node.getBoundingClientRect().top - rootTop
-        return clamp(-top / view, 0, 1)
+        const left = node.getBoundingClientRect().left - rootLeft
+        return clamp(-left / view, 0, 1)
       })
       setProgress(next)
+      const maxScroll = Math.max(root.scrollWidth - root.clientWidth, 1)
+      setTourProgress(clamp(root.scrollLeft / maxScroll, 0, 1))
       let best = 0
       let bestScore = Infinity
       ONGOING_RENDERS.forEach((_, index) => {
         const node = roomRefs.current.get(index)
         if (!node) return
-        const top = node.getBoundingClientRect().top - rootTop
-        const score = Math.abs(top)
+        const left = node.getBoundingClientRect().left - rootLeft
+        const score = Math.abs(left)
         if (score < bestScore) {
           bestScore = score
           best = index
@@ -111,14 +113,44 @@ export default function ResidenceWalkthrough({
       setActive(best)
     }
 
+    let wheelLocked = false
+    const onWheel = (e: WheelEvent) => {
+      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY
+      if (!delta) return
+      e.preventDefault()
+      if (wheelLocked) return
+      wheelLocked = true
+      const next = clamp(activeRef.current + (delta > 0 ? 1 : -1), 0, ONGOING_RENDERS.length - 1)
+      jumpTo(next)
+      window.setTimeout(() => {
+        wheelLocked = false
+      }, 480)
+    }
+
     measure()
     root.addEventListener('scroll', measure, { passive: true })
+    window.addEventListener('wheel', onWheel, { passive: false })
     window.addEventListener('resize', measure)
     return () => {
       root.removeEventListener('scroll', measure)
+      window.removeEventListener('wheel', onWheel)
       window.removeEventListener('resize', measure)
     }
-  }, [])
+  }, [jumpTo])
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight') {
+        e.preventDefault()
+        jumpTo(Math.min(active + 1, ONGOING_RENDERS.length - 1))
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault()
+        jumpTo(Math.max(active - 1, 0))
+      }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [active, jumpTo])
 
   useEffect(() => {
     const root = scrollerRef.current
@@ -144,31 +176,7 @@ export default function ResidenceWalkthrough({
     }
   }, [])
 
-  const onPointerDown = (e: React.PointerEvent) => {
-    if (!isMobile || wideView) return
-    dragRef.current = { id: e.pointerId, x: e.clientX, y: e.clientY, pan: panRef.current, axis: 'none' }
-  }
-
-  const onPointerMove = (e: React.PointerEvent) => {
-    const drag = dragRef.current
-    if (!drag || drag.id !== e.pointerId) return
-    const dx = e.clientX - drag.x
-    const dy = e.clientY - drag.y
-    if (drag.axis === 'none' && Math.hypot(dx, dy) > 8) {
-      drag.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'
-    }
-    if (drag.axis !== 'x') return
-    e.preventDefault()
-    const next = clamp(drag.pan + dx / Math.max(window.innerWidth, 1), -0.42, 0.42)
-    panRef.current = next
-    setPan(next)
-  }
-
-  const onPointerUp = (e: React.PointerEvent) => {
-    if (dragRef.current?.id === e.pointerId) dragRef.current = null
-  }
-
-  const lookX = isMobile ? pan : look.x
+  const lookX = look.x
   const lookY = isMobile ? 0 : look.y
 
   const roomStyles = useMemo(() => {
@@ -189,6 +197,7 @@ export default function ResidenceWalkthrough({
       aria-label="Inside the Signature Residence"
       data-grimoire-lightbox="true"
       data-grimoire-walkthrough="true"
+      data-walkthrough-axis="horizontal"
       data-lenis-prevent
     >
       <div className="residence-portal" aria-hidden="true" />
@@ -197,17 +206,13 @@ export default function ResidenceWalkthrough({
         ref={scrollerRef}
         className="residence-scroller"
         onClick={() => setHotspot(null)}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}
-        onPointerCancel={onPointerUp}
       >
         {ONGOING_RENDERS.map((item, index) => {
           const room = WALKTHROUGH_ROOMS[index]
           const motion = roomStyles[index]
           const tiltX = lookY * -4.2
           const tiltY = lookX * 7.4
-          const shiftX = lookX * (wideView ? 0 : isMobile ? -18 : -7.5)
+          const shiftX = lookX * (wideView ? 0 : isMobile ? -8 : -7.5)
           const shiftY = lookY * (wideView ? 0 : -3.2)
           return (
             <section
@@ -277,9 +282,14 @@ export default function ResidenceWalkthrough({
         <button type="button" onClick={onClose} className="residence-back" aria-label="Back to Grimoire">
           ← Back to Grimoire
         </button>
-        <p className="residence-progress" data-reader-indicator="true">
-          INSIDE THE RESIDENCE · {String(active + 1).padStart(2, '0')} / 16 · {shortRoom(active)}
-        </p>
+        <div className="residence-progress-wrap">
+          <p className="residence-progress" data-reader-indicator="true">
+            INSIDE THE RESIDENCE · {String(active + 1).padStart(2, '0')} / 16 · {shortRoom(active)}
+          </p>
+          <div className="residence-progress-track" aria-hidden="true">
+            <div className="residence-progress-fill" style={{ width: `${Math.max(tourProgress, (active + 1) / ONGOING_RENDERS.length) * 100}%` }} />
+          </div>
+        </div>
         <div className="residence-hud-actions">
           <button
             type="button"
@@ -305,6 +315,25 @@ export default function ResidenceWalkthrough({
         </div>
       </header>
 
+      <button
+        type="button"
+        className="residence-nav residence-nav-prev"
+        aria-label="Previous room"
+        disabled={active <= 0}
+        onClick={() => jumpTo(Math.max(active - 1, 0))}
+      >
+        <ArrowLeft className="h-4 w-4" />
+      </button>
+      <button
+        type="button"
+        className="residence-nav residence-nav-next"
+        aria-label="Next room"
+        disabled={active >= ONGOING_RENDERS.length - 1}
+        onClick={() => jumpTo(Math.min(active + 1, ONGOING_RENDERS.length - 1))}
+      >
+        <ArrowRight className="h-4 w-4" />
+      </button>
+
       <div className="residence-hud-bottom">
         <p className="residence-kicker">
           PLATE {ROMAN[active]} · {plate.room}
@@ -312,20 +341,18 @@ export default function ResidenceWalkthrough({
         <h2 className="residence-title">{plate.title}</h2>
         <p className="residence-note">{plate.detail}</p>
         <div className="residence-jump" role="navigation" aria-label="Jump to a room">
-          {WALKTHROUGH_JUMPS.map((zone, i) => (
-            <span key={zone} className="residence-jump-item">
-              {i > 0 && <span className="residence-jump-dot">·</span>}
-              <button
-                type="button"
-                onClick={() => jumpZone(zone)}
-                className={meta.jump === zone ? 'is-active' : ''}
-              >
-                {zone}
-              </button>
-            </span>
+          {WALKTHROUGH_JUMPS.map((zone) => (
+            <button
+              key={zone}
+              type="button"
+              onClick={() => jumpZone(zone)}
+              className={meta.jump === zone ? 'is-active' : ''}
+            >
+              {zone}
+            </button>
           ))}
         </div>
-        <p className="residence-scroll-cue">Scroll to walk into next room ↓</p>
+        <p className="residence-scroll-cue">Swipe / Scroll Right → Next Room</p>
       </div>
 
       {active < ONGOING_RENDERS.length - 1 && (
@@ -334,7 +361,7 @@ export default function ResidenceWalkthrough({
           className="residence-doorway"
           onClick={() => jumpTo(nextIndex)}
         >
-          Step into Next Room → <span>{nextMeta.short === meta.short ? ONGOING_RENDERS[nextIndex].room : nextMeta.short}</span>
+          Next Room → <span>{nextMeta.short === meta.short ? ONGOING_RENDERS[nextIndex].room : nextMeta.short}</span>
         </button>
       )}
 

@@ -6,6 +6,7 @@ import Lenis from 'lenis'
 import Header from './components/Header'
 import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
+import BookSiteVisit from './components/BookSiteVisit'
 import HomePage from './pages/HomePage'
 import ServicesPage from './pages/ServicesPage'
 import ProjectsPage from './pages/ProjectsPage'
@@ -19,37 +20,64 @@ gsap.registerPlugin(ScrollTrigger)
 
 const SITE = 'LXY STUDIO & CONSTRUCTION'
 
-const ROUTE_META: Record<string, { title: string; description: string }> = {
+const SITE_URL = 'https://lxyconstruction.in'
+
+export const ROUTE_META: Record<string, { title: string; description: string; path: string }> = {
   '/': {
-    title: `${SITE} — Plan • Design • Build • Transform`,
+    title: `Luxury Interior Design, Architecture & Turnkey Construction in Ahmedabad — ${SITE}`,
     description:
-      'LXY Studio & Construction — Architecture, Interiors, Bespoke Furniture & Turnkey Civil Construction in Satellite, Ahmedabad. The Signature Residence architectural grimoire.',
+      'LXY Studio & Construction offers luxury interior design, architecture and turnkey construction from Satellite, Ahmedabad, serving Ahmedabad, Gandhinagar and Bhavnagar.',
+    path: '/',
   },
   '/services': {
-    title: `Services — ${SITE}`,
+    title: `Architecture, Interior Design & Civil Services in Ahmedabad — ${SITE}`,
     description:
-      'Eight services under one roof: Architectural Design, Interior Design, 3D Visualization, Space Planning & Layout, Construction & Civil Works, Renovations & Modernization, Project Management and Turnkey Solutions.',
+      'Eight services under one roof in Ahmedabad: Architectural Design, Interior Design, 3D Visualization, Space Planning, Construction, Renovation, Project Management and Turnkey Solutions.',
+    path: '/services/',
   },
   '/projects': {
-    title: `Projects — Signature Residence Ongoing Project — ${SITE}`,
+    title: `Signature Residence Project — Interior Architecture in Ahmedabad — ${SITE}`,
     description:
-      'Signature Residence — Ongoing Project, currently in execution by LXY Studio. Orbit the 3D architectural grimoire, then browse the 16-render room-by-room gallery and the blueprint to finished interior comparison.',
+      'Walk the Signature Residence ongoing project by LXY Studio: a 16-plate architectural grimoire, room gallery and blueprint-to-interior comparison in Ahmedabad.',
+    path: '/projects/',
   },
   '/studio': {
-    title: `The Studio — ${SITE}`,
+    title: `The Studio — Architecture & Interiors in Satellite, Ahmedabad — ${SITE}`,
     description:
-      'LXY Studio & Construction — architecture, interiors and civil construction from Satellite, Ahmedabad. Studio Desk private consultation, serving Ahmedabad, Gandhinagar & Bhavnagar.',
+      'LXY Studio & Construction is an architecture, interior and civil atelier at 53/N, Nandanvan-5, Satellite, Ahmedabad, serving Gandhinagar and Bhavnagar.',
+    path: '/studio/',
   },
   '/estimator': {
-    title: `Project Investment Estimator — ${SITE}`,
+    title: `Interior & Turnkey Construction Cost Estimator — Ahmedabad — ${SITE}`,
     description:
-      'Estimate an indicative investment range for your architecture, interior or construction project with LXY Studio & Construction, and read answers to common questions.',
+      'Estimate an indicative investment range for architecture, interiors or turnkey construction in Ahmedabad, Gandhinagar and Bhavnagar with LXY Studio & Construction.',
+    path: '/estimator/',
   },
   '/contact': {
-    title: `Private Studio Consultation — ${SITE}`,
+    title: `Book a Studio Consultation in Ahmedabad — ${SITE}`,
     description:
       'Private consultation with LXY Studio & Construction at 53/N, Nandanvan-5, Satellite, Jodhpur Gam, Ahmedabad. Studio line +91 90677 00301.',
+    path: '/contact/',
   },
+}
+
+function upsertMeta(selector: string, create: () => HTMLMetaElement, content: string) {
+  let tag = document.querySelector<HTMLMetaElement>(selector)
+  if (!tag) {
+    tag = create()
+    document.head.appendChild(tag)
+  }
+  tag.content = content
+}
+
+function upsertLink(rel: string, href: string) {
+  let tag = document.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`)
+  if (!tag) {
+    tag = document.createElement('link')
+    tag.rel = rel
+    document.head.appendChild(tag)
+  }
+  tag.href = href
 }
 
 function normalise(pathname: string) {
@@ -64,15 +92,56 @@ function RouteEffects() {
     const meta = ROUTE_META[normalise(pathname)] ?? {
       title: `Page Not Found — ${SITE}`,
       description: 'The requested page could not be found.',
+      path: pathname,
     }
+    const canonical = `${SITE_URL}${meta.path === '/' ? '/' : meta.path}`
     document.title = meta.title
-    let tag = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-    if (!tag) {
-      tag = document.createElement('meta')
+    upsertMeta('meta[name="description"]', () => {
+      const tag = document.createElement('meta')
       tag.name = 'description'
-      document.head.appendChild(tag)
-    }
-    tag.content = meta.description
+      return tag
+    }, meta.description)
+    upsertLink('canonical', canonical)
+    upsertMeta('meta[property="og:title"]', () => {
+      const tag = document.createElement('meta')
+      tag.setAttribute('property', 'og:title')
+      return tag
+    }, meta.title)
+    upsertMeta('meta[property="og:description"]', () => {
+      const tag = document.createElement('meta')
+      tag.setAttribute('property', 'og:description')
+      return tag
+    }, meta.description)
+    upsertMeta('meta[property="og:url"]', () => {
+      const tag = document.createElement('meta')
+      tag.setAttribute('property', 'og:url')
+      return tag
+    }, canonical)
+    upsertMeta('meta[property="og:type"]', () => {
+      const tag = document.createElement('meta')
+      tag.setAttribute('property', 'og:type')
+      return tag
+    }, 'website')
+    upsertMeta('meta[property="og:image"]', () => {
+      const tag = document.createElement('meta')
+      tag.setAttribute('property', 'og:image')
+      return tag
+    }, `${SITE_URL}/images/lxy-logo.png`)
+    upsertMeta('meta[name="twitter:card"]', () => {
+      const tag = document.createElement('meta')
+      tag.name = 'twitter:card'
+      return tag
+    }, 'summary_large_image')
+    upsertMeta('meta[name="twitter:title"]', () => {
+      const tag = document.createElement('meta')
+      tag.name = 'twitter:title'
+      return tag
+    }, meta.title)
+    upsertMeta('meta[name="twitter:description"]', () => {
+      const tag = document.createElement('meta')
+      tag.name = 'twitter:description'
+      return tag
+    }, meta.description)
   }, [pathname])
 
   useEffect(() => {
@@ -165,6 +234,7 @@ export default function App() {
         </Routes>
       </main>
       {!isHome && <Footer />}
+      {!isHome && <BookSiteVisit />}
       <FloatingWhatsApp raised={isHome} />
     </>
   )

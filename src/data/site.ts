@@ -546,56 +546,7 @@ export const FAQS = [
 
 export const PROCESS_TIMELINE = '04 – 14 MONTHS'
 
-export const ESTIMATOR_OPTIONS = {
-  tiers: [
-    {
-      id: 'essential',
-      name: 'Essential',
-      multiplier: 0.8,
-      note: 'Quiet, durable specifications with disciplined value.',
-    },
-    {
-      id: 'signature',
-      name: 'Signature',
-      multiplier: 1.0,
-      note: 'The studio standard: refined finishes and tailored joinery.',
-    },
-    {
-      id: 'bespoke',
-      name: 'Bespoke Luxury',
-      multiplier: 1.55,
-      note: 'Imported stone, artisan hardware and fully custom millwork.',
-    },
-  ],
-  addons: [
-    { id: 'cad3d', name: 'Architectural CAD & 3D', rate: 0.05 },
-    { id: 'furniture', name: 'Custom Furniture', rate: 0.13 },
-    { id: 'lighting', name: 'Lighting & Automation', rate: 0.08 },
-    { id: 'supervision', name: 'Turnkey Site Supervision', rate: 0.06 },
-  ],
-  // Indicative base rate per sq.ft. in INR, per selected service
-  rates: {
-    'Architectural Design': 190,
-    'Interior Design': 950,
-    '3D Visualization': 130,
-    'Space Planning & Layout': 150,
-    'Construction & Civil Works': 2350,
-    'Renovations & Modernization': 1650,
-    'Project Management': 340,
-    'Turnkey Solutions': 3400,
-  } as Record<string, number>,
-  // Design & engineering share of the allocation bar
-  designShare: {
-    'Architectural Design': 82,
-    'Interior Design': 62,
-    '3D Visualization': 90,
-    'Space Planning & Layout': 85,
-    'Construction & Civil Works': 22,
-    'Renovations & Modernization': 32,
-    'Project Management': 72,
-    'Turnkey Solutions': 26,
-  } as Record<string, number>,
-}
+export { ESTIMATOR_OPTIONS } from './estimatorRates'
 
 export interface OngoingRender {
   id: string
