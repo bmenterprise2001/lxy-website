@@ -23,7 +23,7 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   '/': {
     title: `${SITE} — Plan • Design • Build • Transform`,
     description:
-      'LXY Studio & Construction — Architecture, Interiors, Bespoke Furniture & Turnkey Civil Construction in Satellite, Ahmedabad. Explore the Signature Residence ongoing project.',
+      'LXY Studio & Construction — Architecture, Interiors, Bespoke Furniture & Turnkey Civil Construction in Satellite, Ahmedabad. The Signature Residence architectural grimoire.',
   },
   '/services': {
     title: `Services — ${SITE}`,
@@ -33,7 +33,7 @@ const ROUTE_META: Record<string, { title: string; description: string }> = {
   '/projects': {
     title: `Projects — Signature Residence Ongoing Project — ${SITE}`,
     description:
-      'Signature Residence — Ongoing Project, currently in execution by LXY Studio. Browse the 16-render room-by-room gallery, design studies and the blueprint to finished interior comparison.',
+      'Signature Residence — Ongoing Project, currently in execution by LXY Studio. Orbit the 3D architectural grimoire, then browse the 16-render room-by-room gallery and the blueprint to finished interior comparison.',
   },
   '/studio': {
     title: `The Studio — ${SITE}`,
@@ -89,10 +89,20 @@ function RouteEffects() {
 
 export default function App() {
   const location = useLocation()
+  const isHome = location.pathname === '/' || location.pathname === ''
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('home-stage', isHome)
+    document.body.classList.toggle('home-stage', isHome)
+    return () => {
+      document.documentElement.classList.remove('home-stage')
+      document.body.classList.remove('home-stage')
+    }
+  }, [isHome])
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return
+    if (reduced || isHome) return
 
     const lenis = new Lenis({
       duration: 1.15,
@@ -112,7 +122,7 @@ export default function App() {
       lenis.destroy()
       registerLenis(null)
     }
-  }, [])
+  }, [isHome])
 
   // Heading reveals are re-bound for each route
   useEffect(() => {
@@ -154,8 +164,8 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
-      <Footer />
-      <FloatingWhatsApp />
+      {!isHome && <Footer />}
+      <FloatingWhatsApp raised={isHome} />
     </>
   )
 }
