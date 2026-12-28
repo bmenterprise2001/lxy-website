@@ -1,4 +1,4 @@
-import{O as uc}from"./index-D4ef2WhH.js";import{R as lg}from"./ArchitecturalGrimoire-y1AEU2ZC.js";/**
+import{O as uc}from"./index-DZibnrkn.js";import{R as lg}from"./ArchitecturalGrimoire-D4z5UOPh.js";/**
  * @license
  * Copyright 2010-2026 Three.js Authors
  * SPDX-License-Identifier: MIT
