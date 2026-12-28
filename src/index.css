@@ -311,7 +311,7 @@ input[type='range'].lxy-range::-moz-range-thumb {
 }
 
 body.grimoire-lightbox-open [data-whatsapp='true'],
-body.grimoire-lightbox-open header {
+body.grimoire-lightbox-open [data-site-header='true'] {
   display: none;
 }
 

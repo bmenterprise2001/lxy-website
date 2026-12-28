@@ -191,9 +191,29 @@ export default function ArchitecturalGrimoire({
   useLayoutEffect(() => {
     if (!readerOpen) return
     const root = readerRef.current
-    const target = plateNodeRefs.current.get(readerIndex)
-    if (!root || !target) return
-    root.scrollTo({ top: Math.max(0, target.offsetTop - 8), behavior: 'instant' })
+    if (!root) return
+    let locked = true
+    const jump = () => {
+      if (!locked) return
+      const target = plateNodeRefs.current.get(readerIndex)
+      if (!target) return
+      root.scrollTo({ top: Math.max(0, target.offsetTop), behavior: 'instant' })
+    }
+    jump()
+    const images = [...root.querySelectorAll('img')]
+    images.forEach((img) => {
+      if (!img.complete) img.addEventListener('load', jump)
+    })
+    const frame = window.requestAnimationFrame(jump)
+    const unlock = window.setTimeout(() => {
+      locked = false
+    }, 900)
+    return () => {
+      locked = false
+      window.cancelAnimationFrame(frame)
+      window.clearTimeout(unlock)
+      images.forEach((img) => img.removeEventListener('load', jump))
+    }
   }, [readerOpen, readerIndex, readerEntries])
 
   useEffect(() => {

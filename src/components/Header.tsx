@@ -53,6 +53,7 @@ export default function Header() {
   return (
     <>
       <header
+        data-site-header="true"
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled || open
             ? 'border-b border-white/10 bg-obsidian/[0.78] backdrop-blur-xl'
