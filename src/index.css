@@ -264,12 +264,10 @@ input[type='range'].lxy-range::-moz-range-thumb {
 .home-stage,
 .home-stage body {
   overflow: hidden;
-  height: 100svh;
+  height: 100dvh;
 }
 
 .grimoire-stage {
-  --mx: 50%;
-  --my: 42%;
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -283,218 +281,44 @@ input[type='range'].lxy-range::-moz-range-thumb {
   inset: -8% -4% 6%;
   z-index: 0;
   background:
-    radial-gradient(ellipse 42% 38% at var(--mx) var(--my), rgba(212, 175, 120, 0.22) 0%, rgba(212, 175, 120, 0.08) 28%, transparent 58%),
-    radial-gradient(ellipse 68% 58% at 50% 46%, rgba(176, 128, 64, 0.09) 0%, rgba(90, 62, 28, 0.05) 42%, transparent 72%),
-    radial-gradient(ellipse 100% 90% at 50% 50%, transparent 42%, #0B0A08 88%);
+    radial-gradient(ellipse 46% 42% at 50% 46%, rgba(212, 175, 120, 0.24) 0%, rgba(212, 175, 120, 0.08) 30%, transparent 60%),
+    radial-gradient(ellipse 70% 60% at 50% 48%, rgba(176, 128, 64, 0.1) 0%, rgba(90, 62, 28, 0.05) 44%, transparent 74%),
+    radial-gradient(ellipse 100% 90% at 50% 50%, transparent 46%, #0B0A08 90%);
   animation: grimoire-pulse 7.5s ease-in-out infinite;
-}
-
-.grimoire-sheen-follow {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: radial-gradient(circle 280px at var(--mx) var(--my), rgba(255, 232, 190, 0.12), transparent 62%);
-  mix-blend-mode: screen;
-  opacity: 0.85;
 }
 
 .grimoire-vignette {
   pointer-events: none;
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 8;
   background:
-    radial-gradient(ellipse at center, transparent 38%, rgba(11, 10, 8, 0.55) 78%, #0B0A08 100%),
-    linear-gradient(to bottom, rgba(11, 10, 8, 0.55) 0%, transparent 16%, transparent 78%, rgba(11, 10, 8, 0.72) 100%);
+    radial-gradient(ellipse at center, transparent 52%, rgba(11, 10, 8, 0.28) 82%, rgba(11, 10, 8, 0.72) 100%),
+    linear-gradient(to bottom, rgba(11, 10, 8, 0.42) 0%, transparent 14%, transparent 82%, rgba(11, 10, 8, 0.55) 100%);
 }
 
-.grimoire-compass {
-  pointer-events: none;
-  position: absolute;
-  left: 50%;
-  top: 54%;
-  z-index: 3;
-  width: min(78vw, 640px);
-  height: min(78vw, 640px);
-  transform: translate(-50%, -50%);
-  filter: drop-shadow(0 0 10px rgba(212, 175, 120, 0.35));
-  opacity: 1;
+.grimoire-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.grimoire-canvas:active { cursor: grabbing; }
+
+.grimoire-hud {
+  background: linear-gradient(to top, rgba(11, 10, 8, 0.88) 0%, rgba(11, 10, 8, 0.42) 62%, transparent 100%);
 }
 
 body.grimoire-lightbox-open [data-whatsapp='true'] {
   display: none;
 }
 
-.grimoire-ring-a {
-  transform-origin: 400px 400px;
-  animation: grimoire-spin 45s linear infinite;
-}
-.grimoire-ring-b {
-  transform-origin: 400px 400px;
-  animation: grimoire-spin-rev 75s linear infinite;
-}
-.grimoire-ring-c {
-  transform-origin: 400px 400px;
-  animation: grimoire-spin 110s linear infinite;
-}
-
-.grimoire-motes {
-  pointer-events: none;
-  position: absolute;
-  inset: 8% 6% 12%;
-  z-index: 4;
-  overflow: hidden;
-}
-.grimoire-mote {
-  position: absolute;
-  bottom: -8px;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(255, 236, 196, 0.95) 0%, rgba(212, 175, 120, 0.55) 45%, transparent 72%);
-  box-shadow: 0 0 8px rgba(212, 175, 120, 0.55);
-  animation: grimoire-mote-rise linear infinite;
-  opacity: 0;
-}
-
-.grimoire-orbit {
-  position: relative;
-  z-index: 5;
-  width: 100%;
-  height: 100%;
-  perspective: 1400px;
-  transform-style: preserve-3d;
-  touch-action: none;
-  cursor: grab;
-}
-.grimoire-orbit.is-dragging { cursor: grabbing; }
-
-.grimoire-folio {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
-}
-.grimoire-orbit.is-dragging .grimoire-folio,
-.grimoire-orbit.is-lightbox .grimoire-folio {
-  transition: none;
-}
-
-.grimoire-folio-inner {
-  position: relative;
-  overflow: hidden;
-  background: #15120E;
-  border: 1px solid rgba(212, 175, 120, 0.2);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
-  animation: grimoire-float 6.4s ease-in-out infinite;
-}
-.grimoire-folio.is-active .grimoire-folio-inner {
-  border-color: rgba(212, 175, 120, 0.55);
-  box-shadow:
-    0 28px 90px rgba(0, 0, 0, 0.78),
-    0 0 46px rgba(212, 175, 120, 0.26),
-    inset 0 1px 0 rgba(255, 238, 204, 0.5);
-}
-.grimoire-folio.is-near .grimoire-folio-inner {
-  border-color: rgba(212, 175, 120, 0.28);
-}
-
-.grimoire-folio img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: saturate(1.06) contrast(1.04) brightness(1.04);
-}
-
-.grimoire-folio-rim {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  box-shadow: inset 0 0 0 1px rgba(255, 238, 204, 0.18);
-}
-
-.grimoire-specular {
-  pointer-events: none;
-  position: absolute;
-  inset: -20% -40%;
-  background: linear-gradient(
-    115deg,
-    transparent 36%,
-    rgba(255, 236, 200, 0.0) 42%,
-    rgba(255, 236, 200, 0.42) 50%,
-    rgba(212, 175, 120, 0.12) 56%,
-    transparent 64%
-  );
-  transform: translateX(-120%) skewX(-18deg);
-  animation: grimoire-specular 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
-  mix-blend-mode: screen;
-}
-
-.grimoire-corner {
-  pointer-events: none;
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  border-color: rgba(212, 175, 120, 0.7);
-}
-.grimoire-corner.tl { top: 7px; left: 7px; border-top: 1px solid; border-left: 1px solid; }
-.grimoire-corner.tr { top: 7px; right: 7px; border-top: 1px solid; border-right: 1px solid; }
-.grimoire-corner.bl { bottom: 7px; left: 7px; border-bottom: 1px solid; border-left: 1px solid; }
-.grimoire-corner.br { bottom: 7px; right: 7px; border-bottom: 1px solid; border-right: 1px solid; }
-
-@keyframes grimoire-float {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -9px, 0); }
-}
 @keyframes grimoire-pulse {
   0%, 100% { opacity: 0.82; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.035); }
 }
-@keyframes grimoire-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes grimoire-spin-rev {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-@keyframes grimoire-specular {
-  0% { transform: translateX(-130%) skewX(-18deg); opacity: 0; }
-  18% { opacity: 0.9; }
-  100% { transform: translateX(140%) skewX(-18deg); opacity: 0; }
-}
-@keyframes grimoire-mote-rise {
-  0% { transform: translate3d(0, 18px, 0) scale(0.7); opacity: 0; }
-  12% { opacity: 0.75; }
-  100% { transform: translate3d(var(--dx, 12px), -140px, 0) scale(1); opacity: 0; }
-}
-
-@media (max-width: 767px) {
-  .grimoire-compass {
-    top: 56%;
-    width: min(108vw, 460px);
-    height: min(108vw, 460px);
-  }
-  .grimoire-halo {
-    background:
-      radial-gradient(ellipse 62% 42% at var(--mx) var(--my), rgba(212, 175, 120, 0.22) 0%, rgba(212, 175, 120, 0.08) 30%, transparent 60%),
-      radial-gradient(ellipse 90% 62% at 50% 46%, rgba(176, 128, 64, 0.09) 0%, transparent 70%),
-      radial-gradient(ellipse 120% 100% at 50% 50%, transparent 36%, #0B0A08 90%);
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
-  .grimoire-halo,
-  .grimoire-ring-a,
-  .grimoire-ring-b,
-  .grimoire-ring-c,
-  .grimoire-folio-inner,
-  .grimoire-mote,
-  .grimoire-specular {
-    animation: none !important;
-  }
-  .grimoire-motes { display: none; }
-  .grimoire-folio { transition: none; }
+  .grimoire-halo { animation: none !important; }
 }
