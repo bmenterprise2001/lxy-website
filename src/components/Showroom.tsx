@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ArrowLeft, ArrowRight, ArrowUpRight, Building2, Layers3, X } from 'lucide-react'
@@ -163,7 +163,10 @@ export default function Showroom() {
   // (all screen sizes; disabled solely for prefers-reduced-motion).
   const [pinned, setPinned] = useState(false)
 
-  useEffect(() => {
+  // useLayoutEffect so pin-spacer cleanup runs before React unmounts the homepage.
+  // A useEffect cleanup is too late: GSAP reparents #showroom into .pin-spacer,
+  // and React then throws removeChild, leaving a blank page on in-app navigation.
+  useLayoutEffect(() => {
     const section = sectionRef.current
     const track = trackRef.current
     if (!section || !track) {

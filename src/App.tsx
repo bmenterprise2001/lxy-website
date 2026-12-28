@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -114,8 +114,9 @@ export default function App() {
     }
   }, [])
 
-  // Heading reveals are re-bound for each route
-  useEffect(() => {
+  // Heading reveals are re-bound for each route. Layout cleanup keeps GSAP
+  // from touching nodes React is about to remove.
+  useLayoutEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduced) return
     const ctx = gsap.context(() => {
