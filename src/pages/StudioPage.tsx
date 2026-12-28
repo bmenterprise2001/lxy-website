@@ -24,19 +24,23 @@ export default function StudioPage() {
         <div className="mx-auto max-w-[1760px] px-5 py-20 sm:px-10 sm:py-24">
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="eyebrow text-copper">FOUNDING PARTNERS</p>
+              <p className="eyebrow text-copper">{BRAND.studioDesk}</p>
               <h2 className="mt-4 font-serif text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.98]">
-                Held personally, <span className="italic text-copper">from first sketch to handover.</span>
+                Held by the studio, <span className="italic text-copper">from first sketch to handover.</span>
               </h2>
             </div>
             <div className="lg:col-span-7">
               <div className="border-t border-[#D4AF78]/25">
-                {BRAND.foundingPartners.map((name, i) => (
-                  <div key={name} className="flex items-baseline justify-between gap-6 border-b border-[#D4AF78]/25 py-6">
-                    <p className="font-serif text-3xl text-alabaster sm:text-4xl">{name}</p>
-                    <span className="eyebrow text-copper">PARTNER · 0{i + 1}</span>
-                  </div>
-                ))}
+                <div className="flex items-baseline justify-between gap-6 border-b border-[#D4AF78]/25 py-6">
+                  <p className="font-serif text-3xl text-alabaster sm:text-4xl">LXY Studio &amp; Construction</p>
+                  <span className="eyebrow text-copper">{BRAND.consultationLabel}</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-6 border-b border-[#D4AF78]/25 py-6">
+                  <a href={`tel:+${BRAND.primaryPhone}`} className="font-serif text-3xl text-alabaster sm:text-4xl">
+                    {BRAND.primaryPhoneDisplay}
+                  </a>
+                  <span className="eyebrow text-copper">STUDIO LINE</span>
+                </div>
               </div>
               <div className="mt-10 grid gap-6 sm:grid-cols-2">
                 <div className="border-t border-[#D4AF78]/25 pt-4">

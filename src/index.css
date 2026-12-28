@@ -308,6 +308,13 @@ input[type='range'].lxy-range::-moz-range-thumb {
 
 .grimoire-hud {
   background: linear-gradient(to top, rgba(11, 10, 8, 0.88) 0%, rgba(11, 10, 8, 0.42) 62%, transparent 100%);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.grimoire-hud.is-visible {
+  opacity: 1;
+  transform: none;
 }
 
 body.grimoire-lightbox-open [data-whatsapp='true'],
@@ -777,4 +784,9 @@ body.grimoire-lightbox-open [data-site-header='true'] {
 
 @media (prefers-reduced-motion: reduce) {
   .grimoire-halo { animation: none !important; }
+  .grimoire-hud {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }

@@ -60,13 +60,14 @@ export default function AboutStrip() {
           ))}
         </div>
 
-        {/* Founding partners (names only) + service areas */}
+        {/* Firm identity + service areas */}
         <div className="mt-10 flex flex-col gap-6 border-t border-[#D4AF78]/25 pt-8 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="eyebrow text-muted">FOUNDING PARTNERS</p>
+            <p className="eyebrow text-muted">{BRAND.studioDesk}</p>
             <p className="mt-3 font-serif text-2xl text-alabaster sm:text-3xl">
-              {BRAND.foundingPartners.join('  ·  ')}
+              LXY Studio &amp; Construction
             </p>
+            <p className="mt-2 text-xs font-light text-alabaster/60">{BRAND.consultationLabel}</p>
           </div>
           <div className="md:text-right">
             <p className="eyebrow text-copper">{BRAND.serviceAreas}</p>

@@ -28,6 +28,28 @@ type SceneOptions = {
   onPlateClick: (index: number) => void
   onReady: () => void
   onError: () => void
+  onSummonHud?: () => void
+  onSummonComplete?: () => void
+}
+
+const SUMMON_END = 2.75
+const SUMMON_HUD = 1.9
+const SUMMON_SPIN = 1.42
+
+function easeOutQuart(t: number) {
+  const x = Math.min(1, Math.max(0, t))
+  return 1 - Math.pow(1 - x, 4)
+}
+
+function lerp(a: number, b: number, t: number) {
+  return a + (b - a) * t
+}
+
+function lerpAngle(a: number, b: number, t: number) {
+  let diff = b - a
+  while (diff > Math.PI) diff -= Math.PI * 2
+  while (diff < -Math.PI) diff += Math.PI * 2
+  return a + diff * t
 }
 
 function loadImage(src: string) {
@@ -322,7 +344,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   renderer.setClearColor(0x0b0a08, 1)
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.16
+  renderer.toneMappingExposure = 1.15
   renderer.shadowMap.enabled = false
 
   const scene = new THREE.Scene()
@@ -345,7 +367,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   const ringLights: THREE.PointLight[] = []
   for (let i = 0; i < 4; i++) {
     const angle = (i / 4) * Math.PI * 2
-    const light = new THREE.PointLight(0xe8c47e, 34, 26, 1.22)
+    const light = new THREE.PointLight(0xe8c47e, 24, 26, 1.22)
     light.position.set(Math.cos(angle) * RING_RADIUS, RING_HEIGHT, Math.sin(angle) * RING_RADIUS)
     scene.add(light)
     ringLights.push(light)
@@ -408,7 +430,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
       map: innerMap,
       emissiveMap: innerMap,
       emissive: new THREE.Color('#FFF6E8'),
-      emissiveIntensity: 0.44,
+      emissiveIntensity: 0.22,
       metalness: 0.06,
       roughness: 0.58,
       envMapIntensity: 0.55,
@@ -540,6 +562,147 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   )
   scene.add(motes)
 
+  const emberCount = 90
+  const emberPos = new Float32Array(emberCount * 3)
+  const emberSpeed = new Float32Array(emberCount)
+  const emberPhase = new Float32Array(emberCount)
+  for (let i = 0; i < emberCount; i++) {
+    const a = Math.random() * Math.PI * 2
+    const r = 0.12 + Math.random() * 0.55
+    emberPos[i * 3] = Math.cos(a) * r
+    emberPos[i * 3 + 1] = -2.4 + Math.random() * 1.2
+    emberPos[i * 3 + 2] = Math.sin(a) * r
+    emberSpeed[i] = 1.15 + Math.random() * 1.35
+    emberPhase[i] = Math.random() * Math.PI * 2
+  }
+  const emberGeo = new THREE.BufferGeometry()
+  emberGeo.setAttribute('position', new THREE.BufferAttribute(emberPos, 3))
+  const emberMat = new THREE.PointsMaterial({
+    map: spriteTex,
+    color: 0xffe2a8,
+    size: 0.16,
+    transparent: true,
+    opacity: 0,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    sizeAttenuation: true,
+  })
+  const embers = new THREE.Points(emberGeo, emberMat)
+  scene.add(embers)
+
+  const sparkMat = new THREE.MeshBasicMaterial({
+    color: 0xfff1c8,
+    transparent: true,
+    opacity: 0.95,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+  })
+  const spark = new THREE.Mesh(new THREE.SphereGeometry(0.16, 20, 20), sparkMat)
+  spark.position.set(0, 0.08, 0)
+  scene.add(spark)
+
+  const shockMat = new THREE.MeshBasicMaterial({
+    color: 0xe6c589,
+    transparent: true,
+    opacity: 0,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+  })
+  const shockwave = new THREE.Mesh(new THREE.RingGeometry(0.72, 0.98, 80), shockMat)
+  shockwave.rotation.x = Math.PI / 2
+  shockwave.position.y = -0.08
+  scene.add(shockwave)
+  const shockHalo = new THREE.Mesh(new THREE.RingGeometry(0.42, 1.35, 80), shockMat.clone())
+  shockHalo.rotation.x = Math.PI / 2.15
+  shockHalo.position.y = 0.02
+  scene.add(shockHalo)
+
+  type PageHome = { angle: number; x: number; y: number; z: number; rotY: number }
+  type PageScatter = {
+    radius: number
+    angle: number
+    y: number
+    rotX: number
+    rotY: number
+    rotZ: number
+    delay: number
+    duration: number
+  }
+  const homes: PageHome[] = []
+  const scatters: PageScatter[] = []
+  for (let i = 0; i < PAGE_COUNT; i++) {
+    const angle = (i / PAGE_COUNT) * Math.PI * 2
+    const spiral = (i / PAGE_COUNT - 0.5) * 0.42
+    homes.push({
+      angle,
+      x: Math.sin(angle) * RADIUS,
+      y: spiral,
+      z: Math.cos(angle) * RADIUS,
+      rotY: angle + FAN,
+    })
+    const scatterMul = 2.6 + ((i * 7) % 11) / 10
+    const delay = 0.35 + (i / Math.max(PAGE_COUNT - 1, 1)) * 0.7
+    scatters.push({
+      radius: RADIUS * scatterMul,
+      angle: angle + (i % 2 === 0 ? 0.92 : -0.78) + i * 0.09,
+      y: (i % 2 === 0 ? 1 : -1) * (1.55 + (i % 5) * 0.42),
+      rotX: ((i % 3) - 1) * 0.95 + (i % 2) * 0.38,
+      rotY: angle + FAN + (i % 2 === 0 ? 1.15 : -1.05),
+      rotZ: (i % 2 === 0 ? 1 : -1) * (0.72 + (i % 4) * 0.2),
+      delay,
+      duration: Math.max(0.72, 2.2 - delay),
+    })
+  }
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  let summonT = reducedMotion ? SUMMON_END : 0
+  let summonRate = 1
+  let hudNotified = reducedMotion
+  let completeNotified = reducedMotion
+  let fittedDist = 9.2
+  let fittedY = 0.38
+  const spineMat = spine.material as THREE.MeshStandardMaterial
+  const spineGlowMat = spineGlow.material as THREE.MeshBasicMaterial
+  const ringInnerMat = ringInner.material as THREE.MeshBasicMaterial
+  const ringOuterMat = ringOuter.material as THREE.MeshBasicMaterial
+  const shockHaloMat = shockHalo.material as THREE.MeshBasicMaterial
+
+  const assembled = () => summonT >= SUMMON_END - 0.001
+
+  const applyAssembledPose = (i: number, wave: number, tilt: number) => {
+    const home = homes[i]
+    pages[i].position.set(home.x, home.y + wave, home.z)
+    pages[i].rotation.set(0, home.rotY, tilt)
+  }
+
+  const applySummonPose = (i: number) => {
+    const home = homes[i]
+    const scatter = scatters[i]
+    const local = (summonT - scatter.delay) / scatter.duration
+    const e = easeOutQuart(local)
+    const twist = (1 - e) * (1.35 + (i % 3) * 0.28)
+    const angle = lerpAngle(scatter.angle, home.angle, e) + twist
+    const radius = lerp(scatter.radius, RADIUS, e)
+    pages[i].position.set(Math.sin(angle) * radius, lerp(scatter.y, home.y, e), Math.cos(angle) * radius)
+    pages[i].rotation.set(lerp(scatter.rotX, 0, e), lerpAngle(scatter.rotY, home.rotY, e), lerp(scatter.rotZ, 0, e))
+  }
+
+  const accelerateSummon = () => {
+    if (!assembled()) summonRate = Math.max(summonRate, 3.4)
+  }
+
+  if (reducedMotion) {
+    rings.scale.setScalar(1)
+    spark.visible = false
+    for (let i = 0; i < PAGE_COUNT; i++) applyAssembledPose(i, 0, 0)
+  } else {
+    rings.scale.setScalar(0.15)
+    ringInnerMat.opacity = 0.2
+    ringOuterMat.opacity = 0.15
+    for (let i = 0; i < PAGE_COUNT; i++) applySummonPose(i)
+  }
+
   const raycaster = new THREE.Raycaster()
   const pointer = new THREE.Vector2()
   let lastTick = performance.now()
@@ -551,7 +714,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   let downX = 0
   let downY = 0
   let moved = false
-  let velocity = 0
+  let velocity = reducedMotion ? BASE_SPEED : SUMMON_SPIN
   let seek: number | null = null
   let active = 0
   let highlight: ((index: number) => boolean) | null = null
@@ -575,7 +738,10 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
     const hFov = 2 * Math.atan(Math.tan(vFov / 2) * aspect)
     const distW = bookW / fillW / (2 * Math.tan(hFov / 2))
     const dist = Math.max(distH, distW) * (mobile ? 0.78 : 0.98)
-    camera.position.set(0, mobile ? 0.28 : 0.38, dist)
+    fittedDist = dist
+    fittedY = mobile ? 0.28 : 0.38
+    const pull = assembled() ? 0 : 1 - easeOutQuart(Math.min(1, summonT / 2.35))
+    camera.position.set(0, fittedY, fittedDist * (1 + 0.58 * pull))
     camera.lookAt(0, 0.04, 0)
     camera.updateProjectionMatrix()
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
@@ -614,6 +780,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
 
   const onPointerDown = (e: PointerEvent) => {
     if (e.button !== 0 && e.pointerType === 'mouse') return
+    accelerateSummon()
     dragging = true
     moved = false
     lastX = e.clientX
@@ -643,7 +810,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
     if (!dragging) return
     dragging = false
     if (canvas.hasPointerCapture(pointerId)) canvas.releasePointerCapture(pointerId)
-    if (!moved) {
+    if (!moved && assembled()) {
       const rect = canvas.getBoundingClientRect()
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1
@@ -667,8 +834,24 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
     lastTick = now
     const t = now / 1000
 
+    if (!reducedMotion && summonT < SUMMON_END) {
+      summonT = Math.min(SUMMON_END, summonT + dt * summonRate)
+    }
+    const summoning = summonT < SUMMON_END
+    canvas.dataset.summon = summoning ? 'summoning' : 'assembled'
+    canvas.dataset.summonT = summonT.toFixed(2)
+
+    if (!hudNotified && summonT >= SUMMON_HUD) {
+      hudNotified = true
+      options.onSummonHud?.()
+    }
+    if (!completeNotified && !summoning) {
+      completeNotified = true
+      options.onSummonComplete?.()
+    }
+
     if (!paused && !dragging) {
-      if (seek !== null) {
+      if (seek !== null && !summoning) {
         const current = book.rotation.y
         let diff = seek - current
         while (diff > Math.PI) diff -= Math.PI * 2
@@ -679,23 +862,63 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
           seek = null
         }
       } else {
-        const cruise = BASE_SPEED
-        velocity += (cruise - velocity) * Math.min(1, dt * 1.8)
+        const cruise = summoning
+          ? lerp(SUMMON_SPIN, BASE_SPEED, easeOutQuart(summonT / SUMMON_END))
+          : BASE_SPEED
+        velocity += (cruise - velocity) * Math.min(1, dt * (summoning ? 3.2 : 1.8))
         book.rotation.y += velocity * dt
       }
     }
 
+    const pull = summoning ? 1 - easeOutQuart(Math.min(1, summonT / 2.35)) : 0
+    camera.position.set(0, fittedY, fittedDist * (1 + 0.58 * pull))
+    camera.lookAt(0, 0.04, 0)
+
     book.position.y = Math.sin(t * 0.85) * 0.12
     for (let i = 0; i < pages.length; i++) {
       const wave = Math.sin(t * 1.15 + i * 0.55) * 0.035
-      pages[i].position.y = (pages[i].userData.baseY as number) + wave
-      pages[i].rotation.z = Math.sin(t * 0.7 + i * 0.4) * 0.025
+      const tilt = Math.sin(t * 0.7 + i * 0.4) * 0.025
+      if (summoning) {
+        applySummonPose(i)
+        const settle = easeOutQuart((summonT - 1.85) / 0.9)
+        pages[i].position.y += wave * settle
+        pages[i].rotation.z += tilt * settle
+      } else {
+        applyAssembledPose(i, wave, tilt)
+      }
     }
 
-    ringInner.rotation.z += dt * 0.12
-    ringOuter.rotation.z -= dt * 0.08
+    const seal = reducedMotion ? 1 : easeOutQuart(Math.min(1, summonT / 0.55))
+    rings.scale.setScalar(0.15 + 0.85 * seal)
+    ringInnerMat.opacity = 0.2 + 0.8 * seal
+    ringOuterMat.opacity = 0.15 + 0.85 * seal
+    const igniteSpin = summoning ? (1 - seal) * 2.8 + 0.4 : 0
+    ringInner.rotation.z += dt * (0.12 + igniteSpin)
+    ringOuter.rotation.z -= dt * (0.08 + igniteSpin * 0.72)
     rings.rotation.x = THREE.MathUtils.degToRad(8)
-    haloMat.opacity = 0.92 + Math.sin(t * 1.1) * 0.08
+
+    const shockActive = summonT >= 2.1
+    const shockT = shockActive ? Math.min(1, (summonT - 2.1) / 0.65) : 0
+    const shockEase = easeOutQuart(shockT)
+    const flare = shockActive ? Math.sin(Math.min(1, shockT) * Math.PI) : 0
+    haloMat.opacity = 0.92 + Math.sin(t * 1.1) * 0.08 + flare * 0.38
+    halo.scale.setScalar(1 + flare * 0.18)
+    spark.scale.setScalar(0.55 + seal * 1.35 + flare * 0.8)
+    sparkMat.opacity = summoning ? 0.35 + (1 - seal) * 0.6 + flare * 0.4 : 0
+    spark.visible = summoning || flare > 0.02
+    spineMat.emissiveIntensity = 0.72 + flare * 0.85 + (summoning ? (1 - seal) * 0.4 : 0)
+    spineGlowMat.opacity = 0.26 + flare * 0.42
+    coreLight.intensity = 11 + flare * 16 + (summoning ? (1 - Math.min(1, summonT / 0.55)) * 10 : 0)
+
+    shockwave.visible = shockActive && shockT < 1
+    shockHalo.visible = shockwave.visible
+    if (shockActive) {
+      const radius = 0.7 + shockEase * 7.4
+      shockwave.scale.setScalar(radius)
+      shockHalo.scale.setScalar(radius * 0.92)
+      shockMat.opacity = (1 - shockEase) * 0.85
+      shockHaloMat.opacity = (1 - shockEase) * 0.42
+    }
 
     for (let i = 0; i < ringLights.length; i++) {
       const angle = (i / 4) * Math.PI * 2
@@ -715,6 +938,17 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
     }
     positions.needsUpdate = true
 
+    const emberPositions = emberGeo.attributes.position as THREE.BufferAttribute
+    const emberLife = summoning ? Math.max(0, 1 - Math.max(0, summonT - 1.7) / 1.05) : 0
+    emberMat.opacity = emberLife * (0.35 + seal * 0.65)
+    for (let i = 0; i < emberCount; i++) {
+      let y = emberPositions.getY(i) + emberSpeed[i] * dt * (summoning ? 1.35 : 0.4)
+      if (y > 3.6) y = -2.6
+      emberPositions.setY(i, y)
+      emberPositions.setX(i, emberPositions.getX(i) + Math.sin(t * 1.4 + emberPhase[i]) * 0.004)
+    }
+    emberPositions.needsUpdate = true
+
     setActiveFromRotation()
     renderer.render(scene, camera)
   }
@@ -724,6 +958,10 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   applyHighlight()
   options.onActivePlate(0)
   options.onReady()
+  if (reducedMotion) {
+    options.onSummonHud?.()
+    options.onSummonComplete?.()
+  }
   tick()
 
   return {
@@ -742,6 +980,14 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
       halo.geometry.dispose()
       floorGlow.geometry.dispose()
       moteGeo.dispose()
+      emberGeo.dispose()
+      spark.geometry.dispose()
+      shockwave.geometry.dispose()
+      shockHalo.geometry.dispose()
+      sparkMat.dispose()
+      shockMat.dispose()
+      shockHaloMat.dispose()
+      emberMat.dispose()
       innerMats.forEach((m) => m.dispose())
       outerMats.forEach((m) => m.dispose())
       disposables.forEach((tex) => tex.dispose())
