@@ -167,7 +167,7 @@ export default function Header() {
               type="button"
               onClick={goContact}
               tabIndex={open ? 0 : -1}
-              className="w-full rounded-full bg-copper py-4 text-xs font-semibold tracking-[0.2em] text-white"
+              className="w-full rounded-full bg-copper py-4 text-xs font-semibold tracking-[0.2em] text-obsidian"
             >
               PRIVATE STUDIO CONSULTATION
             </button>

@@ -69,7 +69,7 @@ export default function Estimator() {
   ].join('\n')
 
   return (
-    <section id="estimator" className="border-b border-darkline bg-obsidian text-alabaster">
+    <section id="estimator" className="section-velvet border-b border-darkline text-alabaster">
       <div className="mx-auto max-w-[1760px] px-5 py-20 sm:px-10 sm:py-28">
         <div className="flex flex-col gap-4 border-b border-darkline pb-8 md:flex-row md:items-end md:justify-between">
           <div>
@@ -101,7 +101,7 @@ export default function Estimator() {
                       aria-pressed={active}
                       className={`rounded-full border px-4 py-2.5 text-[11px] font-medium tracking-wide transition-all ${
                         active
-                          ? 'border-copper bg-copper text-white shadow-[0_0_22px_rgba(192,107,76,0.28)]'
+                          ? 'border-copper bg-copper text-obsidian shadow-[0_0_22px_rgba(212,175,120,0.28)]'
                           : 'border-darkline bg-white/[0.02] text-alabaster/70 hover:border-brass/60 hover:text-alabaster'
                       }`}
                     >
@@ -161,7 +161,7 @@ export default function Estimator() {
                         <span className="font-serif text-xl text-alabaster">{t.name}</span>
                         <span
                           className={`flex h-4 w-4 items-center justify-center rounded-full border ${
-                            active ? 'border-copper bg-copper text-white' : 'border-muted/60'
+                            active ? 'border-copper bg-copper text-obsidian' : 'border-muted/60'
                           }`}
                         >
                           {active && <Check className="h-2.5 w-2.5" />}
@@ -199,7 +199,7 @@ export default function Estimator() {
                       />
                       <span
                         className={`flex h-4 w-4 shrink-0 items-center justify-center border ${
-                          checked ? 'border-copper bg-copper text-white' : 'border-muted/60'
+                          checked ? 'border-copper bg-copper text-obsidian' : 'border-muted/60'
                         }`}
                       >
                         {checked && <Check className="h-3 w-3" />}
@@ -214,7 +214,7 @@ export default function Estimator() {
 
           {/* Right column: live outputs */}
           <div className="lg:col-span-5 lg:pl-12">
-            <div className="lg:sticky lg:top-28 border border-darkline bg-[#161615] p-6 sm:p-8">
+            <div className="lg:sticky lg:top-28 border border-darkline bg-[#15120E] p-6 sm:p-8">
               <p className="eyebrow text-muted">INDICATIVE INVESTMENT RANGE</p>
               <p className="mt-4 font-serif text-[clamp(2.6rem,5vw,4.4rem)] leading-[1.02] text-alabaster">
                 {estimate.rangeLabel}
@@ -269,7 +269,7 @@ export default function Estimator() {
                 href={whatsappLink(message)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-copper py-4 text-[10px] font-semibold tracking-[0.2em] text-white transition-all hover:bg-[#d17b5b] hover:shadow-[0_0_30px_rgba(192,107,76,0.35)]"
+                className="mt-8 flex w-full items-center justify-center gap-2 rounded-full bg-copper py-4 text-[10px] font-semibold tracking-[0.2em] text-obsidian transition-all hover:bg-[#E5C794] hover:shadow-[0_0_30px_rgba(212,175,120,0.35)]"
               >
                 SEND THIS ESTIMATE ON WHATSAPP
                 <ArrowUpRight className="h-4 w-4" />

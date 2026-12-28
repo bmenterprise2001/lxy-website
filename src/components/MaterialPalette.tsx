@@ -7,7 +7,7 @@ export default function MaterialPalette() {
   const material = MATERIALS[activeIndex]
 
   return (
-    <section id="materials" className="border-b border-darkline bg-obsidian text-alabaster">
+    <section id="materials" className="section-velvet border-b border-darkline text-alabaster">
       <div className="mx-auto max-w-[1760px] px-5 py-20 sm:px-10 sm:py-28">
         <div className="flex flex-col gap-4 border-b border-darkline pb-8 md:flex-row md:items-end md:justify-between">
           <div>
@@ -31,13 +31,13 @@ export default function MaterialPalette() {
                     type="button"
                     onClick={() => setActiveIndex(i)}
                     className={`flex w-full items-center justify-between gap-4 border-b border-darkline px-4 py-5 text-left transition-colors duration-300 sm:px-6 sm:py-6 ${
-                      isActive ? 'bg-copper text-white' : 'text-alabaster hover:bg-white/[0.04]'
+                      isActive ? 'bg-copper text-obsidian' : 'text-alabaster hover:bg-white/[0.04]'
                     }`}
                     aria-pressed={isActive}
                   >
                     <div className="flex items-center gap-4 sm:gap-6">
                       <span
-                        className={`eyebrow ${isActive ? 'text-white/80' : 'text-muted'}`}
+                        className={`eyebrow ${isActive ? 'text-obsidian/80' : 'text-muted'}`}
                       >
                         0{i + 1}
                       </span>
@@ -47,7 +47,7 @@ export default function MaterialPalette() {
                         </h3>
                         <p
                           className={`mt-1 text-[11px] font-light ${
-                            isActive ? 'text-white/80' : 'text-muted'
+                            isActive ? 'text-obsidian/80' : 'text-muted'
                           }`}
                         >
                           Origin: {item.origin}

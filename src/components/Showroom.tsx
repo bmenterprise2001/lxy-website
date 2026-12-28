@@ -358,7 +358,7 @@ export default function Showroom() {
               type="button"
               onClick={() => selectFloor(1)}
               className={`flex items-center gap-2 px-1.5 py-2 text-left transition-colors sm:px-3 ${
-                activeFloor === 1 ? 'bg-copper text-white' : 'text-alabaster/70 hover:text-alabaster'
+                activeFloor === 1 ? 'bg-copper text-obsidian' : 'text-alabaster/70 hover:text-alabaster'
               }`}
             >
               <Layers3 className="h-3.5 w-3.5 shrink-0" />
@@ -372,7 +372,7 @@ export default function Showroom() {
               type="button"
               onClick={() => selectFloor(2)}
               className={`flex items-center gap-2 px-1.5 py-2 text-left transition-colors sm:px-3 ${
-                activeFloor === 2 ? 'bg-copper text-white' : 'text-alabaster/70 hover:text-alabaster'
+                activeFloor === 2 ? 'bg-copper text-obsidian' : 'text-alabaster/70 hover:text-alabaster'
               }`}
             >
               <Building2 className="h-3.5 w-3.5 shrink-0" />
@@ -464,7 +464,7 @@ export default function Showroom() {
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-copper py-3 text-[10px] font-semibold tracking-[0.18em] text-white transition-colors hover:bg-[#d17b5b]"
+            className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-copper py-3 text-[10px] font-semibold tracking-[0.18em] text-obsidian transition-colors hover:bg-[#E5C794]"
           >
             INQUIRE ON WHATSAPP
             <ArrowUpRight className="h-3.5 w-3.5" />

@@ -11,18 +11,17 @@ export default function Footer() {
           {/* Brand block */}
           <div className="lg:col-span-4">
             <Link to="/" className="flex items-center gap-4" aria-label="LXY Studio & Construction — home">
-              <span className="logo-pill h-[124px] w-[134px] shrink-0 sm:h-[140px] sm:w-[150px]">
-                <img
-                  src={BRAND.logo}
-                  alt="LXY Studio & Construction"
-                  className="h-full w-full object-contain"
-                />
-              </span>
+              <img
+                src="/images/lxy-logo-mark.png"
+                alt="LXY Studio & Construction emblem"
+                className="h-16 w-auto shrink-0 sm:h-[72px]"
+              />
               <div>
-                <p className="text-sm font-semibold tracking-[0.18em] text-alabaster sm:text-base">
-                  {BRAND.name}
+                <p className="font-serif text-2xl tracking-[0.16em] text-alabaster sm:text-[28px]">
+                  LXY
                 </p>
-                <p className="eyebrow mt-2 text-brass">{BRAND.tagline}</p>
+                <p className="eyebrow mt-1 text-brass">STUDIO &amp; CONSTRUCTION</p>
+                <p className="eyebrow mt-2 text-muted">{BRAND.tagline}</p>
               </div>
             </Link>
             <p className="mt-7 max-w-md font-serif text-2xl italic leading-snug text-alabaster/85">

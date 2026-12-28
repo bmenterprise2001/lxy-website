@@ -49,16 +49,16 @@ export default function BlueprintSlider() {
   }
 
   return (
-    <section id="blueprint" className="border-b border-hairline bg-alabaster text-charcoal">
+    <section id="blueprint" className="section-velvet border-b border-[#D4AF78]/25 text-alabaster">
       <div className="mx-auto max-w-[1760px] px-5 py-20 sm:px-10 sm:py-28">
-        <div className="flex flex-col gap-4 border-b border-hairline pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4 border-b border-[#D4AF78]/25 pb-8 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow text-copper">05 / FROM LINE TO LIFE</p>
-            <h2 className="mt-4 font-serif text-[clamp(2.6rem,5.4vw,5.2rem)] leading-[0.98] text-charcoal">
+            <h2 className="mt-4 font-serif text-[clamp(2.6rem,5.4vw,5.2rem)] leading-[0.98] text-alabaster">
               Blueprint <span className="italic text-copper">→</span> Finished Interior
             </h2>
           </div>
-          <p className="eyebrow flex items-center gap-2 text-charcoal/55">
+          <p className="eyebrow flex items-center gap-2 text-alabaster/55">
             <MoveHorizontal className="h-4 w-4 text-copper" />
             DRAG THE DIVIDER TO COMPARE
           </p>
@@ -71,7 +71,7 @@ export default function BlueprintSlider() {
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
           style={{ ['--pos' as string]: `${pos}%` }}
-          className="bp-stage relative mt-10 aspect-[4/3] w-full cursor-ew-resize overflow-hidden border border-hairline bg-[#0E2233] sm:aspect-[16/9]"
+          className="bp-stage relative mt-10 aspect-[4/3] w-full cursor-ew-resize overflow-hidden border border-[#D4AF78]/25 bg-[#0E2233] sm:aspect-[16/9]"
           aria-label="Comparison slider between architectural blueprint and finished interior"
         >
           {/* Right / base layer: finished luxury interior */}
@@ -106,7 +106,7 @@ export default function BlueprintSlider() {
 
           {/* Copper divider + accessible handle */}
           <div className="bp-handle pointer-events-none absolute inset-y-0 z-20 -translate-x-1/2">
-            <div className="h-full w-[2px] bg-copper shadow-[0_0_20px_rgba(192,107,76,0.75)]" />
+            <div className="h-full w-[2px] bg-copper shadow-[0_0_20px_rgba(212,175,120,0.75)]" />
             <button
               type="button"
               onKeyDown={onKeyDown}
@@ -115,15 +115,15 @@ export default function BlueprintSlider() {
               aria-valuemin={2}
               aria-valuemax={98}
               aria-valuenow={Math.round(pos)}
-              className="pointer-events-auto absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-alabaster bg-copper text-white shadow-[0_8px_30px_rgba(0,0,0,0.5)] focus:outline-none focus:ring-4 focus:ring-copper/40"
+              className="pointer-events-auto absolute left-1/2 top-1/2 flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-alabaster bg-copper text-obsidian shadow-[0_8px_30px_rgba(0,0,0,0.5)] focus:outline-none focus:ring-4 focus:ring-copper/40"
             >
               <GripVertical className="h-5 w-5" />
             </button>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-5">
-          <p className="eyebrow text-charcoal/50">01 — TECHNICAL DRAWING · 02 — BUILT REALITY</p>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#D4AF78]/25 pt-5">
+          <p className="eyebrow text-alabaster/50">01 — TECHNICAL DRAWING · 02 — BUILT REALITY</p>
           <p className="eyebrow text-copper">EVERY DETAIL DRAWN BEFORE IT IS BUILT</p>
         </div>
       </div>

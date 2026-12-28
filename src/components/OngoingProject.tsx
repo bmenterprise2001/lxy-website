@@ -25,7 +25,7 @@ export function OngoingShowcase({ compact = false }: { compact?: boolean }) {
   const feature = ONGOING_RENDERS[1]
   const side = [ONGOING_RENDERS[0], ONGOING_RENDERS[3], ONGOING_RENDERS[9]]
   return (
-    <section id="ongoing" className="border-b border-darkline bg-obsidian text-alabaster">
+    <section id="ongoing" className="section-velvet border-b border-darkline text-alabaster">
       <div className={`mx-auto max-w-[1760px] px-5 sm:px-10 ${compact ? 'py-16 sm:py-20' : 'py-20 sm:py-28'}`}>
         <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-center lg:col-span-5">
@@ -55,7 +55,7 @@ export function OngoingShowcase({ compact = false }: { compact?: boolean }) {
             <div className="mt-8 flex flex-wrap gap-3">
               <a
                 href="#gallery"
-                className="inline-flex items-center gap-2 rounded-full bg-copper px-6 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-white transition-colors hover:bg-[#d17b5b]"
+                className="inline-flex items-center gap-2 rounded-full bg-copper px-6 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-obsidian transition-colors hover:bg-[#E5C794]"
               >
                 VIEW THE 16-RENDER GALLERY <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
@@ -139,15 +139,15 @@ export function OngoingGallery() {
   const current = lightbox === null ? null : items[lightbox]
 
   return (
-    <section id="gallery" className="border-b border-hairline bg-alabaster text-charcoal">
+    <section id="gallery" className="section-rich border-b border-[#D4AF78]/25 text-alabaster">
       <div className="mx-auto max-w-[1760px] px-5 py-20 sm:px-10 sm:py-28">
-        <div className="flex flex-col gap-6 border-b border-hairline pb-8 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-col gap-6 border-b border-[#D4AF78]/25 pb-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="eyebrow text-copper">ROOM-BY-ROOM GALLERY · 16 RENDERS</p>
-            <h2 className="mt-4 font-serif text-[clamp(2.4rem,5vw,4.8rem)] leading-[0.98] text-charcoal">
+            <h2 className="mt-4 font-serif text-[clamp(2.4rem,5vw,4.8rem)] leading-[0.98] text-alabaster">
               Signature Residence, <span className="italic text-copper">room by room.</span>
             </h2>
-            <p className="mt-4 max-w-xl text-sm font-light leading-[1.85] text-charcoal/65">
+            <p className="mt-4 max-w-xl text-sm font-light leading-[1.85] text-alabaster/65">
               Approved design renders of the residence currently in execution. Select any view to open it
               full screen.
             </p>
@@ -164,8 +164,8 @@ export function OngoingGallery() {
                 aria-pressed={zone === z}
                 className={`rounded-full border px-4 py-2 text-[10px] font-semibold tracking-[0.16em] transition-colors ${
                   zone === z
-                    ? 'border-copper bg-copper text-white'
-                    : 'border-hairline text-charcoal/70 hover:border-copper hover:text-copper'
+                    ? 'border-copper bg-copper text-obsidian'
+                    : 'border-[#D4AF78]/25 text-alabaster/70 hover:border-copper hover:text-copper'
                 }`}
               >
                 {z.toUpperCase()}
@@ -180,7 +180,7 @@ export function OngoingGallery() {
               key={item.id}
               type="button"
               onClick={() => setLightbox(i)}
-              className="group block overflow-hidden border border-hairline bg-[#efeae2] text-left"
+              className="group block overflow-hidden card-luxe text-left"
               aria-label={`Open ${item.title} full screen`}
             >
               <div className="relative aspect-[5/3] overflow-hidden">
@@ -195,14 +195,14 @@ export function OngoingGallery() {
                     {String(ONGOING_RENDERS.indexOf(item) + 1).padStart(2, '0')} / 16
                   </span>
                 </span>
-                <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center bg-alabaster/90 text-charcoal opacity-90 transition-colors group-hover:bg-copper group-hover:text-white">
+                <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center bg-[#15120E]/90 text-alabaster opacity-90 transition-colors group-hover:bg-copper group-hover:text-obsidian">
                   <Expand className="h-4 w-4" />
                 </span>
               </div>
               <div className="p-5">
                 <p className="eyebrow text-copper">{item.room}</p>
-                <h3 className="mt-2 font-serif text-2xl leading-tight text-charcoal">{item.title}</h3>
-                <p className="mt-2 text-xs font-light leading-relaxed text-charcoal/65">{item.detail}</p>
+                <h3 className="mt-2 font-serif text-2xl leading-tight text-alabaster">{item.title}</h3>
+                <p className="mt-2 text-xs font-light leading-relaxed text-alabaster/65">{item.detail}</p>
               </div>
             </button>
           ))}
@@ -226,7 +226,7 @@ export function OngoingGallery() {
             <button
               type="button"
               onClick={() => setLightbox(null)}
-              className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/20 text-alabaster transition-colors hover:bg-copper"
+              className="flex h-11 w-11 shrink-0 items-center justify-center border border-white/20 text-alabaster transition-colors hover:bg-copper hover:text-obsidian"
               aria-label="Close gallery"
             >
               <X className="h-5 w-5" />
@@ -241,7 +241,7 @@ export function OngoingGallery() {
             <button
               type="button"
               onClick={() => step(-1)}
-              className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-obsidian/70 text-alabaster transition-colors hover:bg-copper sm:left-6"
+              className="absolute left-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-obsidian/70 text-alabaster transition-colors hover:bg-copper hover:text-obsidian sm:left-6"
               aria-label="Previous render"
             >
               <ArrowLeft className="h-5 w-5" />
@@ -249,7 +249,7 @@ export function OngoingGallery() {
             <button
               type="button"
               onClick={() => step(1)}
-              className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-obsidian/70 text-alabaster transition-colors hover:bg-copper sm:right-6"
+              className="absolute right-2 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-obsidian/70 text-alabaster transition-colors hover:bg-copper hover:text-obsidian sm:right-6"
               aria-label="Next render"
             >
               <ArrowRight className="h-5 w-5" />

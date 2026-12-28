@@ -3,18 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --alabaster: #F5F1EB;
-  --charcoal: #141413;
-  --obsidian: #111110;
-  --hairline: #D8D1C7;
-  --darkline: #262522;
-  --muted: #9E988F;
-  --copper: #C06B4C;
-  --brass: #B89B6A;
+  --alabaster: #F5EFE6;
+  --charcoal: #15120E;
+  --obsidian: #0B0A08;
+  --hairline: rgba(212, 175, 120, 0.25);
+  --darkline: rgba(212, 175, 120, 0.22);
+  --muted: #B5AA9A;
+  --copper: #D4AF78;
+  --brass: #D4AF78;
+  --gold: #D4AF78;
+  --gold-hover: #E5C794;
+  --gold-deep: #B58E52;
+  --velvet: #0B0A08;
+  --rich: #12100C;
+  --card: #15120E;
+  --elevated: #1D1914;
 }
 
 html {
   scroll-behavior: auto;
+  color-scheme: dark;
 }
 
 body {
@@ -26,8 +34,8 @@ body {
 }
 
 ::selection {
-  background: var(--copper);
-  color: #fff;
+  background: var(--gold);
+  color: #0B0A08;
 }
 
 /* Architectural helpers */
@@ -36,29 +44,39 @@ body {
 .hairline-r { border-right: 1px solid var(--hairline); }
 .dark-hairline-r { border-right: 1px solid var(--darkline); }
 
+/* Obsidian Black & Champagne Gold surfaces */
+.section-velvet {
+  background: var(--velvet);
+  color: var(--alabaster);
+}
+.section-rich {
+  background-color: var(--rich);
+  background-image: radial-gradient(circle at 80% 15%, rgba(212, 175, 120, 0.09), transparent 55%);
+  color: var(--alabaster);
+}
+.card-luxe {
+  background: var(--card);
+  border: 1px solid rgba(212, 175, 120, 0.25);
+  color: var(--alabaster);
+  transition: border-color 0.3s ease;
+}
+.card-luxe:hover {
+  border-color: rgba(212, 175, 120, 0.55);
+}
+.btn-gold {
+  background: var(--gold);
+  color: #0B0A08;
+}
+.btn-gold:hover {
+  background: var(--gold-hover);
+  color: #0B0A08;
+}
+
 .eyebrow {
   font-family: 'JetBrains Mono', monospace;
   font-size: 10px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-}
-
-.logo-pill {
-  background: var(--alabaster);
-  border-radius: 10px;
-  padding: 4px 7px;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.logo-pill img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
 }
 
 /* Reveal animation base (JS adds .is-visible) */
@@ -105,6 +123,11 @@ body {
   left: var(--pos);
 }
 
+select option {
+  background: #15120E;
+  color: #F5EFE6;
+}
+
 /* Range input styling */
 input[type='range'].lxy-range {
   -webkit-appearance: none;
@@ -120,8 +143,8 @@ input[type='range'].lxy-range::-webkit-slider-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: var(--copper);
-  border: 3px solid #F5F1EB;
+  background: var(--gold);
+  border: 3px solid #F5EFE6;
   cursor: pointer;
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }
@@ -129,8 +152,8 @@ input[type='range'].lxy-range::-moz-range-thumb {
   width: 18px;
   height: 18px;
   border-radius: 9999px;
-  background: var(--copper);
-  border: 3px solid #F5F1EB;
+  background: var(--gold);
+  border: 3px solid #F5EFE6;
   cursor: pointer;
 }
 
