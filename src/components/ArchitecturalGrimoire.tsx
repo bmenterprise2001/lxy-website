@@ -375,7 +375,7 @@ export default function ArchitecturalGrimoire({
                 }}
                 data-plate-index={index}
                 data-plate-id={item.id}
-                className="flex min-h-[92dvh] w-full flex-col px-0 pb-10 pt-6 sm:px-8 sm:pb-14 sm:pt-8"
+                className="flex min-h-[92dvh] w-full flex-col px-0 pb-10 pt-16 sm:px-8 sm:pb-14 sm:pt-20"
               >
                 <p className="eyebrow px-4 text-[#e2c79a] sm:px-0">
                   PLATE {ROMAN[index]} / XVI · {shortRoom(item)}
