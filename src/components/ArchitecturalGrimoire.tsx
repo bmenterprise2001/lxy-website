@@ -3,7 +3,9 @@ import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Pause, Play } from 'lucide-react'
 import { ONGOING_PROJECT, ONGOING_RENDERS, type OngoingRender } from '../data/site'
-import { createGrimoireScene, ROMAN, webglAvailable, type GrimoireSceneHandle } from '../lib/grimoireScene'
+import { ROMAN } from '../lib/roman'
+import { webglAvailable } from '../lib/webgl'
+import type { GrimoireSceneHandle } from '../lib/grimoireScene'
 import ResidenceWalkthrough from './ResidenceWalkthrough'
 
 const CHAPTERS = [
@@ -21,6 +23,16 @@ function plateLabel(index: number) {
   return `PLATE ${ROMAN[index]} · ${plate.room.toUpperCase()} — ${plate.title}`
 }
 
+function scheduleIdle(task: () => void) {
+  const ric = window.requestIdleCallback
+  if (typeof ric === 'function') {
+    const id = ric(() => task(), { timeout: 200 })
+    return () => window.cancelIdleCallback(id)
+  }
+  const timer = window.setTimeout(task, 200)
+  return () => window.clearTimeout(timer)
+}
+
 export default function ArchitecturalGrimoire({
   mode = 'stage',
 }: {
@@ -36,8 +48,12 @@ export default function ArchitecturalGrimoire({
   const [readerIndex, setReaderIndex] = useState(0)
   const [ready, setReady] = useState(false)
   const [fallback, setFallback] = useState(false)
-  const [hudVisible, setHudVisible] = useState(false)
+  const [hudVisible, setHudVisible] = useState(true)
   const [chapter, setChapter] = useState<(typeof CHAPTERS)[number]['id']>('all')
+  const [load3d, setLoad3d] = useState(false)
+  const [reducedMotion, setReducedMotion] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false
+  )
   const pushedHistoryRef = useRef(false)
   const readerOpenRef = useRef(false)
   const closingReaderRef = useRef(false)
@@ -69,6 +85,24 @@ export default function ArchitecturalGrimoire({
   }, [])
 
   useEffect(() => {
+    document.getElementById('lcp-poster')?.remove()
+  }, [])
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const sync = () => setReducedMotion(media.matches)
+    sync()
+    media.addEventListener('change', sync)
+    return () => media.removeEventListener('change', sync)
+  }, [])
+
+  useEffect(() => {
+    if (reducedMotion || fallback) return
+    return scheduleIdle(() => setLoad3d(true))
+  }, [reducedMotion, fallback])
+
+  useEffect(() => {
+    if (!load3d) return
     const canvas = canvasRef.current
     if (!canvas) return
     if (!webglAvailable()) {
@@ -80,30 +114,33 @@ export default function ArchitecturalGrimoire({
     let cancelled = false
     let handle: GrimoireSceneHandle | null = null
     const parent = canvas.parentElement
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) setHudVisible(true)
 
-    createGrimoireScene(canvas, {
-      onActivePlate: (index) => {
-        if (!cancelled) setActive(index)
-      },
-      onPlateClick: (index) => {
-        if (!cancelled) openPlate(index)
-      },
-      onReady: () => {
-        if (!cancelled) setReady(true)
-      },
-      onError: () => {
-        if (!cancelled) {
-          setFallback(true)
-          setHudVisible(true)
-        }
-      },
-      onSummonHud: () => {
-        if (!cancelled) setHudVisible(true)
-      },
-    })
+    import('../lib/grimoireScene')
+      .then(({ createGrimoireScene }) => {
+        if (cancelled) return
+        return createGrimoireScene(canvas, {
+          onActivePlate: (index) => {
+            if (!cancelled) setActive(index)
+          },
+          onPlateClick: (index) => {
+            if (!cancelled) openPlate(index)
+          },
+          onReady: () => {
+            if (!cancelled) setReady(true)
+          },
+          onError: () => {
+            if (!cancelled) {
+              setFallback(true)
+              setHudVisible(true)
+            }
+          },
+          onSummonHud: () => {
+            if (!cancelled) setHudVisible(true)
+          },
+        })
+      })
       .then((scene) => {
+        if (!scene) return
         if (cancelled) {
           scene.dispose()
           return
@@ -130,7 +167,7 @@ export default function ArchitecturalGrimoire({
       handle?.dispose()
       sceneRef.current = null
     }
-  }, [openPlate])
+  }, [load3d, openPlate])
 
   useEffect(() => {
     sceneRef.current?.setPaused(paused || readerOpen)
@@ -185,12 +222,21 @@ export default function ArchitecturalGrimoire({
       ? 'grimoire-stage relative flex h-[100dvh] min-h-[100dvh] w-full flex-col overflow-hidden'
       : 'grimoire-stage relative h-[92dvh] min-h-[640px] w-full overflow-hidden border-b border-[#D4AF78]/25'
 
+  const showPoster = !ready || reducedMotion || fallback
+
   return (
     <section ref={stageRef} id="grimoire" className={stageClass}>
       <div className="grimoire-halo" />
       <div className="grimoire-vignette" />
 
       <div className="absolute inset-0 z-[6]">
+        <img
+          src="/grimoire-poster.webp"
+          alt={`${ONGOING_PROJECT.title} architectural grimoire`}
+          className={`grimoire-poster ${showPoster ? 'is-visible' : 'is-fading'}`}
+          fetchPriority="high"
+          decoding="async"
+        />
         {fallback ? (
           <div className="flex h-full flex-col items-center justify-center px-6 text-center">
             <img
@@ -205,14 +251,25 @@ export default function ArchitecturalGrimoire({
           </div>
         ) : (
           <>
-            <canvas
-              ref={canvasRef}
-              className="grimoire-canvas"
-              aria-label="Signature Residence floating 3D architectural grimoire"
-            />
-            {!ready && (
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                <p className="eyebrow text-[#e2c79a]">Opening the Architectural Grimoire</p>
+            {load3d && !reducedMotion && (
+              <canvas
+                ref={canvasRef}
+                className={`grimoire-canvas ${ready ? 'is-ready' : ''}`}
+                aria-label="Signature Residence floating 3D architectural grimoire"
+              />
+            )}
+            {reducedMotion && (
+              <div className="absolute inset-x-0 bottom-28 z-[9] flex justify-center">
+                <button
+                  type="button"
+                  className="rounded-full border border-[#D4AF78]/70 bg-[#D4AF78] px-4 py-2 text-[10px] font-semibold tracking-[0.16em] text-[#0B0A08]"
+                  onClick={() => {
+                    setReducedMotion(false)
+                    setLoad3d(true)
+                  }}
+                >
+                  Play 3D Grimoire
+                </button>
               </div>
             )}
           </>

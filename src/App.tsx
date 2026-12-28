@@ -15,51 +15,11 @@ import EstimatorPage from './pages/EstimatorPage'
 import ContactPage from './pages/ContactPage'
 import NotFoundPage from './pages/NotFoundPage'
 import { registerLenis, scrollToSection, scrollToTop } from './lib/scroll'
+import { OG_IMAGE, ROUTE_META, SITE, SITE_URL } from './lib/seo'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const SITE = 'LXY STUDIO & CONSTRUCTION'
-
-const SITE_URL = 'https://lxyconstruction.in'
-
-export const ROUTE_META: Record<string, { title: string; description: string; path: string }> = {
-  '/': {
-    title: `Luxury Interior Design, Architecture & Turnkey Construction in Ahmedabad — ${SITE}`,
-    description:
-      'LXY Studio & Construction offers luxury interior design, architecture and turnkey construction from Satellite, Ahmedabad, serving Ahmedabad, Gandhinagar and Bhavnagar.',
-    path: '/',
-  },
-  '/services': {
-    title: `Architecture, Interior Design & Civil Services in Ahmedabad — ${SITE}`,
-    description:
-      'Eight services under one roof in Ahmedabad: Architectural Design, Interior Design, 3D Visualization, Space Planning, Construction, Renovation, Project Management and Turnkey Solutions.',
-    path: '/services/',
-  },
-  '/projects': {
-    title: `Signature Residence Project — Interior Architecture in Ahmedabad — ${SITE}`,
-    description:
-      'Walk the Signature Residence ongoing project by LXY Studio: a 16-plate architectural grimoire, room gallery and blueprint-to-interior comparison in Ahmedabad.',
-    path: '/projects/',
-  },
-  '/studio': {
-    title: `The Studio — Architecture & Interiors in Satellite, Ahmedabad — ${SITE}`,
-    description:
-      'LXY Studio & Construction is an architecture, interior and civil atelier at 53/N, Nandanvan-5, Satellite, Ahmedabad, serving Gandhinagar and Bhavnagar.',
-    path: '/studio/',
-  },
-  '/estimator': {
-    title: `Interior & Turnkey Construction Cost Estimator — Ahmedabad — ${SITE}`,
-    description:
-      'Estimate an indicative investment range for architecture, interiors or turnkey construction in Ahmedabad, Gandhinagar and Bhavnagar with LXY Studio & Construction.',
-    path: '/estimator/',
-  },
-  '/contact': {
-    title: `Book a Studio Consultation in Ahmedabad — ${SITE}`,
-    description:
-      'Private consultation with LXY Studio & Construction at 53/N, Nandanvan-5, Satellite, Jodhpur Gam, Ahmedabad. Studio line +91 90677 00301.',
-    path: '/contact/',
-  },
-}
+export { ROUTE_META }
 
 function upsertMeta(selector: string, create: () => HTMLMetaElement, content: string) {
   let tag = document.querySelector<HTMLMetaElement>(selector)
@@ -126,7 +86,22 @@ function RouteEffects() {
       const tag = document.createElement('meta')
       tag.setAttribute('property', 'og:image')
       return tag
-    }, `${SITE_URL}/images/lxy-logo.png`)
+    }, OG_IMAGE)
+    upsertMeta('meta[property="og:image:width"]', () => {
+      const tag = document.createElement('meta')
+      tag.setAttribute('property', 'og:image:width')
+      return tag
+    }, '1200')
+    upsertMeta('meta[property="og:image:height"]', () => {
+      const tag = document.createElement('meta')
+      tag.setAttribute('property', 'og:image:height')
+      return tag
+    }, '630')
+    upsertMeta('meta[name="twitter:image"]', () => {
+      const tag = document.createElement('meta')
+      tag.name = 'twitter:image'
+      return tag
+    }, OG_IMAGE)
     upsertMeta('meta[name="twitter:card"]', () => {
       const tag = document.createElement('meta')
       tag.name = 'twitter:card'

@@ -297,12 +297,43 @@ input[type='range'].lxy-range::-moz-range-thumb {
     linear-gradient(to bottom, rgba(11, 10, 8, 0.34) 0%, transparent 14%, transparent 82%, rgba(11, 10, 8, 0.48) 100%);
 }
 
+#lcp-poster {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  background: #0B0A08;
+}
+.grimoire-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #0B0A08;
+  transition: opacity 0.55s ease;
+}
+.grimoire-poster.is-visible {
+  opacity: 1;
+}
+.grimoire-poster.is-fading {
+  opacity: 0;
+  pointer-events: none;
+}
+
 .grimoire-canvas {
   display: block;
   width: 100%;
   height: 100%;
   touch-action: none;
   cursor: grab;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+.grimoire-canvas.is-ready {
+  opacity: 1;
 }
 .grimoire-canvas:active { cursor: grabbing; }
 
@@ -370,8 +401,9 @@ body.grimoire-lightbox-open [data-site-header='true'] {
   gap: 0;
   overflow-x: auto;
   overflow-y: hidden;
+  overscroll-behavior: none;
+  touch-action: pan-x;
   -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
   scroll-snap-type: x mandatory;
   background: #1a140c;
   scrollbar-width: none;
@@ -391,14 +423,14 @@ body.grimoire-lightbox-open [data-site-header='true'] {
   scroll-snap-align: start;
   scroll-snap-stop: always;
   background: #1a140c;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .residence-camera {
   position: absolute;
-  inset: -6%;
-  transform-origin: 50% 50%;
-  will-change: transform, opacity;
-  transition: opacity 0.18s linear;
+  inset: 0;
+  transform: none;
 }
 .residence-camera.is-wide {
   inset: 0;
@@ -410,13 +442,13 @@ body.grimoire-lightbox-open [data-site-header='true'] {
   height: 100%;
   object-fit: cover;
   object-position: center;
-  animation: residence-kenburns 16s ease-in-out infinite alternate;
-  transform-origin: 52% 48%;
+  transform: none;
   user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
 }
 .residence-photo.is-wide {
   object-fit: contain;
-  animation: none;
   position: relative;
   z-index: 1;
 }
@@ -428,7 +460,10 @@ body.grimoire-lightbox-open [data-site-header='true'] {
   height: 100%;
   object-fit: cover;
   filter: blur(28px) saturate(1.05) brightness(0.72);
-  transform: scale(1.12);
+  transform: none;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .residence-seam {
@@ -735,10 +770,6 @@ body.grimoire-lightbox-open [data-site-header='true'] {
   text-transform: uppercase;
 }
 
-@keyframes residence-kenburns {
-  from { transform: scale(1.02); }
-  to { transform: scale(1.09); }
-}
 @keyframes residence-hotspot-pulse {
   0% { transform: scale(1); opacity: 0.85; }
   70% { transform: scale(2.35); opacity: 0; }
@@ -798,9 +829,6 @@ body.grimoire-lightbox-open [data-site-header='true'] {
     width: min(72vw, 280px);
   }
   .residence-hud-actions { grid-area: actions; }
-  .residence-camera {
-    inset: -6%;
-  }
   .residence-nav {
     width: 34px;
     height: 34px;
@@ -828,7 +856,6 @@ body.grimoire-lightbox-open [data-site-header='true'] {
 @media (prefers-reduced-motion: reduce) {
   .residence-walkthrough,
   .residence-portal,
-  .residence-photo,
   .residence-hotspot-pulse,
   .residence-scroll-cue {
     animation: none !important;

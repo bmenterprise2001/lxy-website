@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from 'lucide-react'
 import { BRAND, ONGOING_PROJECT, ONGOING_RENDERS, whatsappLink } from '../data/site'
 import { WALKTHROUGH_JUMPS, WALKTHROUGH_ROOMS, type WalkthroughHotspot } from '../data/walkthrough'
-import { ROMAN } from '../lib/grimoireScene'
+import { ROMAN } from '../lib/roman'
 
 function shortRoom(index: number) {
   return WALKTHROUGH_ROOMS[index]?.short ?? ONGOING_RENDERS[index].room.toUpperCase()
@@ -21,14 +21,11 @@ export default function ResidenceWalkthrough({
 }) {
   const scrollerRef = useRef<HTMLDivElement>(null)
   const roomRefs = useRef<Map<number, HTMLElement>>(new Map())
-  const lookRef = useRef({ x: 0, y: 0 })
   const activeRef = useRef(startIndex)
 
   const [active, setActive] = useState(startIndex)
   const [entered, setEntered] = useState(false)
   const [wideView, setWideView] = useState(false)
-  const [look, setLook] = useState({ x: 0, y: 0 })
-  const [progress, setProgress] = useState<number[]>(() => ONGOING_RENDERS.map(() => 0))
   const [tourProgress, setTourProgress] = useState(0)
   const [hotspot, setHotspot] = useState<{ room: number; spot: WalkthroughHotspot } | null>(null)
   const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768)
@@ -42,11 +39,13 @@ export default function ResidenceWalkthrough({
     `Hello ${BRAND.name}, I walked through the Signature Residence and would like to commission a residence.`
   )
 
-  const jumpTo = useCallback((index: number, instant = false) => {
+  const jumpTo = useCallback((index: number) => {
     const root = scrollerRef.current
     const node = roomRefs.current.get(index)
     if (!root || !node) return
-    root.scrollTo({ left: node.offsetLeft, behavior: instant ? 'auto' : 'smooth' })
+    root.style.scrollSnapType = 'none'
+    root.scrollLeft = node.offsetLeft
+    root.style.scrollSnapType = ''
   }, [])
 
   const jumpZone = useCallback(
@@ -83,21 +82,17 @@ export default function ResidenceWalkthrough({
   }, [])
 
   useEffect(() => {
+    setHotspot(null)
+  }, [active])
+
+  useEffect(() => {
     const root = scrollerRef.current
     if (!root) return
 
     const measure = () => {
-      const view = root.clientWidth || 1
-      const rootLeft = root.getBoundingClientRect().left
-      const next = ONGOING_RENDERS.map((_, index) => {
-        const node = roomRefs.current.get(index)
-        if (!node) return 0
-        const left = node.getBoundingClientRect().left - rootLeft
-        return clamp(-left / view, 0, 1)
-      })
-      setProgress(next)
       const maxScroll = Math.max(root.scrollWidth - root.clientWidth, 1)
       setTourProgress(clamp(root.scrollLeft / maxScroll, 0, 1))
+      const rootLeft = root.getBoundingClientRect().left
       let best = 0
       let bestScore = Infinity
       ONGOING_RENDERS.forEach((_, index) => {
@@ -152,43 +147,6 @@ export default function ResidenceWalkthrough({
     return () => window.removeEventListener('keydown', onKey)
   }, [active, jumpTo])
 
-  useEffect(() => {
-    const root = scrollerRef.current
-    if (!root) return
-
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType === 'touch') return
-      const rect = root.getBoundingClientRect()
-      const x = ((e.clientX - rect.left) / rect.width) * 2 - 1
-      const y = ((e.clientY - rect.top) / rect.height) * 2 - 1
-      lookRef.current = { x: clamp(x, -1, 1), y: clamp(y, -1, 1) }
-      setLook(lookRef.current)
-    }
-    const onLeave = () => {
-      lookRef.current = { x: 0, y: 0 }
-      setLook({ x: 0, y: 0 })
-    }
-    root.addEventListener('pointermove', onMove)
-    root.addEventListener('pointerleave', onLeave)
-    return () => {
-      root.removeEventListener('pointermove', onMove)
-      root.removeEventListener('pointerleave', onLeave)
-    }
-  }, [])
-
-  const lookX = look.x
-  const lookY = isMobile ? 0 : look.y
-
-  const roomStyles = useMemo(() => {
-    return ONGOING_RENDERS.map((_, index) => {
-      const p = progress[index] ?? 0
-      const leaving = clamp((p - 0.62) / 0.38, 0, 1)
-      const dolly = 1.02 + p * 0.08 + leaving * 0.06
-      const opacity = 1 - leaving * 0.18
-      return { dolly, opacity, leaving }
-    })
-  }, [progress])
-
   return (
     <div
       className={`residence-walkthrough ${entered ? 'is-entered' : ''}`}
@@ -209,11 +167,6 @@ export default function ResidenceWalkthrough({
       >
         {ONGOING_RENDERS.map((item, index) => {
           const room = WALKTHROUGH_ROOMS[index]
-          const motion = roomStyles[index]
-          const tiltX = lookY * -4.2
-          const tiltY = lookX * 7.4
-          const shiftX = lookX * (wideView ? 0 : isMobile ? -8 : -7.5)
-          const shiftY = lookY * (wideView ? 0 : -3.2)
           return (
             <section
               key={item.id}
@@ -225,19 +178,14 @@ export default function ResidenceWalkthrough({
               data-room-index={index}
               className="residence-room"
             >
-              <div
-                className={`residence-camera ${wideView ? 'is-wide' : ''}`}
-                style={{
-                  opacity: motion.opacity,
-                  transform: `perspective(1200px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) translate3d(${shiftX}%, ${shiftY}%, 0) scale(${motion.dolly})`,
-                }}
-              >
+              <div className={`residence-camera ${wideView ? 'is-wide' : ''}`}>
                 {wideView && (
                   <img
                     src={item.image}
                     alt=""
                     aria-hidden="true"
                     className="residence-wide-fill"
+                    draggable={false}
                   />
                 )}
                 <img
@@ -261,7 +209,7 @@ export default function ResidenceWalkthrough({
                         data-hotspot="true"
                         onClick={(e) => {
                           e.stopPropagation()
-                          setHotspot(open ? null : { room: index, spot })
+                          setHotspot({ room: index, spot })
                         }}
                         onMouseEnter={() => setHotspot({ room: index, spot })}
                       >
