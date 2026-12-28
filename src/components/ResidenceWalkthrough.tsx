@@ -82,6 +82,10 @@ export default function ResidenceWalkthrough({
   }, [])
 
   useEffect(() => {
+    setHotspot(null)
+  }, [active])
+
+  useEffect(() => {
     const root = scrollerRef.current
     if (!root) return
 
