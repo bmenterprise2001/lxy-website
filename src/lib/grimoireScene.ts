@@ -185,8 +185,8 @@ function makeSpriteTexture() {
 function makeGlowTexture() {
   const { canvas, ctx } = makeCanvas(512, 512)
   const g = ctx.createRadialGradient(256, 256, 10, 256, 256, 250)
-  g.addColorStop(0, 'rgba(230, 197, 137, 0.55)')
-  g.addColorStop(0.35, 'rgba(212, 175, 120, 0.18)')
+  g.addColorStop(0, 'rgba(255, 230, 179, 0.72)')
+  g.addColorStop(0.35, 'rgba(235, 195, 120, 0.28)')
   g.addColorStop(1, 'rgba(11, 10, 8, 0)')
   ctx.fillStyle = g
   ctx.fillRect(0, 0, 512, 512)
@@ -196,9 +196,9 @@ function makeGlowTexture() {
 function makeHaloTexture() {
   const { canvas, ctx } = makeCanvas(512, 512)
   const g = ctx.createRadialGradient(256, 256, 20, 256, 256, 250)
-  g.addColorStop(0, 'rgba(255, 228, 170, 0.72)')
-  g.addColorStop(0.22, 'rgba(212, 175, 120, 0.28)')
-  g.addColorStop(0.55, 'rgba(140, 96, 42, 0.08)')
+  g.addColorStop(0, 'rgba(255, 236, 190, 0.9)')
+  g.addColorStop(0.22, 'rgba(235, 195, 120, 0.4)')
+  g.addColorStop(0.55, 'rgba(176, 124, 58, 0.14)')
   g.addColorStop(1, 'rgba(11, 10, 8, 0)')
   ctx.fillStyle = g
   ctx.fillRect(0, 0, 512, 512)
@@ -322,11 +322,11 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   renderer.setClearColor(0x0b0a08, 1)
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 1.12
+  renderer.toneMappingExposure = 1.5
   renderer.shadowMap.enabled = false
 
   const scene = new THREE.Scene()
-  scene.fog = new THREE.FogExp2(0x0b0a08, 0.028)
+  scene.fog = new THREE.FogExp2(0x0b0a08, 0.022)
 
   const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80)
   camera.position.set(0, 0.42, 9.2)
@@ -335,21 +335,21 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
   scene.environment = env
 
-  const hemi = new THREE.HemisphereLight(0xfff1d6, 0x1a140c, 0.72)
+  const hemi = new THREE.HemisphereLight(0xfff1d6, 0x2a2218, 0.98)
   scene.add(hemi)
-  const ambient = new THREE.AmbientLight(0xfff4e4, 0.38)
+  const ambient = new THREE.AmbientLight(0xfff4e4, 0.54)
   scene.add(ambient)
-  const key = new THREE.SpotLight(0xffe2b0, 48, 28, 0.55, 0.45, 1.1)
+  const key = new THREE.SpotLight(0xffe2b0, 64, 30, 0.58, 0.42, 1.05)
   key.position.set(3.4, 6.2, 7.4)
   key.target.position.set(0, 0.2, 0)
   scene.add(key, key.target)
-  const fill = new THREE.DirectionalLight(0xfff6ea, 1.15)
+  const fill = new THREE.DirectionalLight(0xfff6ea, 1.52)
   fill.position.set(-4.5, 2.4, 5.2)
   scene.add(fill)
-  const rimA = new THREE.PointLight(0xe6c589, 18, 18, 1.6)
-  const rimB = new THREE.PointLight(0xd4af78, 14, 16, 1.7)
+  const rimA = new THREE.PointLight(0xffe6b3, 28, 20, 1.45)
+  const rimB = new THREE.PointLight(0xebc378, 22, 18, 1.5)
   scene.add(rimA, rimB)
-  const coreLight = new THREE.PointLight(0xffd89a, 10, 8, 1.8)
+  const coreLight = new THREE.PointLight(0xffd89a, 15, 9, 1.7)
   coreLight.position.set(0, 0.2, 0)
   scene.add(coreLight)
 
@@ -376,7 +376,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
       metalness: 0.86,
       roughness: 0.22,
       emissive: 0xb58e52,
-      emissiveIntensity: 0.55,
+      emissiveIntensity: 0.72,
     })
   )
   book.add(spine)
@@ -385,7 +385,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
     new THREE.MeshBasicMaterial({
       color: 0xe6c589,
       transparent: true,
-      opacity: 0.18,
+      opacity: 0.26,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
     })
@@ -400,15 +400,16 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
     const innerMat = new THREE.MeshBasicMaterial({
       map: innerMap,
       toneMapped: false,
+      color: new THREE.Color(1.14, 1.1, 1.04),
     })
     const outerMat = new THREE.MeshStandardMaterial({
       map: outerMap,
       metalness: 0.72,
-      roughness: 0.28,
-      envMapIntensity: 1.45,
+      roughness: 0.26,
+      envMapIntensity: 1.72,
       emissive: new THREE.Color(0xffffff),
       emissiveMap: outerMap,
-      emissiveIntensity: 0.28,
+      emissiveIntensity: 0.38,
     })
     innerMats.push(innerMat)
     outerMats.push(outerMat)
@@ -428,8 +429,8 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
         color: 0xe6c589,
         metalness: 0.8,
         roughness: 0.24,
-        emissive: 0x8a6a32,
-        emissiveIntensity: 0.25,
+        emissive: 0xc9a05a,
+        emissiveIntensity: 0.38,
       })
     )
     edge.position.x = PAGE_W * 0.5
@@ -462,7 +463,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
       map: ringInnerTex,
       transparent: true,
       depthWrite: false,
-      opacity: 0.92,
+      opacity: 1,
       blending: THREE.AdditiveBlending,
     })
   )
@@ -472,7 +473,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
       map: ringOuterTex,
       transparent: true,
       depthWrite: false,
-      opacity: 0.88,
+      opacity: 1,
       blending: THREE.AdditiveBlending,
     })
   )
@@ -495,7 +496,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
-      opacity: 0.85,
+      opacity: 1,
     })
   )
   floorGlow.rotation.x = -Math.PI / 2
@@ -518,9 +519,9 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
     new THREE.PointsMaterial({
       map: spriteTex,
       color: 0xe6c589,
-      size: 0.11,
+      size: 0.13,
       transparent: true,
-      opacity: 0.82,
+      opacity: 0.94,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
       sizeAttenuation: true,
@@ -594,7 +595,8 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
   const applyHighlight = () => {
     for (let i = 0; i < PAGE_COUNT; i++) {
       const match = !highlight || highlight(i)
-      innerMats[i].color.set(match ? 0xffffff : 0x8a8074)
+      if (match) innerMats[i].color.setRGB(1.14, 1.1, 1.04)
+      else innerMats[i].color.set(0x8a8074)
       outerMats[i].color.set(match ? 0xffffff : 0x9a8b72)
       pages[i].scale.setScalar(match ? 1 : 0.94)
     }
@@ -683,7 +685,7 @@ export async function createGrimoireScene(canvas: HTMLCanvasElement, options: Sc
     ringInner.rotation.z += dt * 0.12
     ringOuter.rotation.z -= dt * 0.08
     rings.rotation.x = THREE.MathUtils.degToRad(8)
-    haloMat.opacity = 0.78 + Math.sin(t * 1.1) * 0.08
+    haloMat.opacity = 0.92 + Math.sin(t * 1.1) * 0.08
 
     rimA.position.set(Math.cos(t * 0.7) * 5.4, 1.6 + Math.sin(t * 0.9) * 0.4, Math.sin(t * 0.7) * 5.4)
     rimB.position.set(Math.cos(t * 0.7 + Math.PI) * 5.1, -0.4, Math.sin(t * 0.7 + Math.PI) * 5.1)

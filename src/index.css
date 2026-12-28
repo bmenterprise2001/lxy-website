@@ -281,8 +281,8 @@ input[type='range'].lxy-range::-moz-range-thumb {
   inset: -8% -4% 6%;
   z-index: 0;
   background:
-    radial-gradient(ellipse 46% 42% at 50% 46%, rgba(212, 175, 120, 0.24) 0%, rgba(212, 175, 120, 0.08) 30%, transparent 60%),
-    radial-gradient(ellipse 70% 60% at 50% 48%, rgba(176, 128, 64, 0.1) 0%, rgba(90, 62, 28, 0.05) 44%, transparent 74%),
+    radial-gradient(ellipse 46% 42% at 50% 46%, rgba(235, 195, 120, 0.36) 0%, rgba(212, 175, 120, 0.14) 30%, transparent 60%),
+    radial-gradient(ellipse 70% 60% at 50% 48%, rgba(196, 146, 74, 0.16) 0%, rgba(110, 76, 34, 0.08) 44%, transparent 74%),
     radial-gradient(ellipse 100% 90% at 50% 50%, transparent 46%, #0B0A08 90%);
   animation: grimoire-pulse 7.5s ease-in-out infinite;
 }
@@ -293,8 +293,8 @@ input[type='range'].lxy-range::-moz-range-thumb {
   inset: 0;
   z-index: 8;
   background:
-    radial-gradient(ellipse at center, transparent 52%, rgba(11, 10, 8, 0.28) 82%, rgba(11, 10, 8, 0.72) 100%),
-    linear-gradient(to bottom, rgba(11, 10, 8, 0.42) 0%, transparent 14%, transparent 82%, rgba(11, 10, 8, 0.55) 100%);
+    radial-gradient(ellipse at center, transparent 56%, rgba(11, 10, 8, 0.22) 84%, rgba(11, 10, 8, 0.62) 100%),
+    linear-gradient(to bottom, rgba(11, 10, 8, 0.34) 0%, transparent 14%, transparent 82%, rgba(11, 10, 8, 0.48) 100%);
 }
 
 .grimoire-canvas {
@@ -310,8 +310,14 @@ input[type='range'].lxy-range::-moz-range-thumb {
   background: linear-gradient(to top, rgba(11, 10, 8, 0.88) 0%, rgba(11, 10, 8, 0.42) 62%, transparent 100%);
 }
 
-body.grimoire-lightbox-open [data-whatsapp='true'] {
+body.grimoire-lightbox-open [data-whatsapp='true'],
+body.grimoire-lightbox-open [data-site-header='true'] {
   display: none;
+}
+
+.grimoire-reader {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
 }
 
 @keyframes grimoire-pulse {
