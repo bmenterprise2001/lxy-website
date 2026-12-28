@@ -17,24 +17,24 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
   }, [])
 
   return (
-    <section id="projects" className="border-b border-hairline bg-alabaster text-charcoal">
+    <section id="projects" className="section-rich border-b border-[#D4AF78]/25 text-alabaster">
       <div className="mx-auto max-w-[1760px] px-5 py-20 sm:px-10 sm:py-28">
-        <div className="flex flex-col gap-4 border-b border-hairline pb-8 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4 border-b border-[#D4AF78]/25 pb-8 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow text-copper">04 / CURATED PROJECTS</p>
-            <h2 className="mt-4 font-serif text-[clamp(2.6rem,5.4vw,5.2rem)] leading-[0.98] text-charcoal">
-              Spaces with <span className="italic text-copper">a point of view.</span>
+            <h2 className="mt-4 font-serif text-[clamp(2.6rem,5.4vw,5.2rem)] leading-[0.98] text-alabaster">
+              Studies in <span className="italic text-copper">quiet proportion.</span>
             </h2>
           </div>
-          <p className="max-w-sm text-xs font-light leading-relaxed text-charcoal/60">
-            Design studies illustrating our approach to planning, materials and execution.
-            Our Signature Residence, currently in execution, is presented above.
+          <p className="max-w-sm text-xs font-light leading-relaxed text-alabaster/60">
+            Design studies in planning, material and execution.
+            The Signature Residence, now in execution, is presented above.
           </p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 lg:grid-cols-12">
           {/* Left 60%: crossfading feature photograph */}
-          <div className="relative h-[380px] overflow-hidden border border-hairline lg:col-span-7 lg:h-[720px] lg:border-r-0">
+          <div className="relative h-[380px] overflow-hidden border border-[#D4AF78]/25 lg:col-span-7 lg:h-[720px] lg:border-r-0">
             {PROJECTS.map((project, i) => (
               <img
                 key={project.id}
@@ -58,7 +58,7 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
           </div>
 
           {/* Right 40%: interactive project list + metadata */}
-          <div className="flex flex-col border-t border-l border-r border-hairline lg:col-span-5 lg:border-t lg:border-l lg:border-r-0">
+          <div className="flex flex-col border-t border-l border-r border-[#D4AF78]/25 lg:col-span-5 lg:border-t lg:border-l lg:border-r-0">
             <div className="flex-1">
               {PROJECTS.map((project, i) => {
                 const isActive = project.id === active.id
@@ -69,16 +69,16 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
                     onMouseEnter={() => setActiveId(project.id)}
                     onFocus={() => setActiveId(project.id)}
                     onClick={() => setActiveId(project.id)}
-                    className={`group flex w-full items-start justify-between gap-4 border-b border-hairline px-5 py-5 text-left transition-colors sm:px-7 sm:py-6 ${
-                      isActive ? 'bg-[#ece5da]' : 'hover:bg-[#f0eae1]'
+                    className={`group flex w-full items-start justify-between gap-4 border-b border-[#D4AF78]/25 px-5 py-5 text-left transition-colors sm:px-7 sm:py-6 ${
+                      isActive ? 'bg-[#1D1914]' : 'hover:bg-white/[0.04]'
                     }`}
                   >
                     <div className="min-w-0">
                       <p className="eyebrow text-copper">0{i + 1}</p>
-                      <h3 className="mt-1.5 font-serif text-2xl leading-tight text-charcoal sm:text-[28px]">
+                      <h3 className="mt-1.5 font-serif text-2xl leading-tight text-alabaster sm:text-[28px]">
                         {project.title}
                       </h3>
-                      <p className="mt-1.5 text-[11px] font-light tracking-wide text-charcoal/60">
+                      <p className="mt-1.5 text-[11px] font-light tracking-wide text-alabaster/60">
                         {project.location} · {project.area} · {project.typology}
                       </p>
                     </div>
@@ -86,7 +86,7 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
                       className={`mt-1 h-4 w-4 shrink-0 transition-all ${
                         isActive
                           ? 'translate-x-0.5 -translate-y-0.5 text-copper'
-                          : 'text-charcoal/30 group-hover:text-copper'
+                          : 'text-alabaster/30 group-hover:text-copper'
                       }`}
                     />
                   </button>
@@ -95,7 +95,7 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
             </div>
 
             {/* Structured metadata grid for active project */}
-            <div className="border-t border-hairline bg-[#efeae2] p-5 sm:p-7">
+            <div className="border-t border-[#D4AF78]/25 bg-[#15120E] p-5 sm:p-7">
               <div className="grid grid-cols-2 gap-x-6 gap-y-5">
                 {[
                   { label: 'LOCATION', value: active.location },
@@ -103,16 +103,16 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
                   { label: 'TYPOLOGY', value: active.typology },
                   { label: 'DIVISION', value: active.division },
                 ].map((item) => (
-                  <div key={item.label} className="border-t border-hairline pt-3">
-                    <p className="eyebrow text-charcoal/45">{item.label}</p>
-                    <p className="mt-1.5 text-xs font-medium text-charcoal">{item.value}</p>
+                  <div key={item.label} className="border-t border-[#D4AF78]/25 pt-3">
+                    <p className="eyebrow text-alabaster/45">{item.label}</p>
+                    <p className="mt-1.5 text-xs font-medium text-alabaster">{item.value}</p>
                   </div>
                 ))}
               </div>
               <button
                 type="button"
                 onClick={() => setModalProject(active)}
-                className="mt-7 inline-flex w-full items-center justify-center gap-2 border border-charcoal bg-charcoal py-3.5 text-[10px] font-semibold tracking-[0.2em] text-alabaster transition-colors hover:bg-copper hover:border-copper"
+                className="mt-7 inline-flex w-full items-center justify-center gap-2 border border-[#D4AF78]/45 bg-charcoal py-3.5 text-[10px] font-semibold tracking-[0.2em] text-alabaster transition-colors hover:bg-copper hover:border-copper hover:text-obsidian"
               >
                 VIEW CASE STUDY <ArrowUpRight className="h-3.5 w-3.5" />
               </button>
@@ -123,7 +123,7 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
         <div className="mt-10 flex justify-center">
           <Link
             to="/projects"
-            className="inline-flex items-center gap-2 border border-charcoal px-7 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-charcoal transition-colors hover:border-copper hover:bg-copper hover:text-white"
+            className="inline-flex items-center gap-2 border border-[#D4AF78]/45 px-7 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-alabaster transition-colors hover:border-copper hover:bg-copper hover:text-obsidian"
           >
             VIEW ALL PROJECTS <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
@@ -142,13 +142,13 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
           onClick={() => setModalProject(null)}
         >
           <div
-            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-hairline bg-alabaster text-charcoal shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto border border-[#D4AF78]/25 bg-[#15120E] text-alabaster shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               onClick={() => setModalProject(null)}
-              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center bg-alabaster/90 text-charcoal transition-colors hover:bg-copper hover:text-white"
+              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center bg-[#15120E]/90 text-alabaster transition-colors hover:bg-copper hover:text-obsidian"
               aria-label="Close case study"
             >
               <X className="h-5 w-5" />
@@ -162,41 +162,41 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
             </div>
             <div className="p-6 sm:p-10">
               <p className="eyebrow text-copper">CONCEPT BRIEF · {modalProject.number}</p>
-              <h3 className="mt-3 font-serif text-4xl leading-tight text-charcoal sm:text-5xl">
+              <h3 className="mt-3 font-serif text-4xl leading-tight text-alabaster sm:text-5xl">
                 {modalProject.title}
               </h3>
-              <p className="mt-5 max-w-2xl text-sm font-light leading-[1.85] text-charcoal/75">
+              <p className="mt-5 max-w-2xl text-sm font-light leading-[1.85] text-alabaster/75">
                 {modalProject.brief}
               </p>
 
-              <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-hairline py-6 sm:grid-cols-3">
+              <div className="mt-8 grid grid-cols-2 gap-x-8 gap-y-5 border-y border-[#D4AF78]/25 py-6 sm:grid-cols-3">
                 <div>
-                  <p className="eyebrow text-charcoal/45">LOCATION</p>
+                  <p className="eyebrow text-alabaster/45">LOCATION</p>
                   <p className="mt-1.5 text-xs font-medium">{modalProject.location}</p>
                 </div>
                 <div>
-                  <p className="eyebrow text-charcoal/45">AREA (SQ FT)</p>
+                  <p className="eyebrow text-alabaster/45">AREA (SQ FT)</p>
                   <p className="mt-1.5 text-xs font-medium">{modalProject.area}</p>
                 </div>
                 <div>
-                  <p className="eyebrow text-charcoal/45">TYPOLOGY</p>
+                  <p className="eyebrow text-alabaster/45">TYPOLOGY</p>
                   <p className="mt-1.5 text-xs font-medium">{modalProject.typology}</p>
                 </div>
                 {modalProject.specs.map((spec) => (
                   <div key={spec.label}>
-                    <p className="eyebrow text-charcoal/45">{spec.label}</p>
+                    <p className="eyebrow text-alabaster/45">{spec.label}</p>
                     <p className="mt-1.5 text-xs font-medium">{spec.value}</p>
                   </div>
                 ))}
               </div>
 
               <div className="mt-7">
-                <p className="eyebrow text-charcoal/45">SCOPE</p>
+                <p className="eyebrow text-alabaster/45">SCOPE</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {modalProject.scope.map((item) => (
                     <span
                       key={item}
-                      className="border border-hairline px-3 py-1.5 text-[10px] tracking-wide text-charcoal/75"
+                      className="border border-[#D4AF78]/25 px-3 py-1.5 text-[10px] tracking-wide text-alabaster/75"
                     >
                       {item}
                     </span>
@@ -210,9 +210,9 @@ export default function Projects({ preview = false }: { preview?: boolean }) {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-9 inline-flex items-center gap-2 rounded-full bg-copper px-6 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-white hover:bg-[#d17b5b]"
+                className="mt-9 inline-flex items-center gap-2 rounded-full bg-copper px-6 py-3.5 text-[10px] font-semibold tracking-[0.2em] text-obsidian hover:bg-[#E5C794]"
               >
-                DISCUSS A SIMILAR PROJECT <ArrowUpRight className="h-3.5 w-3.5" />
+                COMMISSION A SIMILAR RESIDENCE <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>

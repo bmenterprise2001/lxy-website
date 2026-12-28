@@ -4,35 +4,35 @@ import { BRAND, VALUE_PILLARS } from '../data/site'
 
 export default function AboutStrip() {
   return (
-    <section id="studio" className="border-b border-hairline bg-alabaster text-charcoal">
+    <section id="studio" className="section-rich border-b border-[#D4AF78]/25 text-alabaster">
       <div className="mx-auto max-w-[1760px] px-5 py-20 sm:px-10 sm:py-28">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
             <p className="eyebrow text-copper">03 / THE STUDIO</p>
-            <h2 className="mt-6 font-serif text-[clamp(2.5rem,5.4vw,5.2rem)] leading-[0.98] tracking-tight text-charcoal">
-              One studio for{' '}
-              <span className="italic text-copper">bricks, wires,</span> pipes &amp; perfection.
+            <h2 className="mt-6 font-serif text-[clamp(2.5rem,5.4vw,5.2rem)] leading-[0.98] tracking-tight text-alabaster">
+              One atelier for{' '}
+              <span className="italic text-copper">architecture,</span> interiors &amp; making.
             </h2>
-            <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-charcoal/70 sm:text-sm">
+            <p className="mt-5 text-xs font-semibold tracking-[0.16em] text-alabaster/70 sm:text-sm">
               BRICKS, WIRES, PIPES &amp; PERFECTION. ALL UNDER ONE ROOF.
             </p>
-            <p className="mt-6 max-w-2xl text-sm font-light leading-[1.9] text-charcoal/70 sm:text-base">
-              {BRAND.name} is an integrated architecture, interior design, bespoke furniture and
-              civil construction practice rooted in Satellite, Ahmedabad. We bring design intent and
-              site execution together under one accountable roof — so the home or workplace you
-              envision is the one that gets built, down to the last joint and finish.
+            <p className="mt-6 max-w-2xl text-sm font-light leading-[1.9] text-alabaster/70 sm:text-base">
+              {BRAND.name} is an architecture, interior, bespoke furniture and civil construction
+              atelier in Satellite, Ahmedabad. Design intent and site execution are held under one
+              roof, so the residence or workplace that is drawn is the one that is made, down to the
+              last joint and finish.
             </p>
-            <p className="eyebrow mt-7 text-charcoal/50">{BRAND.tagline}</p>
+            <p className="eyebrow mt-7 text-alabaster/50">{BRAND.tagline}</p>
             <Link
               to="/studio"
-              className="eyebrow mt-7 inline-flex items-center gap-2 text-copper transition-colors hover:text-charcoal"
+              className="eyebrow mt-7 inline-flex items-center gap-2 text-copper transition-colors hover:text-alabaster"
             >
-              DISCOVER THE STUDIO <ArrowUpRight className="h-3.5 w-3.5" />
+              ENTER THE STUDIO <ArrowUpRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative h-[300px] overflow-hidden border border-hairline sm:h-[420px]">
+            <div className="relative h-[300px] overflow-hidden border border-[#D4AF78]/25 sm:h-[420px]">
               <img
                 src="/images/about-studio.jpg"
                 alt="Architectural detailing by LXY Studio & Construction"
@@ -48,12 +48,12 @@ export default function AboutStrip() {
         </div>
 
         {/* 4 Value Pillars — 1px architectural strip */}
-        <div className="mt-16 grid grid-cols-1 border-t border-l border-hairline sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-16 grid grid-cols-1 border-t border-l border-[#D4AF78]/25 sm:grid-cols-2 lg:grid-cols-4">
           {VALUE_PILLARS.map((pillar, i) => (
-            <div key={pillar.title} className="border-r border-b border-hairline p-6 sm:p-7">
+            <div key={pillar.title} className="border-r border-b border-[#D4AF78]/25 p-6 sm:p-7">
               <p className="eyebrow text-copper">0{i + 1}</p>
-              <h3 className="mt-4 font-serif text-2xl text-charcoal">{pillar.title}</h3>
-              <p className="mt-2 text-xs font-light leading-relaxed text-charcoal/60">
+              <h3 className="mt-4 font-serif text-2xl text-alabaster">{pillar.title}</h3>
+              <p className="mt-2 text-xs font-light leading-relaxed text-alabaster/60">
                 {pillar.note}
               </p>
             </div>
@@ -61,16 +61,16 @@ export default function AboutStrip() {
         </div>
 
         {/* Founding partners (names only) + service areas */}
-        <div className="mt-10 flex flex-col gap-6 border-t border-hairline pt-8 md:flex-row md:items-end md:justify-between">
+        <div className="mt-10 flex flex-col gap-6 border-t border-[#D4AF78]/25 pt-8 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="eyebrow text-muted">FOUNDING PARTNERS</p>
-            <p className="mt-3 font-serif text-2xl text-charcoal sm:text-3xl">
+            <p className="mt-3 font-serif text-2xl text-alabaster sm:text-3xl">
               {BRAND.foundingPartners.join('  ·  ')}
             </p>
           </div>
           <div className="md:text-right">
             <p className="eyebrow text-copper">{BRAND.serviceAreas}</p>
-            <p className="mt-2 text-xs font-light text-charcoal/60">and across Gujarat</p>
+            <p className="mt-2 text-xs font-light text-alabaster/60">and across Gujarat</p>
           </div>
         </div>
       </div>

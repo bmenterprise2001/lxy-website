@@ -7,7 +7,7 @@ export default function MaterialPalette() {
   const material = MATERIALS[activeIndex]
 
   return (
-    <section id="materials" className="border-b border-darkline bg-obsidian text-alabaster">
+    <section id="materials" className="section-velvet border-b border-darkline text-alabaster">
       <div className="mx-auto max-w-[1760px] px-5 py-20 sm:px-10 sm:py-28">
         <div className="flex flex-col gap-4 border-b border-darkline pb-8 md:flex-row md:items-end md:justify-between">
           <div>
@@ -16,7 +16,7 @@ export default function MaterialPalette() {
               Materials that <span className="italic text-brass">age beautifully.</span>
             </h2>
           </div>
-          <p className="eyebrow text-muted">SELECT A MATERIAL TO EXPLORE ITS CHARACTER</p>
+          <p className="eyebrow text-muted">SELECT A MATERIAL TO READ ITS CHARACTER</p>
         </div>
 
         <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-0">
@@ -31,13 +31,13 @@ export default function MaterialPalette() {
                     type="button"
                     onClick={() => setActiveIndex(i)}
                     className={`flex w-full items-center justify-between gap-4 border-b border-darkline px-4 py-5 text-left transition-colors duration-300 sm:px-6 sm:py-6 ${
-                      isActive ? 'bg-copper text-white' : 'text-alabaster hover:bg-white/[0.04]'
+                      isActive ? 'bg-copper text-obsidian' : 'text-alabaster hover:bg-white/[0.04]'
                     }`}
                     aria-pressed={isActive}
                   >
                     <div className="flex items-center gap-4 sm:gap-6">
                       <span
-                        className={`eyebrow ${isActive ? 'text-white/80' : 'text-muted'}`}
+                        className={`eyebrow ${isActive ? 'text-obsidian/80' : 'text-muted'}`}
                       >
                         0{i + 1}
                       </span>
@@ -47,7 +47,7 @@ export default function MaterialPalette() {
                         </h3>
                         <p
                           className={`mt-1 text-[11px] font-light ${
-                            isActive ? 'text-white/80' : 'text-muted'
+                            isActive ? 'text-obsidian/80' : 'text-muted'
                           }`}
                         >
                           Origin: {item.origin}
@@ -110,7 +110,7 @@ export default function MaterialPalette() {
                   className="eyebrow mt-6 inline-flex items-center gap-2 text-brass transition-colors hover:text-copper"
                 >
                   <Sparkles className="h-3.5 w-3.5" />
-                  DISCUSS THIS MATERIAL WITH OUR STUDIO
+                  CONSULT THE STUDIO ON THIS MATERIAL
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>

@@ -11,24 +11,21 @@ export const BRAND = {
   email: 'info@lxyconstruction.in',
   coordinates: '23.0225° N, 72.5714° E · SATELLITE, AHMEDABAD',
   foundingPartners: ['Jaydeep Gohil', 'Dikshit Kalani', 'Jalpan Sarvaiya'],
-  phones: [
-    { display: '+91 90677 00301', digits: '919067700301', primary: true },
-    { display: '+91 84013 07167', digits: '918401307167', primary: false },
-    { display: '+91 73833 70069', digits: '917383370069', primary: false },
-  ],
+  phones: [{ display: '+91 90677 00301', digits: '919067700301', primary: true }],
   primaryPhone: '919067700301',
+  primaryPhoneDisplay: '+91 90677 00301',
 } as const
 
-export const whatsappLink = (message?: string, digits: string = BRAND.primaryPhone) => {
-  const base = digits === BRAND.primaryPhone ? 'https://wa.me/919067700301' : `https://wa.me/${digits}`
+export const whatsappLink = (message?: string) => {
+  const base = 'https://wa.me/919067700301'
   return `${base}${message ? `?text=${encodeURIComponent(message)}` : ''}`
 }
 
 export const VALUE_PILLARS = [
-  { title: 'Personalized Approach', note: 'Spaces shaped around how you actually live and work.' },
-  { title: 'Premium Quality', note: 'Honest materials, precise joinery, enduring finish.' },
-  { title: 'End-to-End Management', note: 'One accountable team from first sketch to handover.' },
-  { title: 'Trusted Experts', note: 'Architecture, interiors and civil works under one roof.' },
+  { title: 'Considered Living', note: 'Rooms composed around how a household actually occupies them.' },
+  { title: 'Curated Materiality', note: 'Stone, timber and metal chosen for permanence, not fashion.' },
+  { title: 'Turnkey Stewardship', note: 'One atelier accountable from first drawing to documented handover.' },
+  { title: 'Architectural Precision', note: 'Architecture, interiors and civil works held to a single standard.' },
 ]
 
 export interface Service {
@@ -42,56 +39,56 @@ export const SERVICES: Service[] = [
   {
     name: 'Architectural Design',
     description:
-      'Site-responsive architecture with clean massing, thoughtful daylight, ventilation and timeless proportions — drawn to construction-grade detail.',
+      'Site-responsive architecture with measured massing, considered daylight and enduring proportion — drawn to construction-grade precision.',
     image: '/images/service-01.jpg',
     tag: '01 / FORM & STRUCTURE',
   },
   {
     name: 'Interior Design',
     description:
-      'Layered material palettes, bespoke furniture, lighting and detailing tailored to the way each room is used, from private residences to workspaces.',
+      'Curated material palettes, bespoke furniture, lighting and joinery composed for the way each room is inhabited, from private residences to workplaces.',
     image: '/images/service-02.jpg',
     tag: '02 / LIVING SPACES',
   },
   {
     name: '3D Visualization',
     description:
-      'Photorealistic interior and exterior renders, walkthroughs and material studies so every decision is made with total clarity before execution begins.',
+      'Photoreal interiors, exteriors and material studies so every decision is settled with clarity before execution begins.',
     image: '/images/service-03.jpg',
     tag: '03 / SEE IT FIRST',
   },
   {
     name: 'Space Planning & Layout',
     description:
-      'Circulation, functional zoning and furniture layouts that make every square foot work harder without compromising openness or calm.',
+      'Circulation, zoning and furniture plans that give every measure of the plan purpose, without sacrificing openness or calm.',
     image: '/images/service-04.jpg',
     tag: '04 / EVERY INCH COUNTED',
   },
   {
     name: 'Construction & Civil Works',
     description:
-      'Structural execution, masonry, MEP coordination and finishing by an experienced site team with disciplined quality checks at every stage.',
+      'Structural execution, masonry, MEP coordination and finishing under disciplined site stewardship and quality review at every stage.',
     image: '/images/service-05.jpg',
     tag: '05 / BUILT TO LAST',
   },
   {
     name: 'Renovations & Modernization',
     description:
-      'Sensitive restructuring, services upgrades and complete aesthetic renewal for homes and commercial spaces ready for a new chapter.',
+      'Considered restructuring, services renewal and a complete material refresh for residences and workplaces entering a new chapter.',
     image: '/images/service-06.jpg',
     tag: '06 / REIMAGINE',
   },
   {
     name: 'Project Management',
     description:
-      'Single-point accountability for schedules, vendors, budgets, site audits and snag-free handover — with transparent progress updates throughout.',
+      'Single-point stewardship of programme, vendors, budget, site audits and handover — with measured progress reported throughout.',
     image: '/images/service-07.jpg',
     tag: '07 / ONE POINT OF CONTROL',
   },
   {
     name: 'Turnkey Solutions',
     description:
-      'Design, approvals, civil construction, interiors, bespoke furniture and styling delivered as one seamless, fully managed commitment.',
+      'Design, approvals, civil construction, interiors, bespoke furniture and styling delivered as one fully stewarded commission.',
     image: '/images/service-08.jpg',
     tag: '08 / ALL UNDER ONE ROOF',
   },
@@ -474,17 +471,17 @@ export const PROCESS_PHASES = [
   {
     number: '01',
     title: 'Discovery & Site Survey',
-    detail: 'Understanding lifestyle, budget and site conditions; measured survey and feasibility notes.',
+    detail: 'A private briefing on how the residence will be lived in, followed by a measured survey and feasibility notes.',
   },
   {
     number: '02',
     title: 'Spatial Concept & 3D Visualization',
-    detail: 'Layout options, mood boards and photorealistic views to align on direction early.',
+    detail: 'Plan options, material studies and photoreal views to settle the architectural direction.',
   },
   {
     number: '03',
     title: 'Technical CAD & Material Lock',
-    detail: 'Construction drawings, MEP coordination, BOQ and final material and finish schedules.',
+    detail: 'Construction drawings, MEP coordination, quantities and the locked material and finish schedule.',
   },
   {
     number: '04',
@@ -494,7 +491,7 @@ export const PROCESS_PHASES = [
   {
     number: '05',
     title: 'Styling, Quality Audit & Handover',
-    detail: 'Lighting tuning, accessories, snag audit and documented handover with maintenance guidance.',
+    detail: 'Lighting calibration, final dressing, snag audit and documented handover with care guidance.',
   },
 ]
 
@@ -521,28 +518,28 @@ export const TESTIMONIALS = [
 
 export const FAQS = [
   {
-    q: 'What does LXY Studio & Construction take care of?',
-    a: 'We offer eight official services: Architectural Design, Interior Design, 3D Visualization, Space Planning & Layout, Construction & Civil Works, Renovations & Modernization, Project Management, and Turnkey Solutions. You can engage us for a single discipline or for the complete project under one roof.',
+    q: 'What does the studio undertake?',
+    a: 'Eight disciplines: Architectural Design, Interior Design, 3D Visualization, Space Planning & Layout, Construction & Civil Works, Renovations & Modernization, Project Management, and Turnkey Solutions. A commission may be a single discipline or the complete residence under one roof.',
   },
   {
-    q: 'How long does a turnkey project usually take?',
-    a: 'A typical delivery window is 04 – 14 months, depending on built-up area, structural complexity and the level of bespoke craftsmanship. Design-only and interior packages are shorter; full turnkey villa construction sits toward the longer end.',
+    q: 'What is a typical delivery window?',
+    a: 'Most commissions fall between 04 and 14 months, according to built-up area, structural complexity and the degree of bespoke craft. Design-only and interior appointments are shorter; full turnkey villa construction sits toward the longer end.',
   },
   {
-    q: 'Do you handle custom furniture and interiors together?',
-    a: 'Yes. LXY Studio designs and gets bespoke furniture, joinery, lighting and soft furnishings fabricated to match the architecture, so proportions, materials and finishes stay consistent throughout the home.',
+    q: 'Are furniture and interiors composed together?',
+    a: 'Yes. The studio designs bespoke furniture, joinery, lighting and soft furnishings to the architecture, so proportion, material and finish remain consistent throughout the residence.',
   },
   {
     q: 'Which areas do you serve?',
-    a: 'Serving Ahmedabad, Gandhinagar & Bhavnagar (and across Gujarat). Our registered office is in Satellite, Jodhpur Gam, Ahmedabad.',
+    a: 'Serving Ahmedabad, Gandhinagar & Bhavnagar, and across Gujarat. The registered office is in Satellite, Jodhpur Gam, Ahmedabad.',
   },
   {
     q: 'How does project management work?',
-    a: 'One point of contact manages schedules, vendor coordination, site audits, material approvals and quality checkpoints, with transparent progress updates until documented handover.',
+    a: 'One appointed lead holds programme, vendor coordination, site audits, material approvals and quality checkpoints, with measured progress through documented handover.',
   },
   {
     q: 'Is the investment estimator a final quotation?',
-    a: 'No — the estimator gives an indicative investment range based on service type, approximate built-up area, material tier and add-ons. A precise quotation is prepared after understanding your site and detailed scope. Share your estimate on WhatsApp to begin.',
+    a: 'No. The estimator offers an indicative investment range from service, approximate area, material tier and selected scope. A precise quotation follows a site survey and a detailed brief. You may share the range with the studio to begin a private consultation.',
   },
 ]
 
@@ -554,19 +551,19 @@ export const ESTIMATOR_OPTIONS = {
       id: 'essential',
       name: 'Essential',
       multiplier: 0.8,
-      note: 'Clean, durable specifications & smart value engineering.',
+      note: 'Quiet, durable specifications with disciplined value.',
     },
     {
       id: 'signature',
       name: 'Signature',
       multiplier: 1.0,
-      note: 'Our balanced standard of refined finishes & tailored joinery.',
+      note: 'The studio standard: refined finishes and tailored joinery.',
     },
     {
       id: 'bespoke',
       name: 'Bespoke Luxury',
       multiplier: 1.55,
-      note: 'Imported stone, artisan hardware & fully custom millwork.',
+      note: 'Imported stone, artisan hardware and fully custom millwork.',
     },
   ],
   addons: [
@@ -614,7 +611,7 @@ export const ONGOING_PROJECT = {
   kicker: 'ONGOING PROJECT — CURRENTLY IN EXECUTION',
   scope: 'Residential Interiors · LXY Studio',
   summary:
-    'A private residence currently in execution by LXY Studio — warm ivory walls, arched fluted-glass partitions, cane and teak joinery, carved sacred screens and softly sculpted bedrooms, carried from approved renders to site.',
+    'A private residence now in execution by LXY Studio — ivory walls, arched fluted-glass partitions, cane and teak joinery, carved sacred screens and quietly sculpted bedrooms, carried from approved renders to site.',
 } as const
 
 export const ONGOING_RENDERS: OngoingRender[] = [
